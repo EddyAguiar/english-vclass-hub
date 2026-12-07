@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<Cambridgea charset="utf-8" />
+<Cambridgea name="viewport" content="width=device-width, initial-scale=1" />
+<title>🎧 Cambridge-style Listening: Checking into a hotel (20 questions)</title>
+<style>
+  /* ----- RESET & GLOBAL ----- */
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: linear-gradient(135deg, #f0f4f8 0%, #cfdfed 100%); color: #1e2a3e; line-height: 1.6; padding: 20px; min-height: 100vh; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 20px; }
+  h1 { color: #1e466e; margin-bottom: 10px; font-size: 2.1rem; }
+  .description { color: #2c5282; font-size: 1rem; margin-bottom: 12px; }
+
+  /* VIDEO SECTION */
+  .video-section { background: #e1f0fa; padding: 18px; border-radius: 14px; margin-bottom: 20px; border: 1px solid #90cdf4; }
+  .video-section p { font-weight: 700; margin-bottom: 12px; color: #2b6cb0; }
+  video { width: 100%; border-radius: 12px; outline: none; background: #000; }
+
+  /* Cambridge-style Tips Panel */
+  .Cambridge-tips-panel { background: #fef9e6; border-left: 8px solid #e67e22; padding: 16px 20px; border-radius: 20px; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+  .tip-card { flex: 1; min-width: 200px; background: #ffffffcc; border-radius: 20px; padding: 12px; backdrop-filter: blur(2px); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+  .tip-card h4 { color: #c4450c; margin-bottom: 8px; font-size: 1rem; border-bottom: 1px solid #ffd89a; display: inline-block; }
+  .tip-card p { font-size: 0.85rem; color: #2d3748; }
+  .badge { background: #2c7da0; color: white; border-radius: 30px; padding: 2px 10px; font-size: 0.7rem; font-weight: bold; display: inline-block; margin-bottom: 6px; }
+
+  /* TRANSCRIPT TOGGLE */
+  .toggle-reading { margin: 0 auto 18px auto; display: block; background: #2c7da0; color: white; padding: 10px 24px; border-radius: 40px; cursor: pointer; border: none; font-weight: 700; width: fit-content; transition: 0.2s; }
+  .toggle-reading:hover { background: #1f5e7e; transform: scale(1.01); }
+  .reading-text { background: white; border-radius: 12px; padding: 18px; margin-bottom: 18px; border-left: 6px solid #2c7da0; display: none; max-height: 550px; overflow-y: auto; }
+  .reading-text.show { display: block; }
+  .reading-text h2 { color: #2c7da0; margin-bottom: 12px; font-size: 1.4rem; }
+  .speaker-block { background: #f9fafc; margin: 16px 0; padding: 14px; border-radius: 14px; }
+  .eng { font-weight: 500; line-height: 1.6; color: #1f3a5f; }
+  .por { background: #eef2ff; margin-top: 10px; padding: 10px; border-radius: 12px; color: #1e466e; font-style: normal; font-size: 0.9rem; border-left: 3px solid #2c7da0; }
+
+  /* QUIZ CONTAINER */
+  .quiz-container { background: white; border-radius: 24px; box-shadow: 0 12px 28px rgba(0,0,0,0.1); overflow: hidden; margin-top: 10px; }
+  .progress-container { background: #f8fafc; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
+  .progress-bar { height: 8px; background: #e2e8f0; border-radius: 5px; flex-grow: 1; margin: 0 12px; overflow: hidden; }
+  .progress { height: 100%; background: linear-gradient(90deg, #2c7da0, #48bb78); width: 0%; transition: width 0.3s; }
+  .question-count { font-weight: 700; color: #2d3748; }
+  .question-container { padding: 20px 28px; }
+  .question-text { font-weight: 800; margin-bottom: 20px; font-size: 1.2rem; color: #1e466e; background: #f0f9ff; padding: 10px 14px; border-radius: 20px; }
+  .option { margin: 12px 0; padding: 12px 16px; background: #f9f9ff; border: 2px solid #e2e8f0; border-radius: 16px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; }
+  .option:hover { background: #eef2ff; border-color: #90cdf4; transform: translateX(6px); }
+  .option input { margin-right: 14px; transform: scale(1.1); accent-color: #2c7da0; }
+  .option.correct { background: #d1fae5; border-color: #48bb78; color: #14532d; }
+  .option.incorrect { background: #ffe4e2; border-color: #fda4af; color: #991b1b; }
+  .feedback { padding: 12px 18px; border-radius: 16px; margin: 16px 0; display: none; font-weight: 500; }
+  .feedback.correct { background: #d4edda; border-left: 6px solid #2ecc71; color: #155724; }
+  .feedback.incorrect { background: #f8d7da; border-left: 6px solid #e74c3c; color: #721c24; }
+  .explanation { background: #f1f9fe; padding: 12px 18px; border-radius: 16px; margin-top: 12px; border-left: 5px solid #3498db; display: none; font-size: 0.95rem; }
+  .buttons { display: flex; justify-content: space-between; padding: 16px 28px; border-top: 1px solid #e2e8f0; }
+  button { padding: 10px 22px; background: #2c7da0; color: white; border: none; border-radius: 40px; cursor: pointer; font-weight: 700; transition: 0.15s; }
+  button:hover { background: #1e5a77; transform: translateY(-2px); }
+  button:disabled { background: #b9c8dc; cursor: not-allowed; transform: none; }
+  #restart-btn { background: #48bb78; }
+  .results { text-align: center; padding: 32px 20px; display: none; background: white; border-radius: 28px; }
+  .score { font-size: 1.8rem; margin: 20px 0; font-weight: 800; color: #1e466e; }
+  .circle-chart { width: 170px; margin: 0 auto; }
+  .circle-bg { fill: none; stroke: #e2e8f0; stroke-width: 3.8; }
+  .circle { fill: none; stroke-width: 2.8; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray 0.6s ease; }
+  footer { margin-top: 30px; text-align: center; color: #2c5282; font-size: 0.85rem; }
+  @media (max-width: 700px) { .buttons { flex-direction: column; gap: 10px; } button { width: 100%; } .Cambridge-tips-panel { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🏨 Cambridge-style Listening: Checking into a hotel</h1>
+    <p class="description"><strong>🎙️ Step 1:</strong> Assista ao vídeo (5 diálogos curtos). Concentre-se nas preposições de lugar, pontos de referência e palavras sequenciais.<br>
+    <strong>📝 Step 2:</strong> Responda a 20 questões de múltipla escolha (nível de dificuldade B1/B2).<br>
+    <strong>📖 Step 3:</strong> Confira a transcrição com a tradução para o português e o feedback de Cambridge.</p>
+  </header>
+
+  <!-- VIDEO SECTION -->
+  <div class="video-section">
+    <p>🎬 <strong>LISTENING RESOURCE (video – British English)</strong></p>
+    <video controls width="100%">
+      <source src="Checking into a hotel.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <p style="font-size: 0.85rem; margin-top: 10px; background: #ffffffaa; padding: 6px; border-radius: 20px;">📌 Topics: hotel reservation, room types, check-in/out, room service, wake-up call.</p>
+  </div>
+
+  <!-- Cambridge-style Tips Panel -->
+  <div class="Cambridge-tips-panel">
+    <div class="tip-card"><span class="badge">🗣️ Accent exposure</span><h4>🇬🇧 British English</h4><p>Receptionist uses polite forms: "I'm terribly sorry", "May I please see". Note intonation.</p></div>
+    <div class="tip-card"><span class="badge">🎯 Word Stress</span><h4>Key content words</h4><p>"reservation", "single room", "check-out", "wake-up call". Stress on first syllable of "breakfast".</p></div>
+    <div class="tip-card"><span class="badge">⏱️ Rhythm & Velocity</span><h4>Natural conversation speed</h4><p>Pauses after questions. Numbers: "7 am", "11 am", "12 pm".</p></div>
+    <div class="tip-card"><span class="badge">📚 Topic Statement</span><h4>Hotel check-in dialogue</h4><p>Spelling name, correcting reservation, room service, late check-out, wake-up call.</p></div>
+    <div class="tip-card"><span class="badge">📖 Vocabulary layers</span><h4>Formal / polite / functional</h4><p>"I'm afraid we don't have", "dial 0", "leave your luggage", "request a wake-up call".</p></div>
+  </div>
+
+  <!-- TRANSCRIPT BUTTON + bilingual text -->
+  <button id="toggle-reading" class="toggle-reading" aria-expanded="false">📄 Show Full Transcript (English + Português)</button>
+  <div class="reading-text" id="reading-text">
+    <h2>📝 Complete Transcript + Tradução em Português</h2>
+    <div class="speaker-block">
+      <div class="eng"><strong>🎤 RECEPTIONIST:</strong> Good evening. Welcome to Saint John's Manor Hotel. How can I help you?<br>
+      <strong>WOMAN (Lisa):</strong> Hi, I have a reservation under the name Lisa Berardelli.<br>
+      <strong>RECEPTIONIST:</strong> Let me check. Lisa Berardelli. How do you spell that?<br>
+      <strong>WOMAN:</strong> B-E-R-A-R-D-E-DOUBLE L-I.<br>
+      <strong>RECEPTIONIST:</strong> Thank you, Ms. Berardelli. I see a reservation for a twin room for two nights.<br>
+      <strong>WOMAN:</strong> Actually, I booked a single room for one night.<br>
+      <strong>RECEPTIONIST:</strong> I'm terribly sorry. I was looking at a different reservation. Let me find the correct one. Ah, here it is—a single room for one night.<br>
+      <strong>WOMAN:</strong> No problem.<br>
+      <strong>RECEPTIONIST:</strong> May I please see some ID?<br>
+      <strong>WOMAN:</strong> Sure, here's my passport.<br>
+      <strong>RECEPTIONIST:</strong> Thank you. Breakfast is included and is served from 7 am to 10 am in the dining area.<br>
+      <strong>WOMAN:</strong> Great, thanks. Can I have dinner at the restaurant this evening?<br>
+      <strong>RECEPTIONIST:</strong> I'm afraid we don't have any tables available this evening, but you can order room service. Just dial 0 to talk to the reception desk.<br>
+      <strong>WOMAN:</strong> OK, thank you.<br>
+      <strong>RECEPTIONIST:</strong> Here is your key card and the Wi-Fi password. Check-out time is 11 am.<br>
+      <strong>WOMAN:</strong> Is it possible to do a late check-out?<br>
+      <strong>RECEPTIONIST:</strong> Unfortunately, that's not possible, but you can leave your luggage at reception and check out at 12.<br>
+      <strong>WOMAN:</strong> That works. Thank you.<br>
+      <strong>RECEPTIONIST:</strong> Is there anything else you need?<br>
+      <strong>WOMAN:</strong> Yes, actually. My phone is running out of battery, and I forgot my charger. Can I request a wake-up call?<br>
+      <strong>RECEPTIONIST:</strong> Of course, no problem. What time would you like the call?<br>
+      <strong>WOMAN:</strong> At 7:00 am, please. Um, actually, make it 7:30.<br>
+      <strong>RECEPTIONIST:</strong> Of course.<br>
+      <strong>WOMAN:</strong> Thanks.<br>
+      <strong>RECEPTIONIST:</strong> You're welcome. If you need anything else, just let us know. Have a pleasant stay.<br>
+      <strong>WOMAN:</strong> Thank you, goodnight.</div>
+      <div class="por"><strong>🇧🇷 Português (tradução):</strong><br>
+      <strong>RECEPCIONISTA:</strong> Boa noite. Bem-vindo ao Saint John's Manor Hotel. Como posso ajudá-la?<br>
+      <strong>MULHER (Lisa):</strong> Olá, tenho uma reserva em nome de Lisa Berardelli.<br>
+      <strong>RECEPCIONISTA:</strong> Deixe-me verificar. Lisa Berardelli. Como se soletra?<br>
+      <strong>MULHER:</strong> B-E-R-A-R-D-E-DOIS L-I.<br>
+      <strong>RECEPCIONISTA:</strong> Obrigado, Sra. Berardelli. Vejo uma reserva para um quarto twin por duas noites.<br>
+      <strong>MULHER:</strong> Na verdade, eu reservei um quarto individual para uma noite.<br>
+      <strong>RECEPCIONISTA:</strong> Sinto muito. Eu estava olhando para uma reserva diferente. Deixe-me encontrar a correta. Ah, aqui está – um quarto individual para uma noite.<br>
+      <strong>MULHER:</strong> Sem problemas.<br>
+      <strong>RECEPCIONISTA:</strong> Posso ver um documento de identificação?<br>
+      <strong>MULHER:</strong> Claro, aqui está meu passaporte.<br>
+      <strong>RECEPCIONISTA:</strong> Obrigado. O café da manhã está incluído e é servido das 7h às 10h na área de refeições.<br>
+      <strong>MULHER:</strong> Ótimo, obrigada. Posso jantar no restaurante esta noite?<br>
+      <strong>RECEPCIONISTA:</strong> Receio que não tenhamos mesas disponíveis esta noite, mas você pode pedir serviço de quarto. Basta discar 0 para falar com a recepção.<br>
+      <strong>MULHER:</strong> OK, obrigada.<br>
+      <strong>RECEPCIONISTA:</strong> Aqui está seu cartão-chave e a senha do Wi-Fi. O horário do check-out é às 11h.<br>
+      <strong>MULHER:</strong> É possível fazer um late check-out?<br>
+      <strong>RECEPCIONISTA:</strong> Infelizmente, não é possível, mas você pode deixar sua bagagem na recepção e fazer o check-out às 12h.<br>
+      <strong>MULHER:</strong> Funciona para mim. Obrigada.<br>
+      <strong>RECEPCIONISTA:</strong> Precisa de mais alguma coisa?<br>
+      <strong>MULHER:</strong> Sim, na verdade. Minha bateria está acabando e esqueci meu carregador. Posso solicitar um wake-up call (chamado para despertar)?<br>
+      <strong>RECEPCIONISTA:</strong> Claro, sem problema. Que horas você gostaria da chamada?<br>
+      <strong>MULHER:</strong> Às 7:00, por favor. Hum, na verdade, às 7:30.<br>
+      <strong>RECEPCIONISTA:</strong> Certo.<br>
+      <strong>MULHER:</strong> Obrigada.<br>
+      <strong>RECEPCIONISTA:</strong> De nada. Se precisar de algo mais, é só nos avisar. Tenha uma estadia agradável.<br>
+      <strong>MULHER:</strong> Obrigada, boa noite.</div>
+    </div>
+    <p style="margin-top:12px;">🎧 Cambridge tip: Listen for spelling, numbers (times, dates), and polite corrections – key for detail questions.</p>
+  </div>
+
+  <!-- QUIZ CONTAINER 20 questions -->
+  <div class="quiz-container">
+    <div class="progress-container">
+      <div class="question-count">Question <span id="current">1</span> of <span id="total">20</span></div>
+      <div class="progress-bar" aria-hidden="true"><div class="progress" id="progress"></div></div>
+    </div>
+    <div class="question-container">
+      <div class="question-text" id="question"></div>
+      <div class="options-container" id="options"></div>
+      <div class="feedback" id="feedback" role="status"></div>
+      <div class="explanation" id="explanation"></div>
+    </div>
+    <div class="buttons">
+      <button id="prev-btn" disabled>◀ Previous</button>
+      <button id="next-btn">Next ▶</button>
+    </div>
+    <div class="results" id="results">
+      <h2>🎯 Cambridge Listening Practice Completed!</h2>
+      <svg class="circle-chart" viewBox="0 0 36 36" width="170" height="170">
+        <circle class="circle-bg" cx="18" cy="18" r="16"></circle>
+        <circle class="circle" cx="18" cy="18" r="16" stroke="#2c7da0" stroke-dasharray="0,100"></circle>
+        <g class="circle-chart-text"><text x="18" y="20.5" text-anchor="middle" font-size="8" fill="#2c7da0">0%</text></g>
+      </svg>
+      <div class="score" id="final-score">Score: 0/20</div>
+      <button id="restart-btn">⟳ Restart Cambridge Practice</button>
+    </div>
+  </div>
+
+<footer style="text-align:center;margin-top:40px;color:#777;">
+       Material criado para estudo — Edson D'Aguiar<br>
+      <span class="copyright">© @InglêsFácilGratuito</span>
+</footer>
+</div>
+
+<script>
+  // 20 QUESTIONS (original 7 + 13 new B1/B2 inference, vocabulary, detail)
+  const quizData = [
+    { q: "1. What's Lisa's surname?", opts: ["A - Berardelli", "B - Bernardeli", "C - Bianardelli"], ans: "A", exp: "🎤 Lisa spells: B-E-R-A-R-D-E-DOUBLE L-I → Berardelli." },
+    { q: "2. What room has Lisa booked?", opts: ["A - double", "B - twin", "C - single"], ans: "C", exp: "Lisa corrects: 'I booked a single room for one night.'" },
+    { q: "3. What was the problem with the reservation?", opts: ["A - Lisa booked a different room", "B - The computer didn't show a reservation", "C - The receptionist made a mistake"], ans: "C", exp: "Receptionist looked at wrong reservation; admits error: 'I was looking at a different reservation.'" },
+    { q: "4. Where can Lisa have dinner today?", opts: ["A - In the dining area", "B - In the restaurant", "C - In her room"], ans: "C", exp: "No tables in restaurant → 'you can order room service' → dinner in room." },
+    { q: "5. What time will Lisa check out tomorrow?", opts: ["A - 12 pm", "B - 11 am", "C - Before 11 am"], ans: "A", exp: "Check-out 11 am, but she can leave luggage and check out at 12. She agrees: 'That works.'" },
+    { q: "6. What does Lisa ask the receptionist?", opts: ["A - She asks her to wake her up tomorrow.", "B - She asks her for a phone charger.", "C - She asks her to let her charge her phone."], ans: "A", exp: "Lisa: 'Can I request a wake-up call?'" },
+    { q: "7. What time does Lisa want to get up tomorrow?", opts: ["A - 7:00 am", "B - 7:30 am", "C - 8:00 am"], ans: "B", exp: "Initially 7:00, then changes: 'make it 7:30.'" },
+    { q: "8. How does Lisa spell her surname?", opts: ["A - B-E-R-A-R-D-E-L-L-I", "B - B-E-R-A-R-D-E-DOUBLE L-I", "C - B-E-R-R-A-R-D-E-L-L-I"], ans: "B", exp: "Explicit spelling: 'B-E-R-A-R-D-E-DOUBLE L-I'." },
+    { q: "9. What identification does Lisa provide?", opts: ["A - Driver's license", "B - ID card", "C - Passport"], ans: "C", exp: "Lisa: 'Sure, here's my passport.'" },
+    { q: "10. Breakfast is served until what time?", opts: ["A - 7 am", "B - 10 am", "C - 11 am"], ans: "B", exp: "Receptionist: 'served from 7 am to 10 am'." },
+    { q: "11. Why can't Lisa eat at the restaurant?", opts: ["A - It's closed", "B - No tables available", "C - She doesn't have a reservation"], ans: "B", exp: "'I'm afraid we don't have any tables available this evening.'" },
+    { q: "12. What does 'dial 0' refer to?", opts: ["A - Room service number", "B - Reception desk", "C - Emergency line"], ans: "B", exp: "'Just dial 0 to talk to the reception desk.'" },
+    { q: "13. What is the standard check-out time?", opts: ["A - 10 am", "B - 11 am", "C - 12 pm"], ans: "B", exp: "'Check-out time is 11 am.'" },
+    { q: "14. What does the receptionist suggest instead of late check-out?", opts: ["A - Leave luggage and check out at 12", "B - Pay extra for late check-out", "C - Change room"], ans: "A", exp: "'you can leave your luggage at reception and check out at 12.'" },
+    { q: "15. Why does Lisa want a wake-up call?", opts: ["A - She has an early meeting", "B - Her phone battery is low and she forgot charger", "C - She doesn't have an alarm clock"], ans: "B", exp: "Lisa: 'My phone is running out of battery, and I forgot my charger. Can I request a wake-up call?'" },
+    { q: "16. What does Lisa forget to bring?", opts: ["A - Toothbrush", "B - Charger", "C - Passport"], ans: "B", exp: "'I forgot my charger.'" },
+    { q: "17. The receptionist's tone when correcting the reservation is...", opts: ["A - Angry", "B - Apologetic and polite", "C - Indifferent"], ans: "B", exp: "'I'm terribly sorry' – shows apology and professionalism." },
+    { q: "18. What can be inferred about the hotel's restaurant?", opts: ["A - It is very popular", "B - It only serves breakfast", "C - It closes early"], ans: "A", exp: "No tables available in the evening → suggests it's busy/popular." },
+    { q: "19. Lisa's final check-out time will be...", opts: ["A - 11 am", "B - 12 pm", "C - Before 11 am"], ans: "B", exp: "She agrees to leave luggage and check out at 12 (noon)." },
+    { q: "20. Which phrase shows that the receptionist is helpful?", opts: ["A - 'I'm afraid'", "B - 'Of course, no problem'", "C - 'Unfortunately'"], ans: "B", exp: "When Lisa requests wake-up call, receptionist says 'Of course, no problem' – positive helpful language." }
+  ];
+
+  // DOM elements
+  const questionEl = document.getElementById('question');
+  const optionsEl = document.getElementById('options');
+  const feedbackEl = document.getElementById('feedback');
+  const explanationEl = document.getElementById('explanation');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const restartBtn = document.getElementById('restart-btn');
+  const resultsDiv = document.getElementById('results');
+  const progressFill = document.getElementById('progress');
+  const currentSpan = document.getElementById('current');
+  const totalSpan = document.getElementById('total');
+  const finalScoreSpan = document.getElementById('final-score');
+  const circleSvg = document.querySelector('.circle');
+  const circleText = document.querySelector('.circle-chart-text text');
+  const readingDiv = document.getElementById('reading-text');
+  const toggleReadingBtn = document.getElementById('toggle-reading');
+
+  let currentQuestion = 0, score = 0;
+  let userAnswers = new Array(quizData.length).fill(null);
+
+  function updateProgressBar() { progressFill.style.width = `${((currentQuestion+1)/quizData.length)*100}%`; }
+  function showFeedbackForCurrent() {
+    const selected = userAnswers[currentQuestion];
+    if (!selected) return;
+    const isCorrect = (selected === quizData[currentQuestion].ans);
+    feedbackEl.textContent = isCorrect ? '✓ Correct! Great listening – focus on details & inference.' : '✗ Not quite. Review the transcript and try again.';
+    feedbackEl.className = isCorrect ? 'feedback correct' : 'feedback incorrect';
+    feedbackEl.style.display = 'block';
+    explanationEl.innerHTML = `<strong>📌 Cambridge Explanation:</strong> ${quizData[currentQuestion].exp}<br><span style="font-size:0.85rem;">💡 Tip: Listen for corrections, numbers, and polite phrases.</span>`;
+    explanationEl.style.display = 'block';
+  }
+
+  function renderQuestion() {
+    const q = quizData[currentQuestion];
+    currentSpan.textContent = currentQuestion+1;
+    questionEl.textContent = q.q;
+    optionsEl.innerHTML = '';
+    const saved = userAnswers[currentQuestion];
+    q.opts.forEach((opt, idx) => {
+      const optLetter = opt.charAt(0);
+      const div = document.createElement('div'); div.className = 'option';
+      if (saved !== null) { if (optLetter === q.ans) div.classList.add('correct'); else if (optLetter === saved && saved !== q.ans) div.classList.add('incorrect'); }
+      const radio = document.createElement('input'); radio.type = 'radio'; radio.name = 'answer'; radio.value = optLetter; radio.id = `opt_${currentQuestion}_${idx}`;
+      if (saved !== null) radio.disabled = true; if (saved === optLetter) radio.checked = true;
+      const label = document.createElement('label'); label.htmlFor = radio.id; label.textContent = ` ${opt}`;
+      div.appendChild(radio); div.appendChild(label);
+      if (saved === null) radio.addEventListener('change', (e) => { if(e.target.checked){ userAnswers[currentQuestion] = optLetter; if(optLetter === q.ans) score++; renderQuestion(); updateNavButtons(); } });
+      optionsEl.appendChild(div);
+    });
+    if (saved !== null) showFeedbackForCurrent(); else { feedbackEl.style.display = 'none'; explanationEl.style.display = 'none'; }
+    updateNavButtons(); updateProgressBar();
+  }
+
+  function updateNavButtons() {
+    prevBtn.disabled = (currentQuestion === 0);
+    const isAnswered = (userAnswers[currentQuestion] !== null);
+    if (currentQuestion === quizData.length-1) {
+      nextBtn.textContent = 'Finish';
+      if (isAnswered) { nextBtn.removeEventListener('click', finishQuiz); nextBtn.addEventListener('click', finishQuiz, { once: true }); }
+      else nextBtn.removeEventListener('click', finishQuiz);
+    } else { nextBtn.textContent = 'Next'; nextBtn.removeEventListener('click', finishQuiz); }
+    nextBtn.disabled = !isAnswered;
+  }
+
+  function showNext() { if (currentQuestion < quizData.length-1) { currentQuestion++; renderQuestion(); } }
+  function showPrev() { if (currentQuestion > 0) { currentQuestion--; renderQuestion(); } }
+  function finishQuiz() {
+    document.querySelector('.question-container').style.display = 'none';
+    document.querySelector('.buttons').style.display = 'none';
+    resultsDiv.style.display = 'block';
+    const percent = (score/quizData.length)*100;
+    finalScoreSpan.textContent = `Score: ${score}/${quizData.length}`;
+    circleSvg?.setAttribute('stroke-dasharray', `${percent}, 100`);
+    if(circleText) circleText.textContent = `${Math.round(percent)}%`;
+    if(percent<50) circleSvg?.setAttribute('stroke','#e74c3c');
+    else if(percent<80) circleSvg?.setAttribute('stroke','#f39c12');
+    else circleSvg?.setAttribute('stroke','#2ecc71');
+  }
+  function restartQuiz() {
+    currentQuestion = 0; score = 0; userAnswers.fill(null);
+    document.querySelector('.question-container').style.display = 'block';
+    document.querySelector('.buttons').style.display = 'flex';
+    resultsDiv.style.display = 'none';
+    nextBtn.removeEventListener('click', finishQuiz);
+    renderQuestion();
+  }
+
+  prevBtn.addEventListener('click', showPrev);
+  nextBtn.addEventListener('click', () => { if(currentQuestion === quizData.length-1 && userAnswers[currentQuestion] !== null) finishQuiz(); else showNext(); });
+  restartBtn.addEventListener('click', restartQuiz);
+  toggleReadingBtn.addEventListener('click', () => { readingDiv.classList.toggle('show'); toggleReadingBtn.textContent = readingDiv.classList.contains('show') ? '📖 Hide Transcript' : '📄 Show Full Transcript (English + Português)'; });
+  totalSpan.textContent = quizData.length;
+  renderQuestion();
+  readingDiv.classList.remove('show');
+</script>
+</body>
+</html>
