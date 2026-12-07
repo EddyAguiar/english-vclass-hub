@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="English VClass — Aula • Sequence Words">
+<title>English VClass • Aula • Sequence Words</title>
+<style>
+:root{
+  --primary:#123c69;
+  --secondary:#1f7a8c;
+  --accent:#f4b942;
+  --light:#f4f7fb;
+  --dark:#17202a;
+  --muted:#667085;
+  --green:#16803c;
+  --green-bg:#eaf7ee;
+  --red:#c62828;
+  --red-bg:#fdecec;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(18,60,105,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:28px 16px 34px;
+}
+.header-inner{max-width:980px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95;font-size:1rem}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:10%;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid #e5e7eb;
+  overflow-x:auto;white-space:nowrap;
+}
+nav .nav-inner{max-width:980px;margin:auto;display:flex}
+nav a{
+  display:inline-block;padding:12px 14px;color:var(--primary);
+  text-decoration:none;font-weight:700;font-size:.9rem;
+}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+.card{
+  background:white;border-radius:var(--radius);padding:22px;
+  margin:18px 0;box-shadow:var(--shadow);
+}
+.card h2{color:var(--primary);margin-top:0;font-size:1.45rem}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800;
+}
+.goal-list{padding-left:20px}
+.goal-list li{margin:7px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px;border-bottom:1px solid #e8ebef;text-align:left}
+th{background:#eef4fa;color:var(--primary)}
+.example{
+  background:#f8fafc;border-left:5px solid var(--secondary);
+  padding:13px 15px;margin:12px 0;border-radius:8px;
+}
+.example-audio{
+  display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.audio-btn{
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:30px;padding:4px 12px;font-size:.75rem;
+  font-weight:700;color:var(--primary);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:white;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{
+  background:#fff8e7;border-left:5px solid var(--accent);
+  padding:14px;border-radius:8px;margin-top:14px;
+}
+.exercise{
+  border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:14px 0;
+}
+input[type="text"],textarea,select{
+  width:100%;padding:12px;border:1px solid #ccd5df;border-radius:10px;
+  font:inherit;background:white;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  border:0;border-radius:12px;padding:12px 17px;
+  background:var(--primary);color:white;font-weight:800;
+  cursor:pointer;font-size:1rem;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+.feedback{
+  margin-top:10px;padding:11px;border-radius:10px;font-weight:700;display:none;
+}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{
+  display:block;width:100%;text-align:left;margin:8px 0;
+  background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9;
+}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{
+  text-align:center;background:#eef4fa;border-radius:16px;padding:20px;
+  margin-top:20px;
+}
+.score strong{font-size:2.2rem;color:var(--primary)}
+.audio-box{
+  text-align:center;background:#f5f8fb;border-radius:15px;padding:20px;
+}
+#transcript{display:none;margin-top:15px}
+.speaking-card{
+  background:linear-gradient(135deg,#f5f8fb,#ffffff);
+  border:1px solid #e0e7ef;
+}
+footer{
+  text-align:center;margin-top:30px;padding:28px 15px;
+  color:#777;background:white;border-top:1px solid #e5e7eb;
+}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
+
+/* Concept cards */
+.concept-card{
+  border:1px solid #e3e8ef;
+  border-radius:16px;
+  padding:18px;
+  margin:16px 0;
+  background:linear-gradient(135deg,#f8fafc,#ffffff);
+}
+.concept-header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;margin-bottom:10px;
+}
+.concept-title{font-weight:800;color:var(--primary);font-size:1.05rem;}
+.concept-level{
+  background:#e8f2fb;color:var(--primary);
+  padding:3px 10px;border-radius:999px;
+  font-size:.72rem;font-weight:800;letter-spacing:.5px;
+}
+.concept-question{
+  font-weight:700;color:var(--dark);margin:8px 0;
+}
+.concept-answer{
+  background:#f0f9ff;border-left:4px solid var(--primary);
+  padding:12px 14px;border-radius:8px;margin:10px 0;
+  color:#0c4a6e;
+}
+.concept-pt{color:var(--muted);font-size:.92rem;margin:6px 0;}
+.concept-example{
+  background:#f8fafc;border-radius:8px;padding:10px 12px;
+  margin:8px 0;font-size:.92rem;
+}
+.concept-example strong{color:var(--primary);}
+.vocab-audio{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:20px;padding:3px 10px;margin:3px 4px 3px 0;
+  font-size:.78rem;font-weight:600;color:var(--primary);cursor:pointer;
+}
+.vocab-audio:hover{background:#d0d9e6;}
+
+@media(max-width:600px){
+  header{padding-top:23px}
+  .card{padding:18px;margin:14px 0}
+  nav a{padding:11px 12px;font-size:.82rem}
+  button{width:100%;margin-top:5px}
+  .audio-btn{width:auto;margin-top:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">English VClass • Edson D'Aguiar</div>
+    <h1>Aula — Sequence Words</h1>
+    <p>Order of Events · Beginning · Middle · Interruption · Ending · Narrative & Procedure</p>
+    <div class="progress-wrap" aria-label="Progresso da aula"><div class="progress" id="globalProgress"></div></div>
+    <p class="small" style="color:white;margin-top:8px"><span id="progressLabel">0</span>% concluído • English Foundations • Módulo Sequence Words</p>
+  </div>
+</header>
+
+<nav aria-label="Navegação da aula">
+  <div class="nav-inner">
+    <a href="#objetivos" data-section="objetivos">Objetivos</a>
+    <a href="#concepts" data-section="concepts">Concepts</a>
+    <a href="#beginning" data-section="beginning">Beginning</a>
+    <a href="#middle" data-section="middle">Middle</a>
+    <a href="#interruption" data-section="interruption">Interruption</a>
+    <a href="#ending" data-section="ending">Ending</a>
+    <a href="#examples" data-section="examples">Examples</a>
+    <a href="#exercises" data-section="exercises">Exercises</a>
+    <a href="#listening" data-section="listening">Listening</a>
+    <a href="#quiz" data-section="quiz">Quiz</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========== OBJETIVOS ========== -->
+<section class="card" id="objetivos">
+  <span class="badge">A2–B2 • SEQUENCE WORDS</span>
+  <h2>🎯 Objetivos da aula</h2>
+  <p>Esta aula ensina como usar <strong>sequence words</strong> (palavras de sequência) para organizar eventos em narrativas e procedimentos. Ao final, você deverá ser capaz de:</p>
+  <ul class="goal-list">
+    <li>Entender o que são <strong>sequence words</strong> e por que são essenciais para a clareza.</li>
+    <li>Usar corretamente as palavras de <strong>início</strong>: first, at the beginning, initially, to begin, once...</li>
+    <li>Usar palavras de <strong>meio</strong>: next, then, after that, meanwhile, later, second, third, subsequently...</li>
+    <li>Usar palavras de <strong>interrupção</strong>: suddenly, all of a sudden, but then...</li>
+    <li>Usar palavras de <strong>fim</strong>: finally, in the end, at the end, in conclusion, to conclude, eventually...</li>
+    <li>Identificar a <strong>função</strong> de cada sequence word em um texto.</li>
+    <li>Contar uma história ou descrever um procedimento em ordem lógica.</li>
+    <li>Melhorar a <strong>compreensão auditiva</strong> com um texto narrativo cheio de sequence words.</li>
+  </ul>
+</section>
+
+<!-- ========== CONCEPTS ========== -->
+<section class="card" id="concepts">
+  <h2>📘 1. Key Concepts — What Are Sequence Words?</h2>
+  <p>Sequence words são palavras que nos ajudam a entender a <strong>ordem dos eventos</strong> em uma narrativa ou texto. Elas são como sinais que indicam o que aconteceu primeiro, o que aconteceu depois e o que aconteceu de inesperado.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Affirmation — Definition</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-question">❓ What is a sequence word?</div>
+    <div class="exercise" id="concept1-ex">
+      <button class="option" onclick="answerConcept(this, true, 'concept1-ex')">A word that helps us understand the order of events in a narrative or text.</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept1-ex')">A word that describes a person's feelings.</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept1-ex')">A word that shows the past tense of a verb.</button>
+      <div class="feedback"></div>
+    </div>
+    <div class="concept-answer">✅ Sequence words <strong>signal the order of events</strong>. They tell us what happened first, next, and last. They are also called <strong>time order words</strong> or <strong>sequential transition words</strong>.</div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>First, I woke up. Then, I ate breakfast. Finally, I went to work.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="First, I woke up. Then, I ate breakfast. Finally, I went to work." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="First, I woke up. Then, I ate breakfast. Finally, I went to work." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="sequence" data-accent="us">🔊 sequence → sequência</span>
+      <span class="vocab-audio" data-phrase="order of events" data-accent="us">🔊 order of events → ordem dos eventos</span>
+      <span class="vocab-audio" data-phrase="narrative" data-accent="us">🔊 narrative → narrativa</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">❓ Doubt — Why Do We Use Them?</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-question">❓ Why are sequence words important?</div>
+    <div class="exercise" id="concept2-ex">
+      <button class="option" onclick="answerConcept(this, true, 'concept2-ex')">They help the reader understand the order of events in a story or procedure.</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept2-ex')">They make sentences longer.</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept2-ex')">They replace verbs.</button>
+      <div class="feedback"></div>
+    </div>
+    <div class="concept-answer">✅ They <strong>guide the reader</strong> through events and show how events relate to each other in time. Without them, a narrative would be confusing.</div>
+    <div class="concept-example">
+      <strong>Compare:</strong> <em>I woke up. I ate. I worked.</em> (confusing) → <em><strong>First</strong>, I woke up. <strong>Then</strong>, I ate. <strong>After that</strong>, I worked.</em> (clear)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="First, I woke up. Then, I ate. After that, I worked." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="First, I woke up. Then, I ate. After that, I worked." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="transition" data-accent="us">🔊 transition → transição</span>
+      <span class="vocab-audio" data-phrase="procedure" data-accent="us">🔊 procedure → procedimento</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🔄 Frequency — Most Common</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-question">❓ Which sequence words are most common?</div>
+    <div class="exercise" id="concept3-ex">
+      <button class="option" onclick="answerConcept(this, true, 'concept3-ex')">First, next, then, after that, finally.</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept3-ex')">Suddenly, all of a sudden, but then.</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept3-ex')">In conclusion, to summarise.</button>
+      <div class="feedback"></div>
+    </div>
+    <div class="concept-answer">✅ The most common sequence words are: <strong>First, Next, Then, After that, Finally</strong>. They are used to show the sequence and order of events or ideas.</div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>First, I wake up. Next, I eat breakfast. Then, I work. After that, I have lunch. Finally, I go home.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="First, I wake up. Next, I eat breakfast. Then, I work. After that, I have lunch. Finally, I go home." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="First, I wake up. Next, I eat breakfast. Then, I work. After that, I have lunch. Finally, I go home." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="first" data-accent="us">🔊 first → primeiro</span>
+      <span class="vocab-audio" data-phrase="next" data-accent="us">🔊 next → em seguida</span>
+      <span class="vocab-audio" data-phrase="finally" data-accent="us">🔊 finally → finalmente</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BEGINNING ========== -->
+<section class="card" id="beginning">
+  <h2>🚀 2. Beginning — Starting a Story or Procedure</h2>
+  <p>Estas palavras sinalizam o <strong>início</strong> de uma história ou o <strong>primeiro passo</strong> de um procedimento.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Sequence Word</th><th>Use</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>At the beginning</strong></td>
+          <td>signals an event at the beginning of a story, including a long story</td>
+          <td>At the beginning of the story, she was alone.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="At the beginning of the story, she was alone." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="At the beginning of the story, she was alone." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Initially</strong></td>
+          <td>signals an initial state that may change later</td>
+          <td>Initially, I didn't like the job, but now I love it.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Initially, I didn't like the job, but now I love it." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Initially, I didn't like the job, but now I love it." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>First</strong></td>
+          <td>signals the first thing someone did, or the first step</td>
+          <td>First, turn on the computer.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="First, turn on the computer." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="First, turn on the computer." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>To begin</strong></td>
+          <td>signals the first step in a multi-step procedure</td>
+          <td>To begin, make sure you are sitting with good posture.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="To begin, make sure you are sitting with good posture." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="To begin, make sure you are sitting with good posture." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>First of all</strong></td>
+          <td>emphasizes the very first point</td>
+          <td>First of all, I'd like to thank everyone.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="First of all, I'd like to thank everyone." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="First of all, I'd like to thank everyone." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Once upon a time</strong></td>
+          <td>traditional story opening (fairy tales)</td>
+          <td>Once upon a time, there was a princess.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Once upon a time, there was a princess." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Once upon a time, there was a princess." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>One day</strong></td>
+          <td>signals the start of a specific event</td>
+          <td>One day, I decided to change my life.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="One day, I decided to change my life." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="One day, I decided to change my life." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Firstly</strong></td>
+          <td>formal first point (essays, presentations)</td>
+          <td>Firstly, I will explain the problem.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Firstly, I will explain the problem." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Firstly, I will explain the problem." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>To start</strong></td>
+          <td>informal first step</td>
+          <td>To start, let's review the basics.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="To start, let's review the basics." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="To start, let's review the basics." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Once</strong></td>
+          <td>signals a single completed action</td>
+          <td>Once you finish, let me know.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Once you finish, let me know." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Once you finish, let me know." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Use <strong>First</strong> para o primeiro passo, <strong>At the beginning</strong> para o início de uma história longa, e <strong>Initially</strong> quando algo muda depois.
+  </div>
+</section>
+
+<!-- ========== MIDDLE ========== -->
+<section class="card" id="middle">
+  <h2>🔗 3. Middle — Continuing the Story or Procedure</h2>
+  <p>Estas palavras sinalizam o <strong>próximo evento</strong> ou o <strong>próximo passo</strong> de um procedimento.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Sequence Word</th><th>Use</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Then</strong></td>
+          <td>signals the next event in a story</td>
+          <td>Then, I ate breakfast.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Then, I ate breakfast." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Then, I ate breakfast." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>After that</strong></td>
+          <td>signals the next event or next step</td>
+          <td>After that, I worked on my computer.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="After that, I worked on my computer." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="After that, I worked on my computer." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Meanwhile</strong></td>
+          <td>signals an event that overlapped in time</td>
+          <td>I went to buy groceries. Meanwhile, the dog started tearing up the couch.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I went to buy groceries. Meanwhile, the dog started tearing up the couch." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I went to buy groceries. Meanwhile, the dog started tearing up the couch." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Later</strong></td>
+          <td>signals an event after a lapse of time</td>
+          <td>The cat was sound asleep. Later, when I checked on her, she was gone.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="The cat was sound asleep. Later, when I checked on her, she was gone." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="The cat was sound asleep. Later, when I checked on her, she was gone." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Next</strong></td>
+          <td>signals the next event or next step</td>
+          <td>Next, I eat my breakfast.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Next, I eat my breakfast." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Next, I eat my breakfast." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Second</strong></td>
+          <td>the second step in a procedure</td>
+          <td>Second, add the sugar.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Second, add the sugar." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Second, add the sugar." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Third</strong></td>
+          <td>the third step in a procedure</td>
+          <td>Third, mix everything together.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Third, mix everything together." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Third, mix everything together." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Soon</strong></td>
+          <td>signals an event happening shortly after</td>
+          <td>Soon, the rain stopped and we went out.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Soon, the rain stopped and we went out." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Soon, the rain stopped and we went out." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>After a while</strong></td>
+          <td>signals an event after some time has passed</td>
+          <td>After a while, I felt much better.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="After a while, I felt much better." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="After a while, I felt much better." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Subsequently</strong></td>
+          <td>formal: signals the next event</td>
+          <td>Subsequently, the company changed its strategy.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Subsequently, the company changed its strategy." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Subsequently, the company changed its strategy." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Moreover / Furthermore</strong></td>
+          <td>formal: adds another point</td>
+          <td>Moreover, the results were excellent.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Moreover, the results were excellent." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Moreover, the results were excellent." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>In addition / Also</strong></td>
+          <td>adds more information</td>
+          <td>In addition, we need more time.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="In addition, we need more time." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="In addition, we need more time." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>And</strong></td>
+          <td>simple addition</td>
+          <td>I woke up and had breakfast.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I woke up and had breakfast." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I woke up and had breakfast." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Before / After</strong></td>
+          <td>show time relationship</td>
+          <td>After I ate, I went to work.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="After I ate, I went to work." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="After I ate, I went to work." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> <strong>Then</strong> e <strong>Next</strong> são os mais comuns para o próximo evento. Use <strong>Meanwhile</strong> para ações simultâneas e <strong>Later</strong> para um intervalo de tempo.
+  </div>
+</section>
+
+<!-- ========== INTERRUPTION ========== -->
+<section class="card" id="interruption">
+  <h2>⚡ 4. Interruption — Something Unexpected</h2>
+  <p>Estas palavras sinalizam um <strong>evento inesperado</strong> que muda a direção da história.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Sequence Word</th><th>Use</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Suddenly</strong></td>
+          <td>signals an unexpected event</td>
+          <td>Suddenly, the phone rang.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Suddenly, the phone rang." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Suddenly, the phone rang." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>All of a sudden</strong></td>
+          <td>signals an unexpected event (informal)</td>
+          <td>I was watching a movie. All of a sudden, the power went out.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I was watching a movie. All of a sudden, the power went out." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I was watching a movie. All of a sudden, the power went out." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>But then</strong></td>
+          <td>signals an unexpected event that changes the story's direction</td>
+          <td>We decided to go to the beach. But then a huge thunderstorm ruined our plans.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="We decided to go to the beach. But then a huge thunderstorm ruined our plans." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="We decided to go to the beach. But then a huge thunderstorm ruined our plans." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> <strong>Suddenly</strong> e <strong>All of a sudden</strong> são quase sinônimos. <strong>But then</strong> mostra que a história mudou de direção.
+  </div>
+</section>
+
+<!-- ========== ENDING ========== -->
+<section class="card" id="ending">
+  <h2>🏁 5. Ending — Closing the Story or Procedure</h2>
+  <p>Estas palavras sinalizam o <strong>último evento</strong> de uma história ou a <strong>conclusão</strong> de um argumento.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Sequence Word</th><th>Use</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Finally</strong></td>
+          <td>signals the last event, or an event after a long delay</td>
+          <td>Finally, I finished my work.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Finally, I finished my work." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Finally, I finished my work." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>In the end</strong></td>
+          <td>signals the resolution of a conflict in a story</td>
+          <td>In the end, everything worked out.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="In the end, everything worked out." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="In the end, everything worked out." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>At the end</strong></td>
+          <td>signals the last moment of a period of time (followed by "of")</td>
+          <td>At the end of the performance, the audience gave a standing ovation.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="At the end of the performance, the audience gave a standing ovation." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="At the end of the performance, the audience gave a standing ovation." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>In conclusion</strong></td>
+          <td>signals a summary of the main point of an argument</td>
+          <td>In conclusion, we need to change our strategy.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="In conclusion, we need to change our strategy." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="In conclusion, we need to change our strategy." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>To conclude</strong></td>
+          <td>like "in conclusion" — summary of the main point</td>
+          <td>To conclude, I'd like to thank everyone for coming.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="To conclude, I'd like to thank everyone for coming." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="To conclude, I'd like to thank everyone for coming." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>At last</strong></td>
+          <td>signals something long-awaited</td>
+          <td>At last, the holidays arrived!</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="At last, the holidays arrived!" data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="At last, the holidays arrived!" data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>To summarise</strong></td>
+          <td>signals a summary</td>
+          <td>To summarise, we have three main points.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="To summarise, we have three main points." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="To summarise, we have three main points." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Afterwards</strong></td>
+          <td>signals an event after the previous one</td>
+          <td>We had dinner. Afterwards, we watched a film.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="We had dinner. Afterwards, we watched a film." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="We had dinner. Afterwards, we watched a film." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Lastly</strong></td>
+          <td>final point (formal)</td>
+          <td>Lastly, I'd like to mention the budget.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Lastly, I'd like to mention the budget." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Lastly, I'd like to mention the budget." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>After all</strong></td>
+          <td>signals a conclusion after considering everything</td>
+          <td>After all, it was worth the effort.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="After all, it was worth the effort." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="After all, it was worth the effort." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>By the end</strong></td>
+          <td>signals the final point of a period</td>
+          <td>By the end of the day, I was exhausted.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="By the end of the day, I was exhausted." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="By the end of the day, I was exhausted." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Eventually</strong></td>
+          <td>signals something that happened after a long time</td>
+          <td>Eventually, we found the right solution.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Eventually, we found the right solution." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Eventually, we found the right solution." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> <strong>Finally</strong> é o mais comum para o último evento. <strong>In the end</strong> resolve um conflito. <strong>In conclusion / To conclude / To summarise</strong> são formais e usados em apresentações e redações.
+  </div>
+</section>
+
+<!-- ========== EXAMPLES ========== -->
+<section class="card" id="examples">
+  <h2>📝 6. Examples — A Story with Sequence Words</h2>
+  <p>Veja como as sequence words guiam o leitor através dos eventos. Este é o exemplo clássico de uma história com sete sequence words.</p>
+
+  <div class="example">
+    <div class="en">
+      It started like a normal day. <strong>First</strong>, I got out of bed and took a shower like I always do. <strong>Then</strong> I got a quick breakfast and walked to school. <strong>All of a sudden</strong>, as I was walking, a bicyclist ran into me a block from the school and pinned me against a fence. My whole body hurt! I was scared and started crying. <strong>Meanwhile</strong>, the bicyclist called for help. <strong>Then</strong> the ambulance arrived and took me to the hospital. I kept asking the nurses to call my parents, but they didn't arrive. <strong>Finally</strong>, after two hours, my parents showed up. The doctors and nurses took great care of me. <strong>In the end</strong>, I just have a few stitches, and a story to tell!
+    </div>
+    <div class="pt">
+      Tudo começou como um dia normal. <strong>Primeiro</strong>, saí da cama e tomei um banho como sempre faço. <strong>Depois</strong>, tomei um café rápido e caminhei para a escola. <strong>De repente</strong>, enquanto caminhava, um ciclista bateu em mim a um quarteirão da escola e me prensou contra uma cerca. Meu corpo inteiro doía! Fiquei assustado e comecei a chorar. <strong>Enquanto isso</strong>, o ciclista chamou ajuda. <strong>Então</strong> a ambulância chegou e me levou ao hospital. Fiquei pedindo às enfermeiras que chamassem meus pais, mas eles não chegavam. <strong>Finalmente</strong>, após duas horas, meus pais apareceram. Os médicos e enfermeiras cuidaram muito bem de mim. <strong>No final</strong>, só tenho alguns pontos e uma história para contar!
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="It started like a normal day. First, I got out of bed and took a shower like I always do. Then I got a quick breakfast and walked to school. All of a sudden, as I was walking, a bicyclist ran into me a block from the school and pinned me against a fence. My whole body hurt! I was scared and started crying. Meanwhile, the bicyclist called for help. Then the ambulance arrived and took me to the hospital. I kept asking the nurses to call my parents, but they didn't arrive. Finally, after two hours, my parents showed up. The doctors and nurses took great care of me. In the end, I just have a few stitches, and a story to tell!" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="It started like a normal day. First, I got out of bed and took a shower like I always do. Then I got a quick breakfast and walked to school. All of a sudden, as I was walking, a bicyclist ran into me a block from the school and pinned me against a fence. My whole body hurt! I was scared and started crying. Meanwhile, the bicyclist called for help. Then the ambulance arrived and took me to the hospital. I kept asking the nurses to call my parents, but they didn't arrive. Finally, after two hours, my parents showed up. The doctors and nurses took great care of me. In the end, I just have a few stitches, and a story to tell!" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Análise:</strong><br>
+    <strong>First</strong> → primeiros dois eventos (sair da cama, tomar banho).<br>
+    <strong>Then</strong> → próximos dois eventos (café, caminhar para a escola).<br>
+    <strong>All of a sudden</strong> → evento inesperado (ser atingido pelo ciclista).<br>
+    <strong>Meanwhile</strong> → algo acontecendo ao mesmo tempo (o ciclista chamando ajuda).<br>
+    <strong>Then</strong> → próximo evento (a ambulância chegando).<br>
+    <strong>Finally</strong> → a chegada atrasada dos pais após horas.<br>
+    <strong>In the end</strong> → a resolução da história (pontos e memórias).
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>Daily Routine Example:</strong></div>
+    <div>
+      <strong>First,</strong> I wake up at 7 a.m. <strong>Next,</strong> I eat my breakfast at 7:30. <strong>Then,</strong> I work on my computer and check my emails. <strong>After that,</strong> I have a lunch break at noon. <strong>Finally,</strong> I finish work at 6 p.m. and go home.
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="First, I wake up at 7 a.m. Next, I eat my breakfast at 7:30. Then, I work on my computer and check my emails. After that, I have a lunch break at noon. Finally, I finish work at 6 p.m. and go home." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="First, I wake up at 7 a.m. Next, I eat my breakfast at 7:30. Then, I work on my computer and check my emails. After that, I have a lunch break at noon. Finally, I finish work at 6 p.m. and go home." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>Procedure Example (Making a Sandwich):</strong></div>
+    <div>
+      <strong>To begin,</strong> take two slices of bread. <strong>First,</strong> spread butter on one slice. <strong>Second,</strong> add cheese and ham. <strong>Third,</strong> put the other slice on top. <strong>After that,</strong> cut the sandwich in half. <strong>Finally,</strong> serve and enjoy!
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="To begin, take two slices of bread. First, spread butter on one slice. Second, add cheese and ham. Third, put the other slice on top. After that, cut the sandwich in half. Finally, serve and enjoy!" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="To begin, take two slices of bread. First, spread butter on one slice. Second, add cheese and ham. Third, put the other slice on top. After that, cut the sandwich in half. Finally, serve and enjoy!" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>Argument Example (Essay):</strong></div>
+    <div>
+      <strong>Firstly,</strong> technology saves us time. <strong>Moreover,</strong> it connects people around the world. <strong>In addition,</strong> it improves healthcare. <strong>In conclusion,</strong> technology brings many benefits to society.
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Firstly, technology saves us time. Moreover, it connects people around the world. In addition, it improves healthcare. In conclusion, technology brings many benefits to society." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Firstly, technology saves us time. Moreover, it connects people around the world. In addition, it improves healthcare. In conclusion, technology brings many benefits to society." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXERCISES ========== -->
+<section class="card" id="exercises">
+  <h2>✏️ 7. Exercises</h2>
+
+  <div class="exercise">
+    <h3>Exercise 1 — Identify the Function</h3>
+    <p>"Suddenly, the power went out." — What is the function of "Suddenly"?</p>
+    <select id="ex1">
+      <option value="">Choose an answer</option>
+      <option>Beginning</option>
+      <option>Interruption (unexpected event)</option>
+      <option>Ending</option>
+    </select>
+    <button class="secondary" onclick="checkEx1()">Check answer</button>
+    <div id="ex1fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 2 — Identify the Function</h3>
+    <p>"Meanwhile, the bicyclist called for help." — What does "Meanwhile" signal?</p>
+    <select id="ex2">
+      <option value="">Choose an answer</option>
+      <option>An event at the beginning</option>
+      <option>An event that overlapped in time</option>
+      <option>The last event in the story</option>
+    </select>
+    <button class="secondary" onclick="checkEx2()">Check answer</button>
+    <div id="ex2fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 3 — Choose the Correct Sequence Word</h3>
+    <p>"____, I wake up at 7 a.m. ____, I eat breakfast. ____, I go to work." (beginning → middle → ending)</p>
+    <select id="ex3">
+      <option value="">Choose an answer</option>
+      <option>Finally / Then / First</option>
+      <option>First / Then / Finally</option>
+      <option>Then / First / Finally</option>
+    </select>
+    <button class="secondary" onclick="checkEx3()">Check answer</button>
+    <div id="ex3fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 4 — Choose the Correct Sequence Word</h3>
+    <p>"We decided to go to the beach. ____ a huge thunderstorm ruined our plans." (unexpected change)</p>
+    <select id="ex4">
+      <option value="">Choose an answer</option>
+      <option>Finally</option>
+      <option>But then</option>
+      <option>Initially</option>
+    </select>
+    <button class="secondary" onclick="checkEx4()">Check answer</button>
+    <div id="ex4fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 5 — Choose the Correct Sequence Word</h3>
+    <p>"____, I'd like to thank everyone for coming." (conclusion)</p>
+    <select id="ex5">
+      <option value="">Choose an answer</option>
+      <option>Initially</option>
+      <option>To conclude</option>
+      <option>Meanwhile</option>
+    </select>
+    <button class="secondary" onclick="checkEx5()">Check answer</button>
+    <div id="ex5fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 6 — Translation</h3>
+    <p>"Primeiro, eu acordo às 7h. Depois, tomo café. Em seguida, trabalho. Finalmente, vou para casa."</p>
+    <input id="ex6" type="text" placeholder="Type the English sentence">
+    <button class="secondary" onclick="checkEx6()">Check answer</button>
+    <div id="ex6fb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== LISTENING ========== -->
+<section class="card" id="listening">
+  <h2>🎧 8. Listening Practice — A Day in My Life</h2>
+  <p>Ouça o texto e responda às perguntas. Ele usa <strong>sequence words</strong> em contexto natural de narrativa.</p>
+
+  <div class="audio-box">
+    <button onclick="speakListening()">🔊 Play Listening</button>
+    <button class="light" onclick="toggleTranscript()">📄 Show / Hide Transcript</button>
+    <div id="transcript" class="example">
+      <div class="en">
+        Hi, my name is Sarah. Let me tell you about my day. <strong>First of all</strong>, I wake up at 7 a.m. and take a shower. <strong>Then</strong>, I have breakfast with my family. <strong>Next</strong>, I drive to work and check my emails. <strong>At noon</strong>, I usually have lunch with my colleagues. <strong>After that</strong>, I work on my projects until 5 p.m. <strong>Suddenly</strong>, my boss called me into his office — I was a bit worried! But it was good news: I got a promotion! <strong>Meanwhile</strong>, my team was preparing a surprise party for me. <strong>Finally</strong>, at 6 p.m., I went home to celebrate with my family. <strong>In the end</strong>, it was an unforgettable day.
+      </div>
+      <div class="pt">
+        Olá, meu nome é Sarah. Deixe-me contar sobre o meu dia. <strong>Primeiramente</strong>, acordo às 7h e tomo banho. <strong>Depois</strong>, tomo café da manhã com minha família. <strong>Em seguida</strong>, dirijo ao trabalho e checo meus e-mails. <strong>Ao meio-dia</strong>, geralmente almoço com meus colegas. <strong>Depois disso</strong>, trabalho nos meus projetos até as 17h. <strong>De repente</strong>, meu chefe me chamou no escritório dele — fiquei um pouco preocupada! Mas era uma boa notícia: recebi uma promoção! <strong>Enquanto isso</strong>, minha equipe estava preparando uma festa surpresa para mim. <strong>Finalmente</strong>, às 18h, fui para casa celebrar com minha família. <strong>No final</strong>, foi um dia inesquecível.
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>Listening Questions</h3>
+    <p><strong>1.</strong> What time does Sarah wake up?</p>
+    <select id="l1">
+      <option value="">Choose</option><option>6 a.m.</option><option>7 a.m.</option><option>8 a.m.</option>
+    </select>
+
+    <p><strong>2.</strong> Who does Sarah have breakfast with?</p>
+    <select id="l2">
+      <option value="">Choose</option><option>Her colleagues</option><option>Her family</option><option>Her boss</option>
+    </select>
+
+    <p><strong>3.</strong> What does Sarah do next after breakfast?</p>
+    <select id="l3">
+      <option value="">Choose</option><option>She goes home</option><option>She drives to work and checks emails</option><option>She calls her boss</option>
+    </select>
+
+    <p><strong>4.</strong> When does Sarah usually have lunch?</p>
+    <select id="l4">
+      <option value="">Choose</option><option>At 11 a.m.</option><option>At noon</option><option>At 2 p.m.</option>
+    </select>
+
+    <p><strong>5.</strong> What happened suddenly?</p>
+    <select id="l5">
+      <option value="">Choose</option><option>She got a promotion</option><option>Her boss called her into his office</option><option>She lost her keys</option>
+    </select>
+
+    <p><strong>6.</strong> Was the news good or bad?</p>
+    <select id="l6">
+      <option value="">Choose</option><option>Bad news</option><option>Good news — she got a promotion</option><option>She didn't say</option>
+    </select>
+
+    <p><strong>7.</strong> What was Sarah's team doing meanwhile?</p>
+    <select id="l7">
+      <option value="">Choose</option><option>Working on projects</option><option>Preparing a surprise party</option><option>Having lunch</option>
+    </select>
+
+    <p><strong>8.</strong> What time did Sarah go home?</p>
+    <select id="l8">
+      <option value="">Choose</option><option>5 p.m.</option><option>6 p.m.</option><option>7 p.m.</option>
+    </select>
+
+    <p><strong>9.</strong> How does Sarah describe the day at the end?</p>
+    <select id="l9">
+      <option value="">Choose</option><option>A boring day</option><option>An unforgettable day</option><option>A tiring day</option>
+    </select>
+
+    <p><strong>10.</strong> Which sequence word introduces the conclusion?</p>
+    <select id="l10">
+      <option value="">Choose</option><option>Suddenly</option><option>In the end</option><option>Meanwhile</option>
+    </select>
+
+    <button class="secondary" onclick="checkListening()">Check Listening</button>
+    <div id="lfb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section class="card" id="quiz">
+  <h2>🎮 9. Interactive Quiz</h2>
+  <p>10 questões sobre sequence words. O feedback aparece imediatamente. <em>As questões são embaralhadas a cada tentativa.</em></p>
+
+  <div id="quizContainer"></div>
+
+  <div class="score">
+    <div>YOUR SCORE</div>
+    <strong id="score">0 / 10</strong>
+    <p id="scoreMessage">Complete o quiz para ver seu resultado.</p>
+    <button class="light" onclick="restartQuiz()">🔄 Restart Quiz</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🏁 Lesson Challenge</h2>
+  <p>Sem consultar o conteúdo, complete em inglês:</p>
+  <div class="example">
+    <strong>1.</strong> ______, I wake up at 7 a.m. (beginning)<br>
+    <strong>2.</strong> ______, I eat my breakfast. (middle)<br>
+    <strong>3.</strong> ______, the power went out. (interruption)<br>
+    <strong>4.</strong> ______, I finished my work. (ending)<br>
+    <strong>5.</strong> ______, the audience gave a standing ovation. (at the end + of)<br>
+    <strong>6.</strong> ______, we need to change our strategy. (conclusion)
+  </div>
+  <p class="small">Objetivo: produzir 6 respostas corretas em 30–45 segundos, identificando a função de cada sequence word.</p>
+</section>
+
+</main>
+
+<footer>
+  Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+  <span class="copyright">© English VClass • Edson D'Aguiar</span>
+  • WhatsApp ➡️ <a href="https://wa.me/5541991725009" target="_blank" rel="noopener">Contato</a>
+</footer>
+
+<script>
+/* ---------- AUDIO ---------- */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.audio-btn, .vocab-audio');
+  if (!btn) return;
+  e.stopPropagation();
+  const phrase = btn.dataset.phrase;
+  const accent = btn.dataset.accent || 'us';
+  if (!phrase) return;
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(phrase);
+  const langMap = { us: 'en-US', uk: 'en-GB' };
+  utterance.lang = langMap[accent] || 'en-US';
+  utterance.rate = 0.85;
+  utterance.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const found = voices.find(v => v.lang.startsWith(utterance.lang)) ||
+                  voices.find(v => v.lang.startsWith('en'));
+    if (found) utterance.voice = found;
+  }
+
+  btn.classList.add('playing');
+  utterance.onend = () => btn.classList.remove('playing');
+  utterance.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+});
+
+/* ---------- FEEDBACK HELPER ---------- */
+function setFeedback(el, correct, text){
+  el.className='feedback '+(correct?'correct':'wrong');
+  el.textContent=(correct?'🟢 ':'🔴 ')+text;
+}
+
+/* ---------- CONCEPT CARDS ---------- */
+function answerConcept(btn, isCorrect, cardId){
+  const card = document.getElementById(cardId);
+  const options = card.querySelectorAll('.option');
+  const fb = card.querySelector('.feedback');
+  if ([...options].some(o => o.disabled)) return;
+
+  options.forEach(o => {
+    o.disabled = true;
+    if (o === btn) o.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  if (!isCorrect) {
+    options.forEach(o => {
+      const handler = o.getAttribute('onclick') || '';
+      if (handler.includes(', true,')) o.classList.add('correct');
+    });
+  }
+  if (isCorrect) {
+    setFeedback(fb, true, 'Correct!');
+  } else {
+    setFeedback(fb, false, 'Not quite — the highlighted option is the correct answer.');
+  }
+}
+
+/* ---------- PROGRESS ---------- */
+const SECTIONS = ['objetivos','concepts','beginning','middle','interruption','ending','examples','exercises','listening','quiz'];
+const sectionState = {};
+SECTIONS.forEach(s => sectionState[s] = false);
+
+function markSectionDone(id){
+  if (sectionState[id]) return;
+  sectionState[id] = true;
+  const link = document.querySelector('nav a[data-section="'+id+'"]');
+  if (link) link.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = SECTIONS.filter(s => sectionState[s]).length;
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct;
+}
+
+document.querySelectorAll('#exercises .exercise button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('exercises'));
+});
+document.querySelectorAll('#listening button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('listening'));
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      if (['objetivos','concepts','beginning','middle','interruption','ending','examples'].includes(id)) markSectionDone(id);
+    }
+  });
+}, { threshold: 0.2 });
+['objetivos','concepts','beginning','middle','interruption','ending','examples'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+/* ---------- EXERCISES ---------- */
+function checkEx1(){
+  const v=document.getElementById('ex1').value;
+  setFeedback(document.getElementById('ex1fb'), v==='Interruption (unexpected event)', v==='Interruption (unexpected event)' ? 'Correct! "Suddenly" signals an unexpected event.' : 'Try again — "Suddenly" signals an unexpected event.');
+  markSectionDone('exercises');
+}
+function checkEx2(){
+  const v=document.getElementById('ex2').value;
+  setFeedback(document.getElementById('ex2fb'), v==='An event that overlapped in time', v==='An event that overlapped in time' ? 'Correct! "Meanwhile" signals an event happening at the same time.' : 'Try again — "Meanwhile" signals an overlapping event.');
+  markSectionDone('exercises');
+}
+function checkEx3(){
+  const v=document.getElementById('ex3').value;
+  setFeedback(document.getElementById('ex3fb'), v==='First / Then / Finally', v==='First / Then / Finally' ? 'Correct! First (beginning) → Then (middle) → Finally (ending).' : 'Try again — the correct order is First / Then / Finally.');
+  markSectionDone('exercises');
+}
+function checkEx4(){
+  const v=document.getElementById('ex4').value;
+  setFeedback(document.getElementById('ex4fb'), v==='But then', v==='But then' ? 'Correct! "But then" signals an unexpected change.' : 'Try again — "But then" signals an unexpected change.');
+  markSectionDone('exercises');
+}
+function checkEx5(){
+  const v=document.getElementById('ex5').value;
+  setFeedback(document.getElementById('ex5fb'), v==='To conclude', v==='To conclude' ? 'Correct! "To conclude" signals a summary/conclusion.' : 'Try again — "To conclude" signals a conclusion.');
+  markSectionDone('exercises');
+}
+function checkEx6(){
+  const v=document.getElementById('ex6').value.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+  const ok = v.includes('first') && v.includes('then') && (v.includes('after that') || v.includes('next')) && v.includes('finally');
+  setFeedback(document.getElementById('ex6fb'), ok, ok ? 'Correct! Good use of sequence words.' : 'Try again — include "First", "Then", "After that/Next", and "Finally".');
+  markSectionDone('exercises');
+}
+
+/* ---------- LISTENING ---------- */
+function speakListening(){
+  if(!('speechSynthesis' in window)){
+    alert('Seu navegador não oferece reprodução de voz neste momento.');
+    return;
+  }
+  const text="Hi, my name is Sarah. Let me tell you about my day. First of all, I wake up at 7 a.m. and take a shower. Then, I have breakfast with my family. Next, I drive to work and check my emails. At noon, I usually have lunch with my colleagues. After that, I work on my projects until 5 p.m. Suddenly, my boss called me into his office — I was a bit worried! But it was good news: I got a promotion! Meanwhile, my team was preparing a surprise party for me. Finally, at 6 p.m., I went home to celebrate with my family. In the end, it was an unforgettable day.";
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=.88;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  markSectionDone('listening');
+}
+function toggleTranscript(){
+  const t=document.getElementById('transcript');
+  t.style.display=t.style.display==='block'?'none':'block';
+  markSectionDone('listening');
+}
+function checkListening(){
+  let score=0;
+  if(document.getElementById('l1').value==='7 a.m.') score++;
+  if(document.getElementById('l2').value==='Her family') score++;
+  if(document.getElementById('l3').value==='She drives to work and checks emails') score++;
+  if(document.getElementById('l4').value==='At noon') score++;
+  if(document.getElementById('l5').value==='Her boss called her into his office') score++;
+  if(document.getElementById('l6').value==='Good news — she got a promotion') score++;
+  if(document.getElementById('l7').value==='Preparing a surprise party') score++;
+  if(document.getElementById('l8').value==='6 p.m.') score++;
+  if(document.getElementById('l9').value==='An unforgettable day') score++;
+  if(document.getElementById('l10').value==='In the end') score++;
+  const ok=score===10;
+  const msg=ok?'Excellent! 10/10 correct.':'You got '+score+'/10. Review the transcript and try again.';
+  setFeedback(document.getElementById('lfb'), ok, msg);
+  markSectionDone('listening');
+}
+
+/* ---------- QUIZ (RANDOMIZED) ---------- */
+const baseQuestions=[
+ {q:'What is a sequence word?',a:['A word that shows the order of events','A word that describes feelings','A word that shows the past tense','A word that replaces nouns'],c:0,e:'Sequence words signal the order of events in a narrative or text.'},
+ {q:'Which sequence word signals an unexpected event?',a:['First','Suddenly','Finally','Next'],c:1,e:'"Suddenly" signals an unexpected event.'},
+ {q:'Which sequence word signals an event that overlapped in time?',a:['Then','Meanwhile','Finally','Initially'],c:1,e:'"Meanwhile" signals an event happening at the same time.'},
+ {q:'Which is a sequence word for the beginning of a story?',a:['Finally','Initially','Meanwhile','Suddenly'],c:1,e:'"Initially" signals an initial state at the beginning.'},
+ {q:'Which sequence word signals the resolution of a conflict?',a:['Then','In the end','Next','Initially'],c:1,e:'"In the end" signals the resolution of a conflict.'},
+ {q:'"____, I wake up at 7 a.m." — Which word best fits?',a:['First','Finally','Meanwhile','Suddenly'],c:0,e:'"First" signals the first event.'},
+ {q:'"____, the power went out." — Which word best fits?',a:['First','All of a sudden','Finally','Initially'],c:1,e:'"All of a sudden" signals an unexpected event.'},
+ {q:'Which word is used to conclude an argument?',a:['Meanwhile','In conclusion','Suddenly','Next'],c:1,e:'"In conclusion" signals a summary of the main point.'},
+ {q:'What does "At the end of the performance" mean?',a:['At the beginning','At the last moment of the performance','In the middle','Suddenly'],c:1,e:'"At the end of" signals the last moment of a period of time.'},
+ {q:'Which sequence word signals something that happened after a long time?',a:['Eventually','Firstly','Next','Meanwhile'],c:0,e:'"Eventually" signals something that happened after a long time.'}
+];
+
+let questions = [];
+let quizScore=0;
+let answered=0;
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuestions(){
+  questions = shuffle(baseQuestions).map(q => {
+    const pairs = q.a.map((text, idx) => ({text, correct: idx === q.c}));
+    const shuffledPairs = shuffle(pairs);
+    const newOptions = shuffledPairs.map(p => p.text);
+    const newCorrect = shuffledPairs.findIndex(p => p.correct);
+    return { q: q.q, a: newOptions, c: newCorrect, e: q.e };
+  });
+}
+
+function renderQuiz(){
+  buildQuestions();
+  const c=document.getElementById('quizContainer');
+  c.innerHTML='';
+  questions.forEach((item,i)=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    box.innerHTML='<h3>Question '+(i+1)+'</h3><p><strong>'+item.q+'</strong></p>';
+    item.a.forEach((ans,j)=>{
+      const b=document.createElement('button');
+      b.className='option';
+      b.textContent=String.fromCharCode(65+j)+') '+ans;
+      b.onclick=()=>answerQuiz(i,j,box);
+      box.appendChild(b);
+    });
+    const f=document.createElement('div');
+    f.className='feedback';
+    f.id='qfb'+i;
+    box.appendChild(f);
+    c.appendChild(box);
+  });
+  updateScore();
+}
+
+function answerQuiz(i,j,box){
+  const buttons=box.querySelectorAll('.option');
+  if([...buttons].some(b=>b.disabled)) return;
+  buttons.forEach(b=>b.disabled=true);
+  const correct=j===questions[i].c;
+  buttons[j].classList.add(correct?'correct':'wrong');
+  if(!correct) buttons[questions[i].c].classList.add('correct');
+  if(correct) quizScore++;
+  answered++;
+  const fb=document.getElementById('qfb'+i);
+  fb.className='feedback '+(correct?'correct':'wrong');
+  fb.textContent=(correct?'🟢 Correct! ':'🔴 Not quite. ')+questions[i].e;
+  updateScore();
+  if(answered===10) markSectionDone('quiz');
+}
+
+function updateScore(){
+  document.getElementById('score').textContent=quizScore+' / 10';
+  const msg=document.getElementById('scoreMessage');
+  if(answered===0) msg.textContent='Complete o quiz para ver seu resultado.';
+  else if(answered<10) msg.textContent='Keep going! '+answered+' of 10 answered.';
+  else if(quizScore===10) msg.textContent='🏆 Excellent! Perfect score!';
+  else if(quizScore>=8) msg.textContent='👏 Great job! Review the questions you missed.';
+  else if(quizScore>=6) msg.textContent='👍 Good start! Review the lesson and try again.';
+  else msg.textContent='📚 Keep practicing. Review the lesson and restart the quiz.';
+}
+
+function restartQuiz(){
+  quizScore=0; answered=0; renderQuiz();
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+
+renderQuiz();
+updateProgress();
+</script>
+
+</body>
+</html>
