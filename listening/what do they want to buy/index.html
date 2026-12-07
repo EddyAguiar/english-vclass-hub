@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🎧 IELTS Life Skills A1: What do they want to buy</title>
+<style>
+  /* ----- RESET & GLOBAL ----- */
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: linear-gradient(135deg, #f0f4f8 0%, #cfdfed 100%); color: #1e2a3e; line-height: 1.6; padding: 20px; min-height: 100vh; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 20px; }
+  h1 { color: #1e466e; margin-bottom: 10px; font-size: 2.1rem; }
+  .description { color: #2c5282; font-size: 1rem; margin-bottom: 12px; }
+
+  /* AUDIO SECTION */
+  .audio-section { background: #e1f0fa; padding: 18px; border-radius: 14px; margin-bottom: 20px; border: 1px solid #90cdf4; }
+  .audio-section p { font-weight: 700; margin-bottom: 12px; color: #2b6cb0; }
+  audio { width: 100%; border-radius: 12px; outline: none; }
+
+  /* TRANSCRIPT TOGGLE */
+  .toggle-reading { margin: 0 auto 18px auto; display: block; background: #2c7da0; color: white; padding: 10px 24px; border-radius: 40px; cursor: pointer; border: none; font-weight: 700; width: fit-content; transition: 0.2s; }
+  .toggle-reading:hover { background: #1f5e7e; transform: scale(1.01); }
+  .reading-text { background: white; border-radius: 12px; padding: 18px; margin-bottom: 18px; border-left: 6px solid #2c7da0; display: none; max-height: 550px; overflow-y: auto; }
+  .reading-text.show { display: block; }
+  .reading-text h2 { color: #2c7da0; margin-bottom: 12px; font-size: 1.4rem; }
+  .speaker-block { background: #f9fafc; margin: 16px 0; padding: 14px; border-radius: 14px; }
+  .eng { font-weight: 500; line-height: 1.6; color: #1f3a5f; }
+  .por { background: #eef2ff; margin-top: 10px; padding: 10px; border-radius: 12px; color: #1e466e; font-style: normal; font-size: 0.9rem; border-left: 3px solid #2c7da0; }
+  .keyword { font-weight: 700; color: #c4450c; background: #fff4e6; padding: 0 4px; border-radius: 4px; }
+
+  /* QUIZ CONTAINER */
+  .quiz-container { background: white; border-radius: 24px; box-shadow: 0 12px 28px rgba(0,0,0,0.1); overflow: hidden; margin-top: 10px; }
+  .progress-container { background: #f8fafc; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; }
+  .progress-bar { height: 8px; background: #e2e8f0; border-radius: 5px; flex-grow: 1; margin: 0 12px; overflow: hidden; }
+  .progress { height: 100%; background: linear-gradient(90deg, #2c7da0, #48bb78); width: 0%; transition: width 0.3s; }
+  .question-count { font-weight: 700; color: #2d3748; }
+  .question-container { padding: 20px 28px; }
+  .question-text { font-weight: 800; margin-bottom: 20px; font-size: 1.2rem; color: #1e466e; background: #f0f9ff; padding: 10px 14px; border-radius: 20px; }
+  .option { margin: 12px 0; padding: 12px 16px; background: #f9f9ff; border: 2px solid #e2e8f0; border-radius: 16px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; }
+  .option:hover { background: #eef2ff; border-color: #90cdf4; transform: translateX(6px); }
+  .option input { margin-right: 14px; transform: scale(1.1); accent-color: #2c7da0; }
+  .option.correct { background: #d1fae5; border-color: #48bb78; color: #14532d; }
+  .option.incorrect { background: #ffe4e2; border-color: #fda4af; color: #991b1b; }
+  .feedback { padding: 12px 18px; border-radius: 16px; margin: 16px 0; display: none; font-weight: 500; }
+  .feedback.correct { background: #d4edda; border-left: 6px solid #2ecc71; color: #155724; }
+  .feedback.incorrect { background: #f8d7da; border-left: 6px solid #e74c3c; color: #721c24; }
+  .explanation { background: #f1f9fe; padding: 12px 18px; border-radius: 16px; margin-top: 12px; border-left: 5px solid #3498db; display: none; font-size: 0.95rem; }
+  .buttons { display: flex; justify-content: space-between; padding: 16px 28px; border-top: 1px solid #e2e8f0; }
+  button { padding: 10px 22px; background: #2c7da0; color: white; border: none; border-radius: 40px; cursor: pointer; font-weight: 700; transition: 0.15s; }
+  button:hover { background: #1e5a77; transform: translateY(-2px); }
+  button:disabled { background: #b9c8dc; cursor: not-allowed; transform: none; }
+  #restart-btn { background: #48bb78; }
+  .results { text-align: center; padding: 32px 20px; display: none; background: white; border-radius: 28px; }
+  .score { font-size: 1.8rem; margin: 20px 0; font-weight: 800; color: #1e466e; }
+  .circle-chart { width: 170px; margin: 0 auto; }
+  .circle-bg { fill: none; stroke: #e2e8f0; stroke-width: 3.8; }
+  .circle { fill: none; stroke-width: 2.8; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dasharray 0.6s ease; }
+  footer { margin-top: 30px; text-align: center; color: #2c5282; font-size: 0.85rem; }
+  footer a { color: #1e466e; font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 700px) { .buttons { flex-direction: column; gap: 10px; } button { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🎧 IELTS Life Skills A1: What do they want to buy</h1>
+    <p class="description">Listen to the audio about shopping and studying. Answer 20 multiple-choice questions. Check the transcript with Portuguese translation.</p>
+  </header>
+
+  <!-- AUDIO SECTION -->
+  <div class="audio-section">
+    <p>🎵 <strong>LISTENING AUDIO</strong></p>
+    <audio controls width="100%">
+      <source src="What do they want to buy.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <!-- TRANSCRIPT BUTTON + bilingual text -->
+  <button id="toggle-reading" class="toggle-reading" aria-expanded="false">📄 Show Full Transcript (English + Português)</button>
+  <div class="reading-text" id="reading-text">
+    <h2>📝 Complete Transcript + Tradução em Português</h2>
+    
+    <div class="speaker-block">
+      <div class="eng"><strong>🎤 RECORDING 1:</strong><br>
+      I want to buy a <span class="keyword">new notebook for studying</span>. My old one is almost full and not good for taking notes. Yes, you need a new notebook for your exams. But my notebook is not full yet. I can use it a little longer, but I really need a <span class="keyword">watch</span>. I want to see the time when I study and during my exams. Okay, how long will you study every day? I plan to study for <span class="keyword">three hours</span> every day. I also need to study <span class="keyword">five new books and one old book</span> for my exams. Wow, <span class="keyword">six books</span>. That's a lot of work. Yes, but I still need a new notebook. I will buy one when my notebook is full. Yes, you should.</div>
+      <div class="por"><strong>🇧🇷 Português:</strong><br>
+      <strong>GRAVAÇÃO 1:</strong><br>
+      Eu quero comprar um <span class="keyword">caderno novo para estudar</span>. O meu velho está quase cheio e não é bom para tomar notas. Sim, você precisa de um caderno novo para os seus exames. Mas meu caderno ainda não está cheio. Posso usá-lo por mais um tempo, mas realmente preciso de um <span class="keyword">relógio</span>. Quero ver as horas quando estudo e durante meus exames. Ok, quanto tempo você vai estudar todos os dias? Pretendo estudar por <span class="keyword">três horas</span> todos os dias. Também preciso estudar <span class="keyword">cinco livros novos e um livro antigo</span> para meus exames. Uau, <span class="keyword">seis livros</span>. Isso é muito trabalho. Sim, mas ainda preciso de um caderno novo. Vou comprar um quando meu caderno estiver cheio. Sim, você deveria.</div>
+    </div>
+
+    <div class="speaker-block">
+      <div class="eng"><strong>🎤 RECORDING 2:</strong><br>
+      My <span class="keyword">laptop</span> is not working well and I have to make a presentation for my manager. That's bad. Do you need to buy a new laptop? No, I think it's <span class="keyword">cheaper to fix this one</span>. Yes, fixing it can save you money. So now I need a <span class="keyword">new notebook for taking notes</span> for my presentation. How much do you want to spend? I want to spend around <span class="keyword">£16</span> for the notebook. That sounds like a good budget. You can get one for <span class="keyword">£15.50</span> like mine. That's great. I will buy one like yours.</div>
+      <div class="por"><strong>🇧🇷 Português:</strong><br>
+      <strong>GRAVAÇÃO 2:</strong><br>
+      Meu <span class="keyword">laptop</span> não está funcionando bem e eu tenho que fazer uma apresentação para meu gerente. Isso é ruim. Você precisa comprar um laptop novo? Não, acho que é <span class="keyword">mais barato consertar este</span>. Sim, consertar pode economizar dinheiro. Então agora preciso de um <span class="keyword">caderno novo para tomar notas</span> para minha apresentação. Quanto você quer gastar? Quero gastar cerca de <span class="keyword">£16</span> no caderno. Isso parece um bom orçamento. Você pode conseguir um por <span class="keyword">£15.50</span> como o meu. Isso é ótimo. Vou comprar um como o seu.</div>
+    </div>
+    <p style="margin-top:12px;">🎧 IELTS tip: Listen for specific details about items to buy, prices, study plans, and reasons for purchases.</p>
+  </div>
+
+  <!-- QUIZ CONTAINER 20 questions -->
+  <div class="quiz-container">
+    <div class="progress-container">
+      <div class="question-count">Question <span id="current">1</span> of <span id="total">20</span></div>
+      <div class="progress-bar" aria-hidden="true"><div class="progress" id="progress"></div></div>
+    </div>
+    <div class="question-container">
+      <div class="question-text" id="question"></div>
+      <div class="options-container" id="options"></div>
+      <div class="feedback" id="feedback" role="status"></div>
+      <div class="explanation" id="explanation"></div>
+    </div>
+    <div class="buttons">
+      <button id="prev-btn" disabled>◀ Previous</button>
+      <button id="next-btn">Next ▶</button>
+    </div>
+    <div class="results" id="results">
+      <h2>🎯 IELTS Life Skills A1 Practice Completed!</h2>
+      <svg class="circle-chart" viewBox="0 0 36 36" width="170" height="170">
+        <circle class="circle-bg" cx="18" cy="18" r="16"></circle>
+        <circle class="circle" cx="18" cy="18" r="16" stroke="#2c7da0" stroke-dasharray="0,100"></circle>
+        <g class="circle-chart-text"><text x="18" y="20.5" text-anchor="middle" font-size="8" fill="#2c7da0">0%</text></g>
+      </svg>
+      <div class="score" id="final-score">Score: 0/20</div>
+      <button id="restart-btn">⟳ Restart Practice</button>
+    </div>
+  </div>
+
+  <footer>
+    Inglês Profissional · Preparação para Exames · Cambridge · IELTS · TOEFL · Duolingo English Test (DET)<br>
+    <span class="copyright">© English VClass • Edson D'Aguiar</span>
+    • WhatsApp ➡️<a href="https://wa.me/5541991725009" target="_blank">• VClass English •</a>
+  </footer>
+</div>
+
+<script>
+  // 20 QUESTIONS based on the transcript
+  const quizData = [
+    // Questions from Recording 1
+    { q: "1. What does the speaker in Recording 1 want to buy?", opts: ["A - A new watch", "B - A new notebook", "C - A new laptop", "D - A new book"], ans: "B", exp: "Transcript: 'I want to buy a <span class='keyword'>new notebook for studying</span>.'" },
+    { q: "2. Why does the speaker in Recording 1 want a new notebook?", opts: ["A - Their old one is lost", "B - Their old one is almost full", "C - Their old one is too expensive", "D - Their old one is too big"], ans: "B", exp: "Transcript: 'My old one is <span class='keyword'>almost full</span> and not good for taking notes.'" },
+    { q: "3. What other item does the speaker in Recording 1 really need?", opts: ["A - A pen", "B - A watch", "C - A bag", "D - A phone"], ans: "B", exp: "Transcript: 'I really need a <span class='keyword'>watch</span>.'" },
+    { q: "4. Why does the speaker in Recording 1 need a watch?", opts: ["A - To look fashionable", "B - To see the time when studying", "C - To give as a gift", "D - To check the date"], ans: "B", exp: "Transcript: 'I want to see the time when I <span class='keyword'>study</span> and during my exams.'" },
+    { q: "5. How many hours does the speaker in Recording 1 plan to study every day?", opts: ["A - One hour", "B - Two hours", "C - Three hours", "D - Four hours"], ans: "C", exp: "Transcript: 'I plan to study for <span class='keyword'>three hours</span> every day.'" },
+    { q: "6. How many books does the speaker in Recording 1 need to study?", opts: ["A - Three books", "B - Four books", "C - Five books", "D - Six books"], ans: "D", exp: "Transcript: 'I also need to study five new books and one old book... Wow, <span class='keyword'>six books</span>.'" },
+    { q: "7. How many new books does the speaker in Recording 1 need to study?", opts: ["A - Three", "B - Four", "C - Five", "D - Six"], ans: "C", exp: "Transcript: 'I also need to study <span class='keyword'>five new books</span> and one old book.'" },
+    { q: "8. How many old books does the speaker in Recording 1 need to study?", opts: ["A - One", "B - Two", "C - Three", "D - Four"], ans: "A", exp: "Transcript: 'five new books and <span class='keyword'>one old book</span>.'" },
+    { q: "9. When will the speaker in Recording 1 buy a new notebook?", opts: ["A - Today", "B - Tomorrow", "C - When their notebook is full", "D - Next week"], ans: "C", exp: "Transcript: 'I will buy one <span class='keyword'>when my notebook is full</span>.'" },
+
+    // Questions from Recording 2
+    { q: "10. What is wrong with the speaker's device in Recording 2?", opts: ["A - The screen is broken", "B - The laptop is not working well", "C - The battery is dead", "D - The keyboard is missing"], ans: "B", exp: "Transcript: 'My <span class='keyword'>laptop is not working well</span>.'" },
+    { q: "11. What does the speaker in Recording 2 need to make?", opts: ["A - A report", "B - A presentation", "C - A spreadsheet", "D - A document"], ans: "B", exp: "Transcript: 'I have to make a <span class='keyword'>presentation</span> for my manager.'" },
+    { q: "12. Who is the presentation for in Recording 2?", opts: ["A - A colleague", "B - A manager", "C - A client", "D - A student"], ans: "B", exp: "Transcript: 'for my <span class='keyword'>manager</span>.'" },
+    { q: "13. What does the speaker in Recording 2 decide to do about the laptop?", opts: ["A - Buy a new one", "B - Fix the current one", "C - Borrow one", "D - Use a tablet"], ans: "B", exp: "Transcript: 'I think it's <span class='keyword'>cheaper to fix this one</span>.'" },
+    { q: "14. Why does the speaker in Recording 2 need a new notebook?", opts: ["A - For studying", "B - For taking notes for the presentation", "C - For writing a book", "D - For drawing"], ans: "B", exp: "Transcript: 'I need a new notebook for <span class='keyword'>taking notes</span> for my presentation.'" },
+    { q: "15. How much does the speaker in Recording 2 want to spend on the notebook?", opts: ["A - £10", "B - £12", "C - £14", "D - £16"], ans: "D", exp: "Transcript: 'I want to spend around <span class='keyword'>£16</span> for the notebook.'" },
+    { q: "16. How much did the other person's notebook cost?", opts: ["A - £14.50", "B - £15.00", "C - £15.50", "D - £16.00"], ans: "C", exp: "Transcript: 'You can get one for <span class='keyword'>£15.50</span> like mine.'" },
+
+    // Combined and additional questions
+    { q: "17. According to Recording 1, what is the speaker's notebook not good for?", opts: ["A - Writing essays", "B - Taking notes", "C - Drawing", "D - Storing papers"], ans: "B", exp: "Transcript: 'not good for <span class='keyword'>taking notes</span>.'" },
+    { q: "18. According to Recording 2, what can fixing the laptop do?", opts: ["A - Save time", "B - Save money", "C - Improve performance", "D - Make it faster"], ans: "B", exp: "Transcript: 'fixing it can <span class='keyword'>save you money</span>.'" },
+    { q: "19. What is the total number of books the speaker in Recording 1 needs to study?", opts: ["A - Five books", "B - Six books", "C - Seven books", "D - Eight books"], ans: "B", exp: "Transcript: 'five new books and one old book... <span class='keyword'>six books</span>.'" },
+    { q: "20. Which item is mentioned in BOTH recordings?", opts: ["A - A watch", "B - A laptop", "C - A notebook", "D - A pen"], ans: "C", exp: "Both recordings mention a <span class='keyword'>notebook</span>. Recording 1: 'I want to buy a new notebook.' Recording 2: 'I need a new notebook.'" }
+  ];
+
+  // DOM elements
+  const questionEl = document.getElementById('question');
+  const optionsEl = document.getElementById('options');
+  const feedbackEl = document.getElementById('feedback');
+  const explanationEl = document.getElementById('explanation');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const restartBtn = document.getElementById('restart-btn');
+  const resultsDiv = document.getElementById('results');
+  const progressFill = document.getElementById('progress');
+  const currentSpan = document.getElementById('current');
+  const totalSpan = document.getElementById('total');
+  const finalScoreSpan = document.getElementById('final-score');
+  const circleSvg = document.querySelector('.circle');
+  const circleText = document.querySelector('.circle-chart-text text');
+  const readingDiv = document.getElementById('reading-text');
+  const toggleReadingBtn = document.getElementById('toggle-reading');
+
+  let currentQuestion = 0, score = 0;
+  let userAnswers = new Array(quizData.length).fill(null);
+
+  function updateProgressBar() { progressFill.style.width = `${((currentQuestion+1)/quizData.length)*100}%`; }
+  function showFeedbackForCurrent() {
+    const selected = userAnswers[currentQuestion];
+    if (!selected) return;
+    const isCorrect = (selected === quizData[currentQuestion].ans);
+    feedbackEl.textContent = isCorrect ? '✓ Correct! Good listening.' : '✗ Not quite. Listen again or check the transcript.';
+    feedbackEl.className = isCorrect ? 'feedback correct' : 'feedback incorrect';
+    feedbackEl.style.display = 'block';
+    explanationEl.innerHTML = `<strong>📌 Explanation:</strong> ${quizData[currentQuestion].exp}`;
+    explanationEl.style.display = 'block';
+  }
+
+  function renderQuestion() {
+    const q = quizData[currentQuestion];
+    currentSpan.textContent = currentQuestion+1;
+    questionEl.textContent = q.q;
+    optionsEl.innerHTML = '';
+    const saved = userAnswers[currentQuestion];
+    q.opts.forEach((opt, idx) => {
+      const optLetter = opt.charAt(0);
+      const div = document.createElement('div'); div.className = 'option';
+      if (saved !== null) { if (optLetter === q.ans) div.classList.add('correct'); else if (optLetter === saved && saved !== q.ans) div.classList.add('incorrect'); }
+      const radio = document.createElement('input'); radio.type = 'radio'; radio.name = 'answer'; radio.value = optLetter; radio.id = `opt_${currentQuestion}_${idx}`;
+      if (saved !== null) radio.disabled = true; if (saved === optLetter) radio.checked = true;
+      const label = document.createElement('label'); label.htmlFor = radio.id; label.textContent = ` ${opt}`;
+      div.appendChild(radio); div.appendChild(label);
+      if (saved === null) radio.addEventListener('change', (e) => { if(e.target.checked){ userAnswers[currentQuestion] = optLetter; if(optLetter === q.ans) score++; renderQuestion(); updateNavButtons(); } });
+      optionsEl.appendChild(div);
+    });
+    if (saved !== null) showFeedbackForCurrent(); else { feedbackEl.style.display = 'none'; explanationEl.style.display = 'none'; }
+    updateNavButtons(); updateProgressBar();
+  }
+
+  function updateNavButtons() {
+    prevBtn.disabled = (currentQuestion === 0);
+    const isAnswered = (userAnswers[currentQuestion] !== null);
+    if (currentQuestion === quizData.length-1) {
+      nextBtn.textContent = 'Finish';
+      if (isAnswered) { nextBtn.removeEventListener('click', finishQuiz); nextBtn.addEventListener('click', finishQuiz, { once: true }); }
+      else nextBtn.removeEventListener('click', finishQuiz);
+    } else { nextBtn.textContent = 'Next'; nextBtn.removeEventListener('click', finishQuiz); }
+    nextBtn.disabled = !isAnswered;
+  }
+
+  function showNext() { if (currentQuestion < quizData.length-1) { currentQuestion++; renderQuestion(); } }
+  function showPrev() { if (currentQuestion > 0) { currentQuestion--; renderQuestion(); } }
+  function finishQuiz() {
+    document.querySelector('.question-container').style.display = 'none';
+    document.querySelector('.buttons').style.display = 'none';
+    resultsDiv.style.display = 'block';
+    const percent = (score/quizData.length)*100;
+    finalScoreSpan.textContent = `Score: ${score}/${quizData.length}`;
+    circleSvg?.setAttribute('stroke-dasharray', `${percent}, 100`);
+    if(circleText) circleText.textContent = `${Math.round(percent)}%`;
+    if(percent<50) circleSvg?.setAttribute('stroke','#e74c3c');
+    else if(percent<80) circleSvg?.setAttribute('stroke','#f39c12');
+    else circleSvg?.setAttribute('stroke','#2ecc71');
+  }
+  function restartQuiz() {
+    currentQuestion = 0; score = 0; userAnswers.fill(null);
+    document.querySelector('.question-container').style.display = 'block';
+    document.querySelector('.buttons').style.display = 'flex';
+    resultsDiv.style.display = 'none';
+    nextBtn.removeEventListener('click', finishQuiz);
+    renderQuestion();
+  }
+
+  prevBtn.addEventListener('click', showPrev);
+  nextBtn.addEventListener('click', () => { if(currentQuestion === quizData.length-1 && userAnswers[currentQuestion] !== null) finishQuiz(); else showNext(); });
+  restartBtn.addEventListener('click', restartQuiz);
+  toggleReadingBtn.addEventListener('click', () => { readingDiv.classList.toggle('show'); toggleReadingBtn.textContent = readingDiv.classList.contains('show') ? '📖 Hide Transcript' : '📄 Show Full Transcript (English + Português)'; });
+  totalSpan.textContent = quizData.length;
+  renderQuestion();
+  readingDiv.classList.remove('show');
+</script>
+</body>
+</html>
