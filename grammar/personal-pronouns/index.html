@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="English VClass — Aula • Personal Pronouns (Subject & Object)">
+<title>English VClass • Aula • Personal Pronouns (Subject & Object)</title>
+<style>
+:root{
+  --primary:#123c69;
+  --secondary:#1f7a8c;
+  --accent:#f4b942;
+  --light:#f4f7fb;
+  --dark:#17202a;
+  --muted:#667085;
+  --green:#16803c;
+  --green-bg:#eaf7ee;
+  --red:#c62828;
+  --red-bg:#fdecec;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(18,60,105,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:28px 16px 34px;
+}
+.header-inner{max-width:980px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95;font-size:1rem}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:10%;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid #e5e7eb;
+  overflow-x:auto;white-space:nowrap;
+}
+nav .nav-inner{max-width:980px;margin:auto;display:flex}
+nav a{
+  display:inline-block;padding:12px 14px;color:var(--primary);
+  text-decoration:none;font-weight:700;font-size:.9rem;
+}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+.card{
+  background:white;border-radius:var(--radius);padding:22px;
+  margin:18px 0;box-shadow:var(--shadow);
+}
+.card h2{color:var(--primary);margin-top:0;font-size:1.45rem}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800;
+}
+.goal-list{padding-left:20px}
+.goal-list li{margin:7px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px;border-bottom:1px solid #e8ebef;text-align:left}
+th{background:#eef4fa;color:var(--primary)}
+.example{
+  background:#f8fafc;border-left:5px solid var(--secondary);
+  padding:13px 15px;margin:12px 0;border-radius:8px;
+}
+.example-audio{
+  display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.audio-btn{
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:30px;padding:4px 12px;font-size:.75rem;
+  font-weight:700;color:var(--primary);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:white;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{
+  background:#fff8e7;border-left:5px solid var(--accent);
+  padding:14px;border-radius:8px;margin-top:14px;
+}
+.exercise{
+  border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:14px 0;
+}
+input[type="text"],textarea,select{
+  width:100%;padding:12px;border:1px solid #ccd5df;border-radius:10px;
+  font:inherit;background:white;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  border:0;border-radius:12px;padding:12px 17px;
+  background:var(--primary);color:white;font-weight:800;
+  cursor:pointer;font-size:1rem;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+.feedback{
+  margin-top:10px;padding:11px;border-radius:10px;font-weight:700;display:none;
+}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{
+  display:block;width:100%;text-align:left;margin:8px 0;
+  background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9;
+}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{
+  text-align:center;background:#eef4fa;border-radius:16px;padding:20px;
+  margin-top:20px;
+}
+.score strong{font-size:2.2rem;color:var(--primary)}
+.audio-box{
+  text-align:center;background:#f5f8fb;border-radius:15px;padding:20px;
+}
+#transcript{display:none;margin-top:15px}
+.speaking-card{
+  background:linear-gradient(135deg,#f5f8fb,#ffffff);
+  border:1px solid #e0e7ef;
+}
+footer{
+  text-align:center;margin-top:30px;padding:28px 15px;
+  color:#777;background:white;border-top:1px solid #e5e7eb;
+}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
+
+/* Concept cards */
+.concept-card{
+  border:1px solid #e3e8ef;
+  border-radius:16px;
+  padding:18px;
+  margin:16px 0;
+  background:linear-gradient(135deg,#f8fafc,#ffffff);
+}
+.concept-header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;margin-bottom:10px;
+}
+.concept-title{font-weight:800;color:var(--primary);font-size:1.05rem;}
+.concept-level{
+  background:#e8f2fb;color:var(--primary);
+  padding:3px 10px;border-radius:999px;
+  font-size:.72rem;font-weight:800;letter-spacing:.5px;
+}
+.concept-question{
+  font-weight:700;color:var(--dark);margin:8px 0;
+}
+.concept-answer{
+  background:#f0f9ff;border-left:4px solid var(--primary);
+  padding:12px 14px;border-radius:8px;margin:10px 0;
+  color:#0c4a6e;
+}
+.concept-pt{color:var(--muted);font-size:.92rem;margin:6px 0;}
+.concept-example{
+  background:#f8fafc;border-radius:8px;padding:10px 12px;
+  margin:8px 0;font-size:.92rem;
+}
+.concept-example strong{color:var(--primary);}
+.vocab-audio{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:20px;padding:3px 10px;margin:3px 4px 3px 0;
+  font-size:.78rem;font-weight:600;color:var(--primary);cursor:pointer;
+}
+.vocab-audio:hover{background:#d0d9e6;}
+
+@media(max-width:600px){
+  header{padding-top:23px}
+  .card{padding:18px;margin:14px 0}
+  nav a{padding:11px 12px;font-size:.82rem}
+  button{width:100%;margin-top:5px}
+  .audio-btn{width:auto;margin-top:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">English VClass • Edson D'Aguiar</div>
+    <h1>Aula — Personal Pronouns (Subject & Object)</h1>
+    <p>Subject Pronouns · Object Pronouns · Comparisons · Common Mistakes · A1–B1 · Áudio US/UK</p>
+    <div class="progress-wrap" aria-label="Progresso da aula"><div class="progress" id="globalProgress"></div></div>
+    <p class="small" style="color:white;margin-top:8px"><span id="progressLabel">0</span>% concluído • English Foundations • Módulo Personal Pronouns</p>
+  </div>
+</header>
+
+<nav aria-label="Navegação da aula">
+  <div class="nav-inner">
+    <a href="#objetivos" data-section="objetivos">Objetivos</a>
+    <a href="#concepts" data-section="concepts">Concepts</a>
+    <a href="#subject" data-section="subject">Subject</a>
+    <a href="#object" data-section="object">Object</a>
+    <a href="#comparison" data-section="comparison">Comparisons</a>
+    <a href="#mistakes" data-section="mistakes">Mistakes</a>
+    <a href="#exercises" data-section="exercises">Exercises</a>
+    <a href="#listening" data-section="listening">Listening</a>
+    <a href="#speaking" data-section="speaking">Speaking</a>
+    <a href="#quiz" data-section="quiz">Quiz</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========== OBJETIVOS ========== -->
+<section class="card" id="objetivos">
+  <span class="badge">A1–B1 • PERSONAL PRONOUNS</span>
+  <h2>🎯 Objetivos da aula</h2>
+  <p>Esta aula ensina os <strong>pronomes pessoais</strong> em inglês, com foco em <strong>Subject Pronouns</strong> e <strong>Object Pronouns</strong>. Ao final, você deverá ser capaz de:</p>
+  <ul class="goal-list">
+    <li>Identificar e usar os <strong>Subject Pronouns</strong> (I, you, he, she, it, we, they).</li>
+    <li>Identificar e usar os <strong>Object Pronouns</strong> (me, you, him, her, it, us, them).</li>
+    <li>Entender a diferença entre <strong>quem pratica</strong> e <strong>quem recebe</strong> a ação.</li>
+    <li>Posicionar corretamente o pronome <strong>antes do verbo</strong> (subject) ou <strong>depois do verbo/preposição</strong> (object).</li>
+    <li>Evitar repetições desnecessárias em frases.</li>
+    <li>Reconhecer <strong>erros comuns</strong> (ex.: usar object pronoun como sujeito).</li>
+    <li>Traduzir frases do português para o inglês com o pronome correto.</li>
+    <li>Melhorar a <strong>compreensão auditiva</strong> com um texto repleto de pronomes pessoais.</li>
+  </ul>
+</section>
+
+<!-- ========== CONCEPTS ========== -->
+<section class="card" id="concepts">
+  <h2>📘 1. Key Concepts — What Are Personal Pronouns?</h2>
+  <p>Pronomes pessoais substituem <strong>nomes</strong> para evitar repetição. Em inglês, eles mudam de forma dependendo da <strong>função</strong> na frase: <strong>sujeito</strong> (quem pratica) ou <strong>objeto</strong> (quem recebe).</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Subject vs Object — The Core Difference</span>
+      <span class="concept-level">A1–A2</span>
+    </div>
+    <div class="concept-question">❓ What is the difference between subject and object pronouns?</div>
+    <div class="exercise" id="concept1-ex">
+      <button class="option" onclick="answerConcept(this, true, 'concept1-ex')">Subject pronouns do the action (before the verb); object pronouns receive the action (after the verb or preposition).</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept1-ex')">Subject pronouns are formal; object pronouns are informal.</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept1-ex')">They are interchangeable in all sentences.</button>
+      <div class="feedback"></div>
+    </div>
+    <div class="concept-answer">✅ <strong>Subject pronouns</strong> → quem pratica a ação (antes do verbo). <strong>Object pronouns</strong> → quem recebe a ação (depois do verbo ou preposição).</div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em><strong>She</strong> loves <strong>him</strong>. (She = sujeito, him = objeto) · <strong>They</strong> saw <strong>us</strong>. (They = sujeito, us = objeto)</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="She loves him. They saw us." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="She loves him. They saw us." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="subject pronoun" data-accent="us">🔊 subject pronoun → pronome sujeito</span>
+      <span class="vocab-audio" data-phrase="object pronoun" data-accent="us">🔊 object pronoun → pronome objeto</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">❓ Doubt — Why Do We Use Pronouns?</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-question">❓ Why do we use pronouns instead of names?</div>
+    <div class="exercise" id="concept2-ex">
+      <button class="option" onclick="answerConcept(this, true, 'concept2-ex')">To avoid repetition and make sentences shorter and more natural.</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept2-ex')">To make sentences more formal.</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept2-ex')">To replace verbs.</button>
+      <div class="feedback"></div>
+    </div>
+    <div class="concept-answer">✅ Pronouns <strong>replace names</strong> to avoid repetition. Instead of <em>"Maria is nice. Maria helps Maria's friends."</em>, we say <em>"Maria is nice. <strong>She</strong> helps <strong>her</strong> friends."</em></div>
+    <div class="concept-example">
+      <strong>Compare:</strong> <em>John is my friend. John is tall. John plays soccer.</em> → <em>John is my friend. <strong>He</strong> is tall. <strong>He</strong> plays soccer.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="John is my friend. He is tall. He plays soccer." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="John is my friend. He is tall. He plays soccer." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🔄 Frequency — The Full Table</span>
+      <span class="concept-level">A1–B1</span>
+    </div>
+    <div class="concept-question">❓ What is the complete list of subject and object pronouns?</div>
+    <div class="exercise" id="concept3-ex">
+      <button class="option" onclick="answerConcept(this, true, 'concept3-ex')">Subject: I, you, he, she, it, we, they · Object: me, you, him, her, it, us, them</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept3-ex')">Subject: me, you, him, her, it, us, them · Object: I, you, he, she, it, we, they</button>
+      <button class="option" onclick="answerConcept(this, false, 'concept3-ex')">Only I, you, he, she, it, we, they exist.</button>
+      <div class="feedback"></div>
+    </div>
+    <div class="concept-answer">✅ Memorize the pairs: <strong>I/me · you/you · he/him · she/her · it/it · we/us · they/them</strong>.</div>
+    <div class="concept-example">
+      <strong>Note:</strong> <em>you</em> and <em>it</em> have the same form for subject and object.
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="I and me. You and you. He and him. She and her. It and it. We and us. They and them." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="I and me. You and you. He and him. She and her. It and it. We and us. They and them." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="I" data-accent="us">🔊 I → eu</span>
+      <span class="vocab-audio" data-phrase="me" data-accent="us">🔊 me → mim/me</span>
+      <span class="vocab-audio" data-phrase="him" data-accent="us">🔊 him → ele/o</span>
+      <span class="vocab-audio" data-phrase="them" data-accent="us">🔊 them → eles/as</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SUBJECT ========== -->
+<section class="card" id="subject">
+  <h2>👤 2. Subject Pronouns — I, you, he, she, it, we, they</h2>
+  <p>Subject pronouns substituem o <strong>sujeito</strong> da frase (quem pratica a ação). Eles vêm <strong>antes do verbo principal</strong> ou <strong>depois do verbo TO BE</strong>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Subject Pronoun</th><th>Meaning</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>I</strong></td>
+          <td>eu</td>
+          <td>I love pizza.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I love pizza." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I love pizza." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>You</strong></td>
+          <td>você / vocês</td>
+          <td>You are my best friend.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="You are my best friend." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="You are my best friend." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>He</strong></td>
+          <td>ele</td>
+          <td>He works at a bank.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="He works at a bank." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="He works at a bank." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>She</strong></td>
+          <td>ela</td>
+          <td>She sings beautifully.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She sings beautifully." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She sings beautifully." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>It</strong></td>
+          <td>ele/ela (objetos/animais/clima)</td>
+          <td>It rains a lot here.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="It rains a lot here." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="It rains a lot here." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>We</strong></td>
+          <td>nós</td>
+          <td>We are going to the park.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="We are going to the park." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="We are going to the park." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>They</strong></td>
+          <td>eles/elas</td>
+          <td>They live in London.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="They live in London." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="They live in London." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> <strong>I</strong> é sempre maiúsculo em inglês, mesmo no meio da frase. <strong>It</strong> é usado para objetos, animais, clima e situações.
+  </div>
+</section>
+
+<!-- ========== OBJECT ========== -->
+<section class="card" id="object">
+  <h2>🎯 3. Object Pronouns — me, you, him, her, it, us, them</h2>
+  <p>Object pronouns substituem o <strong>objeto</strong> da frase (quem recebe a ação). Eles vêm <strong>depois de verbos transitivos</strong> ou <strong>preposições</strong>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Object Pronoun</th><th>Meaning</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>me</strong></td>
+          <td>mim / me</td>
+          <td>Please call me tomorrow.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Please call me tomorrow." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Please call me tomorrow." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>you</strong></td>
+          <td>você / te / lhe</td>
+          <td>I like you a lot.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I like you a lot." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I like you a lot." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>him</strong></td>
+          <td>ele / o / lhe</td>
+          <td>She invited him to the party.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She invited him to the party." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She invited him to the party." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>her</strong></td>
+          <td>ela / a / lhe</td>
+          <td>Can you help her?</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Can you help her?" data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Can you help her?" data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>it</strong></td>
+          <td>ele/ela / o/a (coisas)</td>
+          <td>I bought it yesterday.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I bought it yesterday." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I bought it yesterday." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>us</strong></td>
+          <td>nós / nos</td>
+          <td>They told us the truth.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="They told us the truth." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="They told us the truth." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>them</strong></td>
+          <td>eles/elas / os/as</td>
+          <td>Give the books to them.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Give the books to them." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Give the books to them." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Use object pronouns <strong>depois de verbos</strong> (<em>I saw <strong>her</strong></em>) e <strong>depois de preposições</strong> (<em>Give it to <strong>them</strong></em>).
+  </div>
+</section>
+
+<!-- ========== COMPARISON ========== -->
+<section class="card" id="comparison">
+  <h2>⚖️ 4. Comparisons — Subject vs Object</h2>
+  <p>Compare as duas formas lado a lado para nunca mais errar.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Subject</th><th>Object</th><th>Example (Subject + Verb + Object)</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr><td><strong>I</strong></td><td><strong>me</strong></td><td>I called me? → ❌ · <strong>I</strong> called <strong>him</strong>.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="I called him." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="I called him." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>you</strong></td><td><strong>you</strong></td><td><strong>You</strong> called <strong>me</strong>.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="You called me." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="You called me." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>he</strong></td><td><strong>him</strong></td><td><strong>He</strong> loves <strong>her</strong>.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="He loves her." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="He loves her." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>she</strong></td><td><strong>her</strong></td><td><strong>She</strong> saw <strong>them</strong>.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="She saw them." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="She saw them." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>it</strong></td><td><strong>it</strong></td><td><strong>It</strong> followed <strong>us</strong>.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="It followed us." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="It followed us." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>we</strong></td><td><strong>us</strong></td><td><strong>We</strong> invited <strong>you</strong>.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="We invited you." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="We invited you." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>they</strong></td><td><strong>them</strong></td><td><strong>They</strong> helped <strong>me</strong>.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="They helped me." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="They helped me." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Regra de ouro:</strong> Subject pronoun <strong>antes do verbo</strong>; object pronoun <strong>depois do verbo ou preposição</strong>.
+  </div>
+</section>
+
+<!-- ========== MISTAKES ========== -->
+<section class="card" id="mistakes">
+  <h2>⚠️ 5. Common Mistakes — What to Avoid</h2>
+  <p>Erros comuns com pronomes pessoais e como corrigi-los.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>❌ Incorrect</th><th>✅ Correct</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strike>Me and my friend went to the park.</strike></td>
+          <td><strong>My friend and I</strong> went to the park.</td>
+          <td>Subject pronoun (I) is needed before the verb.</td>
+        </tr>
+        <tr>
+          <td><strike>Him is my brother.</strike></td>
+          <td><strong>He</strong> is my brother.</td>
+          <td>Subject pronoun (He) is needed before the verb.</td>
+        </tr>
+        <tr>
+          <td><strike>I saw she yesterday.</strike></td>
+          <td>I saw <strong>her</strong> yesterday.</td>
+          <td>Object pronoun (her) is needed after the verb.</td>
+        </tr>
+        <tr>
+          <td><strike>Give the book to they.</strike></td>
+          <td>Give the book to <strong>them</strong>.</td>
+          <td>Object pronoun (them) is needed after a preposition.</td>
+        </tr>
+        <tr>
+          <td><strike>Us are going to the cinema.</strike></td>
+          <td><strong>We</strong> are going to the cinema.</td>
+          <td>Subject pronoun (We) is needed before the verb.</td>
+        </tr>
+        <tr>
+          <td><strike>I love she.</strike></td>
+          <td>I love <strong>her</strong>.</td>
+          <td>Object pronoun (her) is needed after the verb.</td>
+        </tr>
+        <tr>
+          <td><strike>They invited I.</strike></td>
+          <td>They invited <strong>me</strong>.</td>
+          <td>Object pronoun (me) is needed after the verb.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Uma regra rápida: se o pronome é o <strong>fazedor da ação</strong>, use subject. Se é o <strong>recebedor</strong>, use object.
+  </div>
+</section>
+
+<!-- ========== EXERCISES ========== -->
+<section class="card" id="exercises">
+  <h2>✏️ 6. Exercises</h2>
+
+  <div class="exercise">
+    <h3>Exercise 1 — Subject Pronouns</h3>
+    <p>"____ am a student." (eu)</p>
+    <select id="ex1">
+      <option value="">Choose an answer</option>
+      <option>I</option>
+      <option>Me</option>
+      <option>My</option>
+    </select>
+    <button class="secondary" onclick="checkEx1()">Check answer</button>
+    <div id="ex1fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 2 — Subject Pronouns</h3>
+    <p>"____ are going to the cinema." (nós)</p>
+    <select id="ex2">
+      <option value="">Choose an answer</option>
+      <option>We</option>
+      <option>Us</option>
+      <option>Our</option>
+    </select>
+    <button class="secondary" onclick="checkEx2()">Check answer</button>
+    <div id="ex2fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 3 — Object Pronouns</h3>
+    <p>"Please call ____ tomorrow." (mim)</p>
+    <select id="ex3">
+      <option value="">Choose an answer</option>
+      <option>me</option>
+      <option>I</option>
+      <option>my</option>
+    </select>
+    <button class="secondary" onclick="checkEx3()">Check answer</button>
+    <div id="ex3fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 4 — Object Pronouns</h3>
+    <p>"Give the book to ____." (eles)</p>
+    <select id="ex4">
+      <option value="">Choose an answer</option>
+      <option>them</option>
+      <option>they</option>
+      <option>their</option>
+    </select>
+    <button class="secondary" onclick="checkEx4()">Check answer</button>
+    <div id="ex4fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 5 — Spot the Mistake</h3>
+    <p>Which sentence is correct?</p>
+    <select id="ex5">
+      <option value="">Choose an answer</option>
+      <option>Him is my brother.</option>
+      <option>He is my brother.</option>
+      <option>He is my brother him.</option>
+    </select>
+    <button class="secondary" onclick="checkEx5()">Check answer</button>
+    <div id="ex5fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 6 — Translation</h3>
+    <p>"Eu amo ela."</p>
+    <input id="ex6" type="text" placeholder="Type the English sentence">
+    <button class="secondary" onclick="checkEx6()">Check answer</button>
+    <div id="ex6fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 7 — Translation</h3>
+    <p>"Nós vimos eles ontem."</p>
+    <input id="ex7" type="text" placeholder="Type the English sentence">
+    <button class="secondary" onclick="checkEx7()">Check answer</button>
+    <div id="ex7fb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== LISTENING ========== -->
+<section class="card" id="listening">
+  <h2>🎧 7. Listening Practice — A Weekend with Friends</h2>
+  <p>Ouça o texto e responda às perguntas. Ele usa <strong>subject and object pronouns</strong> em contexto natural.</p>
+
+  <div class="audio-box">
+    <button onclick="speakListening()">🔊 Play Listening</button>
+    <button class="light" onclick="toggleTranscript()">📄 Show / Hide Transcript</button>
+    <div id="transcript" class="example">
+      <div class="en">
+        Hi, my name is David. Last weekend, <strong>I</strong> went to the beach with my friends. <strong>We</strong> left early because <strong>we</strong> wanted to avoid traffic. When <strong>we</strong> arrived, <strong>they</strong> were already there. <strong>She</strong> (Maria) was setting up the umbrella, and <strong>he</strong> (John) was preparing the food. <strong>I</strong> helped <strong>them</strong> with the bags. <strong>It</strong> was a beautiful day — <strong>the sun</strong> was shining and <strong>the water</strong> was warm. <strong>We</strong> played volleyball, and <strong>they</strong> beat <strong>us</strong> 2–1! After lunch, <strong>I</strong> called my sister and invited <strong>her</strong> to join <strong>us</strong>. <strong>She</strong> arrived with <strong>her</strong> dog, and <strong>it</strong> ran straight to the water. <strong>We</strong> all laughed. In the evening, <strong>I</strong> drove <strong>them</strong> home. <strong>They</strong> thanked <strong>me</strong> for a great day. <strong>I</strong> really enjoyed <strong>it</strong>.
+      </div>
+      <div class="pt">
+        Olá, meu nome é David. No fim de semana passado, <strong>eu</strong> fui à praia com meus amigos. <strong>Nós</strong> saímos cedo porque <strong>nós</strong> queríamos evitar o trânsito. Quando <strong>nós</strong> chegamos, <strong>eles</strong> já estavam lá. <strong>Ela</strong> (Maria) estava montando o guarda-sol, e <strong>ele</strong> (John) estava preparando a comida. <strong>Eu</strong> ajudei <strong>eles</strong> com as bolsas. <strong>Estava</strong> um dia lindo — <strong>o sol</strong> brilhava e <strong>a água</strong> estava morna. <strong>Nós</strong> jogamos vôlei, e <strong>eles</strong> venceram <strong>nós</strong> por 2–1! Depois do almoço, <strong>eu</strong> liguei para minha irmã e convidei <strong>ela</strong> para se juntar a <strong>nós</strong>. <strong>Ela</strong> chegou com <strong>seu</strong> cachorro, e <strong>ele</strong> correu direto para a água. <strong>Nós</strong> todos rimos. À noite, <strong>eu</strong> levei <strong>eles</strong> para casa. <strong>Eles</strong> agradeceram <strong>a mim</strong> por um ótimo dia. <strong>Eu</strong> realmente aproveitei <strong>isso</strong>.
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>Listening Questions</h3>
+    <p><strong>1.</strong> Where did David go last weekend?</p>
+    <select id="l1">
+      <option value="">Choose</option><option>To the mountains</option><option>To the beach</option><option>To the park</option>
+    </select>
+
+    <p><strong>2.</strong> Why did they leave early?</p>
+    <select id="l2">
+      <option value="">Choose</option><option>To avoid traffic</option><option>To see the sunrise</option><option>Because it was raining</option>
+    </select>
+
+    <p><strong>3.</strong> Who was setting up the umbrella?</p>
+    <select id="l3">
+      <option value="">Choose</option><option>John</option><option>Maria</option><option>David</option>
+    </select>
+
+    <p><strong>4.</strong> What was John doing?</p>
+    <select id="l4">
+      <option value="">Choose</option><option>Setting up the umbrella</option><option>Preparing the food</option><option>Playing volleyball</option>
+    </select>
+
+    <p><strong>5.</strong> Who did David help with the bags?</p>
+    <select id="l5">
+      <option value="">Choose</option><option>Maria and John</option><option>His sister</option><option>Nobody</option>
+    </select>
+
+    <p><strong>6.</strong> What was the weather like?</p>
+    <select id="l6">
+      <option value="">Choose</option><option>Rainy</option><option>Beautiful — sun shining, water warm</option><option>Cloudy and cold</option>
+    </select>
+
+    <p><strong>7.</strong> Who won the volleyball game?</p>
+    <select id="l7">
+      <option value="">Choose</option><option>David's team</option><option>Maria and John's team</option><option>It was a tie</option>
+    </select>
+
+    <p><strong>8.</strong> Who did David invite after lunch?</p>
+    <select id="l8">
+      <option value="">Choose</option><option>His brother</option><option>His sister</option><option>His parents</option>
+    </select>
+
+    <p><strong>9.</strong> What did his sister bring?</p>
+    <select id="l9">
+      <option value="">Choose</option><option>Food</option><option>Her dog</option><option>A volleyball</option>
+    </select>
+
+    <p><strong>10.</strong> How did the friends thank David?</p>
+    <select id="l10">
+      <option value="">Choose</option><option>They gave him a gift</option><option>They thanked him for a great day</option><option>They invited him to dinner</option>
+    </select>
+
+    <button class="secondary" onclick="checkListening()">Check Listening</button>
+    <div id="lfb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== SPEAKING ========== -->
+<section class="card speaking-card" id="speaking">
+  <h2>🗣️ 8. Speaking Practice — Use Subject & Object Pronouns</h2>
+  <p>Pratique respostas usando pronomes pessoais. Para cada pergunta, responda em voz alta e grave-se.</p>
+
+  <div class="exercise">
+    <h3>Question 1</h3>
+    <p><strong>Who is your best friend? Tell me about him or her.</strong></p>
+    <div class="example">
+      <div class="en">Model: My best friend is Anna. <strong>She</strong> is very kind. I met <strong>her</strong> at school, and <strong>we</strong> have been friends for years. I really trust <strong>her</strong>.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="My best friend is Anna. She is very kind. I met her at school, and we have been friends for years. I really trust her." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="My best friend is Anna. She is very kind. I met her at school, and we have been friends for years. I really trust her." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <textarea placeholder="Write your own answer using subject and object pronouns..."></textarea>
+    <button class="light" onclick="markSectionDone('speaking')">✅ I practiced this</button>
+  </div>
+
+  <div class="exercise">
+    <h3>Question 2</h3>
+    <p><strong>Do you have any pets? Tell me about it or them.</strong></p>
+    <div class="example">
+      <div class="en">Model: Yes, I have a dog. <strong>He</strong> is a golden retriever. I adopted <strong>him</strong> two years ago. <strong>He</strong> loves to play, and I take <strong>him</strong> to the park every day.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Yes, I have a dog. He is a golden retriever. I adopted him two years ago. He loves to play, and I take him to the park every day." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Yes, I have a dog. He is a golden retriever. I adopted him two years ago. He loves to play, and I take him to the park every day." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <textarea placeholder="Write your own answer using subject and object pronouns..."></textarea>
+    <button class="light" onclick="markSectionDone('speaking')">✅ I practiced this</button>
+  </div>
+
+  <div class="exercise">
+    <h3>Question 3</h3>
+    <p><strong>How do you help your family at home?</strong></p>
+    <div class="example">
+      <div class="en">Model: <strong>I</strong> help my parents a lot. <strong>They</strong> work long hours, so <strong>I</strong> cook dinner for <strong>them</strong> and clean the house. My sister helps <strong>us</strong> too. <strong>We</strong> are a team.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="I help my parents a lot. They work long hours, so I cook dinner for them and clean the house. My sister helps us too. We are a team." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="I help my parents a lot. They work long hours, so I cook dinner for them and clean the house. My sister helps us too. We are a team." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <textarea placeholder="Write your own answer using subject and object pronouns..."></textarea>
+    <button class="light" onclick="markSectionDone('speaking')">✅ I practiced this</button>
+  </div>
+
+  <div class="exercise">
+    <h3>Question 4</h3>
+    <p><strong>What did you do last weekend? Tell me about it.</strong></p>
+    <div class="example">
+      <div class="en">Model: Last weekend, <strong>I</strong> went to the cinema with my friends. <strong>We</strong> watched a comedy. <strong>It</strong> was very funny, and <strong>we</strong> loved <strong>it</strong>. After the movie, <strong>they</strong> invited <strong>me</strong> to dinner.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Last weekend, I went to the cinema with my friends. We watched a comedy. It was very funny, and we loved it. After the movie, they invited me to dinner." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Last weekend, I went to the cinema with my friends. We watched a comedy. It was very funny, and we loved it. After the movie, they invited me to dinner." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <textarea placeholder="Write your own answer using subject and object pronouns..."></textarea>
+    <button class="light" onclick="markSectionDone('speaking')">✅ I practiced this</button>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica de pronúncia:</strong> Em inglês, os pronomes objeto são geralmente átonos na fala rápida: <em>Give it to <strong>them</strong></em> soa como "giv it t'them". Preste atenção ao <em>th</em> em <em>them</em> e <em>they</em>.
+  </div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section class="card" id="quiz">
+  <h2>🎮 9. Interactive Quiz</h2>
+  <p>10 questões sobre subject and object pronouns. O feedback aparece imediatamente. <em>As questões são embaralhadas a cada tentativa.</em></p>
+
+  <div id="quizContainer"></div>
+
+  <div class="score">
+    <div>YOUR SCORE</div>
+    <strong id="score">0 / 10</strong>
+    <p id="scoreMessage">Complete o quiz para ver seu resultado.</p>
+    <button class="light" onclick="restartQuiz()">🔄 Restart Quiz</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🏁 Lesson Challenge</h2>
+  <p>Sem consultar o conteúdo, complete em inglês:</p>
+  <div class="example">
+    <strong>1.</strong> ______ am a student. (eu)<br>
+    <strong>2.</strong> Please call ______ tomorrow. (mim)<br>
+    <strong>3.</strong> ______ is my brother. (ele)<br>
+    <strong>4.</strong> I saw ______ yesterday. (ela)<br>
+    <strong>5.</strong> ______ are going to the cinema. (nós)<br>
+    <strong>6.</strong> Give the book to ______. (eles)
+  </div>
+  <p class="small">Objetivo: produzir 6 respostas corretas em 30–45 segundos, diferenciando subject e object pronouns.</p>
+</section>
+
+</main>
+
+<footer>
+  Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+  <span class="copyright">© English VClass • Edson D'Aguiar</span>
+  • WhatsApp ➡️ <a href="https://wa.me/5541991725009" target="_blank" rel="noopener">Contato</a>
+</footer>
+
+<script>
+/* ---------- AUDIO ---------- */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.audio-btn, .vocab-audio');
+  if (!btn) return;
+  e.stopPropagation();
+  const phrase = btn.dataset.phrase;
+  const accent = btn.dataset.accent || 'us';
+  if (!phrase) return;
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(phrase);
+  const langMap = { us: 'en-US', uk: 'en-GB' };
+  utterance.lang = langMap[accent] || 'en-US';
+  utterance.rate = 0.85;
+  utterance.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const found = voices.find(v => v.lang.startsWith(utterance.lang)) ||
+                  voices.find(v => v.lang.startsWith('en'));
+    if (found) utterance.voice = found;
+  }
+
+  btn.classList.add('playing');
+  utterance.onend = () => btn.classList.remove('playing');
+  utterance.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+});
+
+/* ---------- FEEDBACK HELPER ---------- */
+function setFeedback(el, correct, text){
+  el.className='feedback '+(correct?'correct':'wrong');
+  el.textContent=(correct?'🟢 ':'🔴 ')+text;
+}
+
+/* ---------- CONCEPT CARDS ---------- */
+function answerConcept(btn, isCorrect, cardId){
+  const card = document.getElementById(cardId);
+  const options = card.querySelectorAll('.option');
+  const fb = card.querySelector('.feedback');
+  if ([...options].some(o => o.disabled)) return;
+
+  options.forEach(o => {
+    o.disabled = true;
+    if (o === btn) o.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  if (!isCorrect) {
+    options.forEach(o => {
+      const handler = o.getAttribute('onclick') || '';
+      if (handler.includes(', true,')) o.classList.add('correct');
+    });
+  }
+  if (isCorrect) {
+    setFeedback(fb, true, 'Correct!');
+  } else {
+    setFeedback(fb, false, 'Not quite — the highlighted option is the correct answer.');
+  }
+}
+
+/* ---------- PROGRESS ---------- */
+const SECTIONS = ['objetivos','concepts','subject','object','comparison','mistakes','exercises','listening','speaking','quiz'];
+const sectionState = {};
+SECTIONS.forEach(s => sectionState[s] = false);
+
+function markSectionDone(id){
+  if (sectionState[id]) return;
+  sectionState[id] = true;
+  const link = document.querySelector('nav a[data-section="'+id+'"]');
+  if (link) link.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = SECTIONS.filter(s => sectionState[s]).length;
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct;
+}
+
+document.querySelectorAll('#exercises .exercise button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('exercises'));
+});
+document.querySelectorAll('#listening button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('listening'));
+});
+document.querySelectorAll('#speaking button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('speaking'));
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      if (['objetivos','concepts','subject','object','comparison','mistakes'].includes(id)) markSectionDone(id);
+    }
+  });
+}, { threshold: 0.2 });
+['objetivos','concepts','subject','object','comparison','mistakes'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+/* ---------- EXERCISES ---------- */
+function checkEx1(){
+  const v=document.getElementById('ex1').value;
+  setFeedback(document.getElementById('ex1fb'), v==='I', v==='I' ? 'Correct! "I" is the subject pronoun.' : 'Try again — "eu" as subject = I.');
+  markSectionDone('exercises');
+}
+function checkEx2(){
+  const v=document.getElementById('ex2').value;
+  setFeedback(document.getElementById('ex2fb'), v==='We', v==='We' ? 'Correct! "We" is the subject pronoun.' : 'Try again — "nós" as subject = We.');
+  markSectionDone('exercises');
+}
+function checkEx3(){
+  const v=document.getElementById('ex3').value;
+  setFeedback(document.getElementById('ex3fb'), v==='me', v==='me' ? 'Correct! "me" is the object pronoun.' : 'Try again — "mim" as object = me.');
+  markSectionDone('exercises');
+}
+function checkEx4(){
+  const v=document.getElementById('ex4').value;
+  setFeedback(document.getElementById('ex4fb'), v==='them', v==='them' ? 'Correct! "them" is the object pronoun.' : 'Try again — "eles" as object = them.');
+  markSectionDone('exercises');
+}
+function checkEx5(){
+  const v=document.getElementById('ex5').value;
+  setFeedback(document.getElementById('ex5fb'), v==='He is my brother.', v==='He is my brother.' ? 'Correct! Subject pronoun "He" before the verb.' : 'Try again — subject pronoun "He" is needed.');
+  markSectionDone('exercises');
+}
+function checkEx6(){
+  const v=document.getElementById('ex6').value.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+  const ok = v.includes('i love her');
+  setFeedback(document.getElementById('ex6fb'), ok, ok ? 'Correct! "I love her." (subject I, object her)' : 'Try again — "Eu amo ela" = "I love her."');
+  markSectionDone('exercises');
+}
+function checkEx7(){
+  const v=document.getElementById('ex7').value.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+  const ok = v.includes('we saw them yesterday');
+  setFeedback(document.getElementById('ex7fb'), ok, ok ? 'Correct! "We saw them yesterday." (subject We, object them)' : 'Try again — "Nós vimos eles ontem" = "We saw them yesterday."');
+  markSectionDone('exercises');
+}
+
+/* ---------- LISTENING ---------- */
+function speakListening(){
+  if(!('speechSynthesis' in window)){
+    alert('Seu navegador não oferece reprodução de voz neste momento.');
+    return;
+  }
+  const text="Hi, my name is David. Last weekend, I went to the beach with my friends. We left early because we wanted to avoid traffic. When we arrived, they were already there. She, Maria, was setting up the umbrella, and he, John, was preparing the food. I helped them with the bags. It was a beautiful day — the sun was shining and the water was warm. We played volleyball, and they beat us 2–1! After lunch, I called my sister and invited her to join us. She arrived with her dog, and it ran straight to the water. We all laughed. In the evening, I drove them home. They thanked me for a great day. I really enjoyed it.";
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=.88;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  markSectionDone('listening');
+}
+function toggleTranscript(){
+  const t=document.getElementById('transcript');
+  t.style.display=t.style.display==='block'?'none':'block';
+  markSectionDone('listening');
+}
+function checkListening(){
+  let score=0;
+  if(document.getElementById('l1').value==='To the beach') score++;
+  if(document.getElementById('l2').value==='To avoid traffic') score++;
+  if(document.getElementById('l3').value==='Maria') score++;
+  if(document.getElementById('l4').value==='Preparing the food') score++;
+  if(document.getElementById('l5').value==='Maria and John') score++;
+  if(document.getElementById('l6').value==='Beautiful — sun shining, water warm') score++;
+  if(document.getElementById('l7').value==="Maria and John's team") score++;
+  if(document.getElementById('l8').value==='His sister') score++;
+  if(document.getElementById('l9').value==='Her dog') score++;
+  if(document.getElementById('l10').value==='They thanked him for a great day') score++;
+  const ok=score===10;
+  const msg=ok?'Excellent! 10/10 correct.':'You got '+score+'/10. Review the transcript and try again.';
+  setFeedback(document.getElementById('lfb'), ok, msg);
+  markSectionDone('listening');
+}
+
+/* ---------- QUIZ (RANDOMIZED) ---------- */
+const baseQuestions=[
+ {q:'What is the difference between subject and object pronouns?',a:['Subject pronouns do the action; object pronouns receive the action.','Subject pronouns are formal; object pronouns are informal.','They are interchangeable.','Subject pronouns are for people only.'],c:0,e:'Subject pronouns do the action (before the verb); object pronouns receive the action (after the verb or preposition).'},
+ {q:'Which is the subject pronoun for "eu"?',a:['I','me','my','mine'],c:0,e:'"I" is the subject pronoun for "eu".'},
+ {q:'Which is the object pronoun for "ele"?',a:['he','him','his','himself'],c:1,e:'"him" is the object pronoun for "ele".'},
+ {q:'"____ am a student." — Which pronoun completes the sentence?',a:['I','Me','My','Mine'],c:0,e:'Subject pronoun "I" before the verb.'},
+ {q:'"Please call ____ tomorrow." — Which pronoun completes the sentence?',a:['I','me','my','mine'],c:1,e:'Object pronoun "me" after the verb.'},
+ {q:'"Give the book to ____." (eles) — Which pronoun completes the sentence?',a:['they','them','their','theirs'],c:1,e:'Object pronoun "them" after the preposition.'},
+ {q:'Which sentence is correct?',a:['Him is my brother.','He is my brother.','He is my brother him.','Him brother is my.'],c:1,e:'Subject pronoun "He" before the verb.'},
+ {q:'"She loves ____." (ele) — Which pronoun completes the sentence?',a:['he','him','his','himself'],c:1,e:'Object pronoun "him" after the verb.'},
+ {q:'"____ are going to the cinema." (nós) — Which pronoun completes the sentence?',a:['We','Us','Our','Ours'],c:0,e:'Subject pronoun "We" before the verb.'},
+ {q:'Which pair is correct?',a:['I / me','I / I','Me / I','Me / me'],c:0,e:'"I" is the subject pronoun; "me" is the object pronoun.'}
+];
+
+let questions = [];
+let quizScore=0;
+let answered=0;
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuestions(){
+  questions = shuffle(baseQuestions).map(q => {
+    const pairs = q.a.map((text, idx) => ({text, correct: idx === q.c}));
+    const shuffledPairs = shuffle(pairs);
+    const newOptions = shuffledPairs.map(p => p.text);
+    const newCorrect = shuffledPairs.findIndex(p => p.correct);
+    return { q: q.q, a: newOptions, c: newCorrect, e: q.e };
+  });
+}
+
+function renderQuiz(){
+  buildQuestions();
+  const c=document.getElementById('quizContainer');
+  c.innerHTML='';
+  questions.forEach((item,i)=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    box.innerHTML='<h3>Question '+(i+1)+'</h3><p><strong>'+item.q+'</strong></p>';
+    item.a.forEach((ans,j)=>{
+      const b=document.createElement('button');
+      b.className='option';
+      b.textContent=String.fromCharCode(65+j)+') '+ans;
+      b.onclick=()=>answerQuiz(i,j,box);
+      box.appendChild(b);
+    });
+    const f=document.createElement('div');
+    f.className='feedback';
+    f.id='qfb'+i;
+    box.appendChild(f);
+    c.appendChild(box);
+  });
+  updateScore();
+}
+
+function answerQuiz(i,j,box){
+  const buttons=box.querySelectorAll('.option');
+  if([...buttons].some(b=>b.disabled)) return;
+  buttons.forEach(b=>b.disabled=true);
+  const correct=j===questions[i].c;
+  buttons[j].classList.add(correct?'correct':'wrong');
+  if(!correct) buttons[questions[i].c].classList.add('correct');
+  if(correct) quizScore++;
+  answered++;
+  const fb=document.getElementById('qfb'+i);
+  fb.className='feedback '+(correct?'correct':'wrong');
+  fb.textContent=(correct?'🟢 Correct! ':'🔴 Not quite. ')+questions[i].e;
+  updateScore();
+  if(answered===10) markSectionDone('quiz');
+}
+
+function updateScore(){
+  document.getElementById('score').textContent=quizScore+' / 10';
+  const msg=document.getElementById('scoreMessage');
+  if(answered===0) msg.textContent='Complete o quiz para ver seu resultado.';
+  else if(answered<10) msg.textContent='Keep going! '+answered+' of 10 answered.';
+  else if(quizScore===10) msg.textContent='🏆 Excellent! Perfect score!';
+  else if(quizScore>=8) msg.textContent='👏 Great job! Review the questions you missed.';
+  else if(quizScore>=6) msg.textContent='👍 Good start! Review the lesson and try again.';
+  else msg.textContent='📚 Keep practicing. Review the lesson and restart the quiz.';
+}
+
+function restartQuiz(){
+  quizScore=0; answered=0; renderQuiz();
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+
+renderQuiz();
+updateProgress();
+</script>
+
+</body>
+</html>
