@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="English VClass — Aula • Answering Questions with Reasons & Extended Answers">
+<title>English VClass • Aula • Reasons & Extended Answers</title>
+<style>
+:root{
+  --primary:#123c69;
+  --secondary:#1f7a8c;
+  --accent:#f4b942;
+  --light:#f4f7fb;
+  --dark:#17202a;
+  --muted:#667085;
+  --green:#16803c;
+  --green-bg:#eaf7ee;
+  --red:#c62828;
+  --red-bg:#fdecec;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(18,60,105,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:28px 16px 34px;
+}
+.header-inner{max-width:980px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95;font-size:1rem}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:10%;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid #e5e7eb;
+  overflow-x:auto;white-space:nowrap;
+}
+nav .nav-inner{max-width:980px;margin:auto;display:flex}
+nav a{
+  display:inline-block;padding:12px 14px;color:var(--primary);
+  text-decoration:none;font-weight:700;font-size:.9rem;
+}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+.card{
+  background:white;border-radius:var(--radius);padding:22px;
+  margin:18px 0;box-shadow:var(--shadow);
+}
+.card h2{color:var(--primary);margin-top:0;font-size:1.45rem}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800;
+}
+.goal-list{padding-left:20px}
+.goal-list li{margin:7px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px;border-bottom:1px solid #e8ebef;text-align:left}
+th{background:#eef4fa;color:var(--primary)}
+.example{
+  background:#f8fafc;border-left:5px solid var(--secondary);
+  padding:13px 15px;margin:12px 0;border-radius:8px;
+}
+.example-audio{
+  display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.audio-btn{
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:30px;padding:4px 12px;font-size:.75rem;
+  font-weight:700;color:var(--primary);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:white;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{
+  background:#fff8e7;border-left:5px solid var(--accent);
+  padding:14px;border-radius:8px;margin-top:14px;
+}
+.exercise{
+  border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:14px 0;
+}
+input[type="text"],textarea,select{
+  width:100%;padding:12px;border:1px solid #ccd5df;border-radius:10px;
+  font:inherit;background:white;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  border:0;border-radius:12px;padding:12px 17px;
+  background:var(--primary);color:white;font-weight:800;
+  cursor:pointer;font-size:1rem;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+.feedback{
+  margin-top:10px;padding:11px;border-radius:10px;font-weight:700;display:none;
+}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{
+  display:block;width:100%;text-align:left;margin:8px 0;
+  background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9;
+}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{
+  text-align:center;background:#eef4fa;border-radius:16px;padding:20px;
+  margin-top:20px;
+}
+.score strong{font-size:2.2rem;color:var(--primary)}
+.audio-box{
+  text-align:center;background:#f5f8fb;border-radius:15px;padding:20px;
+}
+#transcript{display:none;margin-top:15px}
+.speaking-card{
+  background:linear-gradient(135deg,#f5f8fb,#ffffff);
+  border:1px solid #e0e7ef;
+}
+footer{
+  text-align:center;margin-top:30px;padding:28px 15px;
+  color:#777;background:white;border-top:1px solid #e5e7eb;
+}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
+
+/* Concept cards */
+.concept-card{
+  border:1px solid #e3e8ef;
+  border-radius:16px;
+  padding:18px;
+  margin:16px 0;
+  background:linear-gradient(135deg,#f8fafc,#ffffff);
+}
+.concept-header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;margin-bottom:10px;
+}
+.concept-title{font-weight:800;color:var(--primary);font-size:1.05rem;}
+.concept-level{
+  background:#e8f2fb;color:var(--primary);
+  padding:3px 10px;border-radius:999px;
+  font-size:.72rem;font-weight:800;letter-spacing:.5px;
+}
+.concept-question{
+  font-weight:700;color:var(--dark);margin:8px 0;
+}
+.concept-answer{
+  background:#f0f9ff;border-left:4px solid var(--primary);
+  padding:12px 14px;border-radius:8px;margin:10px 0;
+  color:#0c4a6e;
+}
+.concept-pt{color:var(--muted);font-size:.92rem;margin:6px 0;}
+.concept-example{
+  background:#f8fafc;border-radius:8px;padding:10px 12px;
+  margin:8px 0;font-size:.92rem;
+}
+.concept-example strong{color:var(--primary);}
+.vocab-audio{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:20px;padding:3px 10px;margin:3px 4px 3px 0;
+  font-size:.78rem;font-weight:600;color:var(--primary);cursor:pointer;
+}
+.vocab-audio:hover{background:#d0d9e6;}
+
+@media(max-width:600px){
+  header{padding-top:23px}
+  .card{padding:18px;margin:14px 0}
+  nav a{padding:11px 12px;font-size:.82rem}
+  button{width:100%;margin-top:5px}
+  .audio-btn{width:auto;margin-top:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">English VClass • Edson D'Aguiar</div>
+    <h1>Aula — Reasons & Extended Answers</h1>
+    <p>Statement + Reason + Complement · Linking Words · Conjunctions · Listening · Speaking</p>
+    <div class="progress-wrap" aria-label="Progresso da aula"><div class="progress" id="globalProgress"></div></div>
+    <p class="small" style="color:white;margin-top:8px"><span id="progressLabel">0</span>% concluído • English Foundations • Módulo Answering Questions</p>
+  </div>
+</header>
+
+<nav aria-label="Navegação da aula">
+  <div class="nav-inner">
+    <a href="#objetivos" data-section="objetivos">Objetivos</a>
+    <a href="#structure" data-section="structure">Structure</a>
+    <a href="#linking" data-section="linking">Linking Words</a>
+    <a href="#conjunctions" data-section="conjunctions">Conjunctions</a>
+    <a href="#expressions" data-section="expressions">Expressions</a>
+    <a href="#examples" data-section="examples">Examples</a>
+    <a href="#exercises" data-section="exercises">Exercises</a>
+    <a href="#listening" data-section="listening">Listening</a>
+    <a href="#speaking" data-section="speaking">Speaking</a>
+    <a href="#quiz" data-section="quiz">Quiz</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========== OBJETIVOS ========== -->
+<section class="card" id="objetivos">
+  <span class="badge">A2–B2 • ANSWERING QUESTIONS</span>
+  <h2>🎯 Objetivos da aula</h2>
+  <p>Esta aula ensina como responder perguntas de forma completa e natural, usando a estrutura <strong>Statement + Reason + Complement</strong>. Ao final, você deverá ser capaz de:</p>
+  <ul class="goal-list">
+    <li>Responder perguntas com uma <strong>afirmação clara</strong> (Yes / No / Of course / Actually...).</li>
+    <li>Justificar sua resposta com <strong>because, since, as, for</strong>.</li>
+    <li>Adicionar um <strong>complemento</strong> com <strong>however, in addition, for example, also, but</strong>.</li>
+    <li>Usar <strong>linking words</strong> para conectar ideias (firstly, moreover, nevertheless...).</li>
+    <li>Usar <strong>conjunções</strong> para dar fluidez (and, but, or, so, because, although...).</li>
+    <li>Produzir <strong>respostas estendidas</strong> de 2–3 frases em contextos de entrevista e conversação.</li>
+    <li>Melhorar a <strong>compreensão auditiva</strong> com um texto autêntico cheio de linking words.</li>
+    <li>Praticar a <strong>produção oral</strong> com perguntas de entrevista.</li>
+  </ul>
+</section>
+
+<!-- ========== STRUCTURE ========== -->
+<section class="card" id="structure">
+  <h2>📘 1. The Structure — Statement + Reason + Complement</h2>
+  <p>Toda resposta completa segue três partes. Veja o modelo:</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ The Three-Part Answer</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-question">❓ What are the three parts of a complete answer?</div>
+    <div class="exercise" id="struct1-ex">
+      <button class="option" onclick="answerConcept(this, true, 'struct1-ex')">Statement + Reason + Complement</button>
+      <button class="option" onclick="answerConcept(this, false, 'struct1-ex')">Question + Answer + Question</button>
+      <button class="option" onclick="answerConcept(this, false, 'struct1-ex')">Yes + No + Maybe</button>
+      <div class="feedback"></div>
+    </div>
+    <div class="concept-answer">✅ <strong>Statement</strong> (direct answer) + <strong>Reason</strong> (why) + <strong>Complement</strong> (extra information / contrast / example).</div>
+    <div class="concept-example">
+      <strong>Example:</strong> <em>Of course, I like reading them <strong>because</strong> they help me to learn English. <strong>However</strong>, I don't always have enough time.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Of course, I like reading them because they help me to learn English. However, I don't always have enough time." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Of course, I like reading them because they help me to learn English. However, I don't always have enough time." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="statement" data-accent="us">🔊 statement → afirmação</span>
+      <span class="vocab-audio" data-phrase="reason" data-accent="us">🔊 reason → razão / motivo</span>
+      <span class="vocab-audio" data-phrase="complement" data-accent="us">🔊 complement → complemento</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🔹 Statement — Direct Answer</span>
+      <span class="concept-level">A1–A2</span>
+    </div>
+    <div class="concept-question">❓ How do we start a complete answer?</div>
+    <div class="exercise" id="struct2-ex">
+      <button class="option" onclick="answerConcept(this, true, 'struct2-ex')">With a clear statement: Yes / No / Of course / Actually / I'd say...</button>
+      <button class="option" onclick="answerConcept(this, false, 'struct2-ex')">With the reason first.</button>
+      <button class="option" onclick="answerConcept(this, false, 'struct2-ex')">With a question.</button>
+      <div class="feedback"></div>
+    </div>
+    <div class="concept-answer">✅ Start with a <strong>direct statement</strong>. Options: <em>Yes, ... / No, ... / Of course, ... / Actually, ... / To be honest, ... / I'd say ...</em></div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>Yes, I do. · Of course, I like reading. · Actually, I prefer audiobooks. · To be honest, I don't read much.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Yes, I do. Of course, I like reading. Actually, I prefer audiobooks. To be honest, I don't read much." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Yes, I do. Of course, I like reading. Actually, I prefer audiobooks. To be honest, I don't read much." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="Of course" data-accent="us">🔊 Of course → claro</span>
+      <span class="vocab-audio" data-phrase="Actually" data-accent="us">🔊 Actually → na verdade</span>
+      <span class="vocab-audio" data-phrase="To be honest" data-accent="us">🔊 To be honest → para ser honesto</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🔸 Reason — Why?</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-question">❓ How do we introduce the reason?</div>
+    <div class="exercise" id="struct3-ex">
+      <button class="option" onclick="answerConcept(this, true, 'struct3-ex')">With because, since, as, for.</button>
+      <button class="option" onclick="answerConcept(this, false, 'struct3-ex')">With however, but, although.</button>
+      <button class="option" onclick="answerConcept(this, false, 'struct3-ex')">With for example, in addition.</button>
+      <div class="feedback"></div>
+    </div>
+    <div class="concept-answer">✅ Use <strong>because / since / as / for</strong> to introduce the reason. <em>Because</em> is the most common and most direct.</div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>... because they help me learn. · ... since I love it. · ... as it's part of my routine. · ... for it's very useful.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Because they help me learn. Since I love it. As it's part of my routine. For it's very useful." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Because they help me learn. Since I love it. As it's part of my routine. For it's very useful." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="because" data-accent="us">🔊 because → porque</span>
+      <span class="vocab-audio" data-phrase="since" data-accent="us">🔊 since → já que / desde que</span>
+      <span class="vocab-audio" data-phrase="as" data-accent="us">🔊 as → como / já que</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🔹 Complement — Extra Information</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="concept-question">❓ How do we extend the answer with a complement?</div>
+    <div class="exercise" id="struct4-ex">
+      <button class="option" onclick="answerConcept(this, true, 'struct4-ex')">With however, in addition, for example, also, but.</button>
+      <button class="option" onclick="answerConcept(this, false, 'struct4-ex')">With because, since, as.</button>
+      <button class="option" onclick="answerConcept(this, false, 'struct4-ex')">With yes, no, of course.</button>
+      <div class="feedback"></div>
+    </div>
+    <div class="concept-answer">✅ Use <strong>however / in addition / for example / also / but</strong> to add contrast, addition, or an example. This is the part that makes your answer <strong>extended</strong>.</div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>... However, I don't have much time. · ... In addition, I practice every day. · ... For example, I read before bed.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="However, I don't have much time. In addition, I practice every day. For example, I read before bed." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="However, I don't have much time. In addition, I practice every day. For example, I read before bed." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="however" data-accent="us">🔊 however → no entanto</span>
+      <span class="vocab-audio" data-phrase="in addition" data-accent="us">🔊 in addition → além disso</span>
+      <span class="vocab-audio" data-phrase="for example" data-accent="us">🔊 for example → por exemplo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LINKING WORDS ========== -->
+<section class="card" id="linking">
+  <h2>🔗 2. Linking Words — Connect Your Ideas</h2>
+  <p>Linking words (conectivos) são essenciais para respostas estendidas. Eles mostram a relação lógica entre as ideias.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Function</th><th>Linking Words</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Addition</strong></td>
+          <td>in addition, moreover, furthermore, also, besides</td>
+          <td>I love it. In addition, I'm good at it.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I love it. In addition, I'm good at it." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I love it. In addition, I'm good at it." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Contrast</strong></td>
+          <td>however, nevertheless, although, even though, but, yet</td>
+          <td>It's hard. However, I enjoy it.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="It's hard. However, I enjoy it." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="It's hard. However, I enjoy it." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Example</strong></td>
+          <td>for example, for instance, such as, like</td>
+          <td>I read a lot. For example, I read before bed.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I read a lot. For example, I read before bed." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I read a lot. For example, I read before bed." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Cause</strong></td>
+          <td>because, since, as, due to, owing to</td>
+          <td>I like it because it's useful.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I like it because it's useful." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I like it because it's useful." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Result</strong></td>
+          <td>so, therefore, as a result, consequently</td>
+          <td>It's useful, so I practice every day.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="It's useful, so I practice every day." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="It's useful, so I practice every day." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Sequence</strong></td>
+          <td>firstly, secondly, finally, then, after that</td>
+          <td>Firstly, I love it. Secondly, it pays well.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Firstly, I love it. Secondly, it pays well." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Firstly, I love it. Secondly, it pays well." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Use <strong>however / in addition / for example</strong> no complemento para estender a resposta. Use <strong>because / since / as</strong> para introduzir a razão. Use <strong>so / therefore</strong> para mostrar resultado.
+  </div>
+</section>
+
+<!-- ========== CONJUNCTIONS ========== -->
+<section class="card" id="conjunctions">
+  <h2>🧩 3. Conjunctions — Build Longer Sentences</h2>
+  <p>Conjunções conectam orações dentro da mesma frase. Elas são a base para respostas mais longas e naturais.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Conjunction</th><th>Use</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr><td><strong>and</strong></td><td>addition</td><td>I like reading and I practice every day.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="I like reading and I practice every day." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="I like reading and I practice every day." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>but</strong></td><td>contrast</td><td>I like it, but I don't have much time.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="I like it, but I don't have much time." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="I like it, but I don't have much time." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>or</strong></td><td>alternative</td><td>I read books or watch series.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="I read books or watch series." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="I read books or watch series." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>so</strong></td><td>result</td><td>It's useful, so I practice every day.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="It's useful, so I practice every day." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="It's useful, so I practice every day." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>because</strong></td><td>reason</td><td>I like it because it helps me.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="I like it because it helps me." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="I like it because it helps me." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>although / even though</strong></td><td>contrast</td><td>Although it's hard, I enjoy it.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="Although it's hard, I enjoy it." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="Although it's hard, I enjoy it." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td><strong>while</strong></td><td>contrast / time</td><td>I read while I commute.</td><td><div class="example-audio"><button class="audio-btn" data-phrase="I read while I commute." data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="I read while I commute." data-accent="uk">🇬🇧 UK</button></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== EXPRESSIONS ========== -->
+<section class="card" id="expressions">
+  <h2>💬 4. Useful Expressions — Start & Extend</h2>
+  <p>Frases prontas para iniciar a resposta (Statement) e estendê-la (Complement).</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🚀 Starting Expressions</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Yes:</strong> Yes, I do. · Of course. · Definitely. · Absolutely. · Sure.<br>
+      <strong>No:</strong> No, I don't. · Not really. · Not exactly. · To be honest, no.<br>
+      <strong>Neutral:</strong> Actually, ... · Well, ... · I'd say ... · It depends.
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Yes, I do. Of course. Definitely. Not really. To be honest, no. Actually, I'd say it depends." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Yes, I do. Of course. Definitely. Not really. To be honest, no. Actually, I'd say it depends." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">📎 Extending Expressions</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Addition:</strong> In addition, ... · Moreover, ... · Also, ... · Besides that, ...<br>
+      <strong>Contrast:</strong> However, ... · Nevertheless, ... · On the other hand, ...<br>
+      <strong>Example:</strong> For example, ... · For instance, ... · Such as ...<br>
+      <strong>Conclusion:</strong> So, ... · Therefore, ... · As a result, ...
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="In addition, moreover, also, besides that. However, nevertheless, on the other hand. For example, for instance, such as. So, therefore, as a result." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="In addition, moreover, also, besides that. However, nevertheless, on the other hand. For example, for instance, such as. So, therefore, as a result." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Fórmula da resposta estendida:</strong><br>
+    <strong>Statement</strong> (Yes/No/Of course + verb) + <strong>Reason</strong> (because/since/as + clause) + <strong>Complement</strong> (However/In addition/For example + new idea).
+  </div>
+</section>
+
+<!-- ========== EXAMPLES ========== -->
+<section class="card" id="examples">
+  <h2>📝 5. Model Answers — Full Examples</h2>
+  <p>Veja respostas completas para perguntas comuns de entrevista e conversação.</p>
+
+  <div class="example">
+    <div class="en">Q: Do you like to read English books?</div>
+    <div><strong>Answer:</strong> <em>Of course, I like reading them <strong>because</strong> they help me to learn English. <strong>However</strong>, I don't always have enough time to read as much as I'd like.</em></div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Of course, I like reading them because they help me to learn English. However, I don't always have enough time to read as much as I'd like." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Of course, I like reading them because they help me to learn English. However, I don't always have enough time to read as much as I'd like." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en">Q: Do you plan to continue doing this work in the future?</div>
+    <div><strong>Answer:</strong> <em>Yes, I plan to continue the same job <strong>because</strong> I love it. <strong>In addition</strong>, I feel I'm still learning and improving every day.</em></div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Yes, I plan to continue the same job because I love it. In addition, I feel I'm still learning and improving every day." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Yes, I plan to continue the same job because I love it. In addition, I feel I'm still learning and improving every day." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en">Q: Do you enjoy learning languages?</div>
+    <div><strong>Answer:</strong> <em>Definitely, I enjoy learning languages <strong>because</strong> they open new doors. <strong>For example</strong>, I can communicate with people from different countries.</em></div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Definitely, I enjoy learning languages because they open new doors. For example, I can communicate with people from different countries." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Definitely, I enjoy learning languages because they open new doors. For example, I can communicate with people from different countries." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en">Q: Do you think technology makes our lives easier?</div>
+    <div><strong>Answer:</strong> <em>I'd say yes, technology makes our lives easier <strong>since</strong> it saves us a lot of time. <strong>Nevertheless</strong>, we should be careful not to depend on it too much.</em></div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="I'd say yes, technology makes our lives easier since it saves us a lot of time. Nevertheless, we should be careful not to depend on it too much." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="I'd say yes, technology makes our lives easier since it saves us a lot of time. Nevertheless, we should be careful not to depend on it too much." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXERCISES ========== -->
+<section class="card" id="exercises">
+  <h2>✏️ 6. Exercises</h2>
+
+  <div class="exercise">
+    <h3>Exercise 1 — Identify the Reason</h3>
+    <p>"I like reading because it helps me learn." — Which word introduces the reason?</p>
+    <select id="ex1">
+      <option value="">Choose an answer</option>
+      <option>because</option>
+      <option>reading</option>
+      <option>helps</option>
+    </select>
+    <button class="secondary" onclick="checkEx1()">Check answer</button>
+    <div id="ex1fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 2 — Identify the Complement</h3>
+    <p>"I love my job because it's creative. However, it can be stressful." — Which word introduces the complement?</p>
+    <select id="ex2">
+      <option value="">Choose an answer</option>
+      <option>because</option>
+      <option>However</option>
+      <option>creative</option>
+    </select>
+    <button class="secondary" onclick="checkEx2()">Check answer</button>
+    <div id="ex2fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 3 — Choose the Correct Linking Word</h3>
+    <p>"It's useful, ____ I practice every day." (result)</p>
+    <select id="ex3">
+      <option value="">Choose an answer</option>
+      <option>because</option>
+      <option>so</option>
+      <option>although</option>
+    </select>
+    <button class="secondary" onclick="checkEx3()">Check answer</button>
+    <div id="ex3fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 4 — Choose the Correct Linking Word</h3>
+    <p>"____ it's hard, I enjoy it." (contrast)</p>
+    <select id="ex4">
+      <option value="">Choose an answer</option>
+      <option>Because</option>
+      <option>Although</option>
+      <option>So</option>
+    </select>
+    <button class="secondary" onclick="checkEx4()">Check answer</button>
+    <div id="ex4fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 5 — Complete the Sentence</h3>
+    <p>"I plan to continue ____ I love it." (reason)</p>
+    <select id="ex5">
+      <option value="">Choose an answer</option>
+      <option>because</option>
+      <option>however</option>
+      <option>for example</option>
+    </select>
+    <button class="secondary" onclick="checkEx5()">Check answer</button>
+    <div id="ex5fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 6 — Translation</h3>
+    <p>"Sim, eu gosto de ler porque me ajuda a aprender inglês. No entanto, não tenho muito tempo."</p>
+    <input id="ex6" type="text" placeholder="Type the English sentence">
+    <button class="secondary" onclick="checkEx6()">Check answer</button>
+    <div id="ex6fb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== LISTENING ========== -->
+<section class="card" id="listening">
+  <h2>🎧 7. Listening Practice — An Interview with Mark</h2>
+  <p>Ouça o texto e responda às perguntas. Mark usa <strong>Statement + Reason + Complement</strong> com linking words em contexto natural de entrevista.</p>
+
+  <div class="audio-box">
+    <button onclick="speakListening()">🔊 Play Listening</button>
+    <button class="light" onclick="toggleTranscript()">📄 Show / Hide Transcript</button>
+    <div id="transcript" class="example">
+      <div class="en">
+        Hi, my name is Mark. People often ask me if I like to read English books.
+        Of course, I like reading them <strong>because</strong> they help me improve my
+        vocabulary. <strong>However</strong>, I don't always have much free time,
+        <strong>so</strong> I usually read on the bus. My favourite genre is science
+        fiction. Another common question is whether I plan to continue doing this
+        work in the future. Yes, I plan to continue the same job <strong>because</strong>
+        I really love it. <strong>In addition</strong>, I feel I'm still learning and
+        improving every day. <strong>For example</strong>, last month I finished a
+        difficult project and learned a lot. <strong>Although</strong> the job can be
+        tiring, I never get bored. <strong>Moreover</strong>, my colleagues are
+        friendly and supportive. <strong>Therefore</strong>, I see myself doing this
+        work for many years. <strong>Nevertheless</strong>, I know I should keep
+        studying <strong>since</strong> the market changes fast. <strong>Finally</strong>,
+        I'd say that loving what you do is the most important thing.
+      </div>
+      <div class="pt">
+        Olá, meu nome é Mark. As pessoas costumam me perguntar se eu gosto de ler
+        livros em inglês. Claro, eu gosto de lê-los <strong>porque</strong> eles me
+        ajudam a melhorar meu vocabulário. <strong>No entanto</strong>, nem sempre
+        tenho muito tempo livre, <strong>então</strong> costumo ler no ônibus. Meu
+        gênero favorito é ficção científica. Outra pergunta comum é se eu pretendo
+        continuar fazendo este trabalho no futuro. Sim, pretendo continuar o mesmo
+        trabalho <strong>porque</strong> realmente amo isso. <strong>Além disso</strong>,
+        sinto que ainda estou aprendendo e melhorando todos os dias.
+        <strong>Por exemplo</strong>, no mês passado terminei um projeto difícil e
+        aprendi muito. <strong>Embora</strong> o trabalho possa ser cansativo, nunca
+        fico entediado. <strong>Além do mais</strong>, meus colegas são simpáticos e
+        prestativos. <strong>Portanto</strong>, me vejo fazendo este trabalho por
+        muitos anos. <strong>No entanto</strong>, sei que devo continuar estudando
+        <strong>já que</strong> o mercado muda rápido. <strong>Finalmente</strong>,
+        eu diria que amar o que você faz é a coisa mais importante.
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>Listening Questions</h3>
+    <p><strong>1.</strong> Why does Mark like reading English books?</p>
+    <select id="l1">
+      <option value="">Choose</option><option>Because they are cheap</option><option>Because they help his vocabulary</option><option>Because they are short</option>
+    </select>
+
+    <p><strong>2.</strong> When does Mark usually read?</p>
+    <select id="l2">
+      <option value="">Choose</option><option>At night</option><option>On the bus</option><option>At work</option>
+    </select>
+
+    <p><strong>3.</strong> What is Mark's favourite genre?</p>
+    <select id="l3">
+      <option value="">Choose</option><option>Romance</option><option>Science fiction</option><option>Mystery</option>
+    </select>
+
+    <p><strong>4.</strong> Does Mark plan to continue his job?</p>
+    <select id="l4">
+      <option value="">Choose</option><option>No, he wants to change</option><option>Yes, because he loves it</option><option>He is not sure</option>
+    </select>
+
+    <p><strong>5.</strong> What linking word does Mark use to add information about learning?</p>
+    <select id="l5">
+      <option value="">Choose</option><option>However</option><option>In addition</option><option>Although</option>
+    </select>
+
+    <p><strong>6.</strong> What example does Mark give of learning?</p>
+    <select id="l6">
+      <option value="">Choose</option><option>He finished a difficult project</option><option>He read a book</option><option>He changed jobs</option>
+    </select>
+
+    <p><strong>7.</strong> How does Mark describe the job?</p>
+    <select id="l7">
+      <option value="">Choose</option><option>Boring but easy</option><option>Tiring but never boring</option><option>Easy but stressful</option>
+    </select>
+
+    <p><strong>8.</strong> What does Mark say about his colleagues?</p>
+    <select id="l8">
+      <option value="">Choose</option><option>They are unfriendly</option><option>They are friendly and supportive</option><option>He doesn't mention them</option>
+    </select>
+
+    <p><strong>9.</strong> Why does Mark say he should keep studying?</p>
+    <select id="l9">
+      <option value="">Choose</option><option>Because the market changes fast</option><option>Because his boss asked</option><option>Because he is bored</option>
+    </select>
+
+    <p><strong>10.</strong> What is Mark's final message?</p>
+    <select id="l10">
+      <option value="">Choose</option><option>Work is always hard</option><option>Loving what you do is the most important thing</option><option>Money is everything</option>
+    </select>
+
+    <button class="secondary" onclick="checkListening()">Check Listening</button>
+    <div id="lfb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== SPEAKING ========== -->
+<section class="card speaking-card" id="speaking">
+  <h2>🗣️ 8. Speaking Practice — Interview Questions</h2>
+  <p>Pratique respostas estendidas em voz alta. Para cada pergunta, siga a fórmula <strong>Statement + Reason + Complement</strong>. Grave-se e compare com os modelos.</p>
+
+  <div class="exercise">
+    <h3>Question 1</h3>
+    <p><strong>Do you like to read English books?</strong></p>
+    <div class="example">
+      <div class="en">Model: Of course, I like reading them <strong>because</strong> they help me learn English. <strong>However</strong>, I don't always have enough time.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Of course, I like reading them because they help me learn English. However, I don't always have enough time." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Of course, I like reading them because they help me learn English. However, I don't always have enough time." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <textarea placeholder="Write your own answer using Statement + Reason + Complement..."></textarea>
+    <button class="light" onclick="markSectionDone('speaking')">✅ I practiced this</button>
+  </div>
+
+  <div class="exercise">
+    <h3>Question 2</h3>
+    <p><strong>Do you plan to continue doing this work in the future?</strong></p>
+    <div class="example">
+      <div class="en">Model: Yes, I plan to continue the same job <strong>because</strong> I love it. <strong>In addition</strong>, I feel I'm still learning every day.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Yes, I plan to continue the same job because I love it. In addition, I feel I'm still learning every day." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Yes, I plan to continue the same job because I love it. In addition, I feel I'm still learning every day." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <textarea placeholder="Write your own answer using Statement + Reason + Complement..."></textarea>
+    <button class="light" onclick="markSectionDone('speaking')">✅ I practiced this</button>
+  </div>
+
+  <div class="exercise">
+    <h3>Question 3</h3>
+    <p><strong>Do you enjoy learning languages?</strong></p>
+    <div class="example">
+      <div class="en">Model: Definitely, I enjoy learning languages <strong>because</strong> they open new doors. <strong>For example</strong>, I can communicate with people from different countries.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Definitely, I enjoy learning languages because they open new doors. For example, I can communicate with people from different countries." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Definitely, I enjoy learning languages because they open new doors. For example, I can communicate with people from different countries." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <textarea placeholder="Write your own answer using Statement + Reason + Complement..."></textarea>
+    <button class="light" onclick="markSectionDone('speaking')">✅ I practiced this</button>
+  </div>
+
+  <div class="exercise">
+    <h3>Question 4</h3>
+    <p><strong>Do you think technology makes our lives easier?</strong></p>
+    <div class="example">
+      <div class="en">Model: I'd say yes, technology makes our lives easier <strong>since</strong> it saves us time. <strong>Nevertheless</strong>, we should be careful not to depend on it too much.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="I'd say yes, technology makes our lives easier since it saves us time. Nevertheless, we should be careful not to depend on it too much." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="I'd say yes, technology makes our lives easier since it saves us time. Nevertheless, we should be careful not to depend on it too much." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <textarea placeholder="Write your own answer using Statement + Reason + Complement..."></textarea>
+    <button class="light" onclick="markSectionDone('speaking')">✅ I practiced this</button>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica de pronúncia:</strong> Use as gravações US/UK como modelo. Preste atenção à entonação nas linking words — <em>however</em> e <em>nevertheless</em> geralmente têm uma pausa antes, e <em>because</em> é átono na fala rápida.
+  </div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section class="card" id="quiz">
+  <h2>🎮 9. Interactive Quiz</h2>
+  <p>10 questões sobre respostas estendidas, linking words e conjunções. O feedback aparece imediatamente. <em>As questões são embaralhadas a cada tentativa.</em></p>
+
+  <div id="quizContainer"></div>
+
+  <div class="score">
+    <div>YOUR SCORE</div>
+    <strong id="score">0 / 10</strong>
+    <p id="scoreMessage">Complete o quiz para ver seu resultado.</p>
+    <button class="light" onclick="restartQuiz()">🔄 Restart Quiz</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🏁 Lesson Challenge</h2>
+  <p>Sem consultar o conteúdo, responda às perguntas em inglês usando <strong>Statement + Reason + Complement</strong>:</p>
+  <div class="example">
+    <strong>1.</strong> Do you like to read English books?<br>
+    <strong>2.</strong> Do you plan to continue doing this work in the future?<br>
+    <strong>3.</strong> Do you enjoy learning languages?<br>
+    <strong>4.</strong> Do you think technology makes our lives easier?<br>
+    <strong>5.</strong> Do you prefer working alone or in a team?
+  </div>
+  <p class="small">Objetivo: produzir 5 respostas completas em 2–3 minutos, usando linking words e conjunções.</p>
+</section>
+
+</main>
+
+<footer>
+  Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+  <span class="copyright">© English VClass • Edson D'Aguiar</span>
+  • WhatsApp ➡️ <a href="https://wa.me/5541991725009" target="_blank" rel="noopener">Contato</a>
+</footer>
+
+<script>
+/* ---------- AUDIO ---------- */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.audio-btn, .vocab-audio');
+  if (!btn) return;
+  e.stopPropagation();
+  const phrase = btn.dataset.phrase;
+  const accent = btn.dataset.accent || 'us';
+  if (!phrase) return;
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(phrase);
+  const langMap = { us: 'en-US', uk: 'en-GB' };
+  utterance.lang = langMap[accent] || 'en-US';
+  utterance.rate = 0.85;
+  utterance.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const found = voices.find(v => v.lang.startsWith(utterance.lang)) ||
+                  voices.find(v => v.lang.startsWith('en'));
+    if (found) utterance.voice = found;
+  }
+
+  btn.classList.add('playing');
+  utterance.onend = () => btn.classList.remove('playing');
+  utterance.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+});
+
+/* ---------- FEEDBACK HELPER ---------- */
+function setFeedback(el, correct, text){
+  el.className='feedback '+(correct?'correct':'wrong');
+  el.textContent=(correct?'🟢 ':'🔴 ')+text;
+}
+
+/* ---------- CONCEPT CARDS ---------- */
+function answerConcept(btn, isCorrect, cardId){
+  const card = document.getElementById(cardId);
+  const options = card.querySelectorAll('.option');
+  const fb = card.querySelector('.feedback');
+  if ([...options].some(o => o.disabled)) return;
+
+  options.forEach(o => {
+    o.disabled = true;
+    if (o === btn) o.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  if (!isCorrect) {
+    options.forEach(o => {
+      const handler = o.getAttribute('onclick') || '';
+      if (handler.includes(', true,')) o.classList.add('correct');
+    });
+  }
+  if (isCorrect) {
+    setFeedback(fb, true, 'Correct!');
+  } else {
+    setFeedback(fb, false, 'Not quite — the highlighted option is the correct answer.');
+  }
+}
+
+/* ---------- PROGRESS ---------- */
+const SECTIONS = ['objetivos','structure','linking','conjunctions','expressions','examples','exercises','listening','speaking','quiz'];
+const sectionState = {};
+SECTIONS.forEach(s => sectionState[s] = false);
+
+function markSectionDone(id){
+  if (sectionState[id]) return;
+  sectionState[id] = true;
+  const link = document.querySelector('nav a[data-section="'+id+'"]');
+  if (link) link.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = SECTIONS.filter(s => sectionState[s]).length;
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct;
+}
+
+document.querySelectorAll('#exercises .exercise button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('exercises'));
+});
+document.querySelectorAll('#listening button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('listening'));
+});
+document.querySelectorAll('#speaking button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('speaking'));
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      if (['objetivos','structure','linking','conjunctions','expressions','examples'].includes(id)) markSectionDone(id);
+    }
+  });
+}, { threshold: 0.2 });
+['objetivos','structure','linking','conjunctions','expressions','examples'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+/* ---------- EXERCISES ---------- */
+function checkEx1(){
+  const v=document.getElementById('ex1').value;
+  setFeedback(document.getElementById('ex1fb'), v==='because', v==='because' ? 'Correct! "Because" introduces the reason.' : 'Try again — "because" introduces the reason.');
+  markSectionDone('exercises');
+}
+function checkEx2(){
+  const v=document.getElementById('ex2').value;
+  setFeedback(document.getElementById('ex2fb'), v==='However', v==='However' ? 'Correct! "However" introduces the complement (contrast).' : 'Try again — "However" introduces the complement.');
+  markSectionDone('exercises');
+}
+function checkEx3(){
+  const v=document.getElementById('ex3').value;
+  setFeedback(document.getElementById('ex3fb'), v==='so', v==='so' ? 'Correct! "So" shows result.' : 'Try again — "so" shows result.');
+  markSectionDone('exercises');
+}
+function checkEx4(){
+  const v=document.getElementById('ex4').value;
+  setFeedback(document.getElementById('ex4fb'), v==='Although', v==='Although' ? 'Correct! "Although" shows contrast.' : 'Try again — "Although" shows contrast.');
+  markSectionDone('exercises');
+}
+function checkEx5(){
+  const v=document.getElementById('ex5').value;
+  setFeedback(document.getElementById('ex5fb'), v==='because', v==='because' ? 'Correct! "Because" introduces the reason.' : 'Try again — "because" introduces the reason.');
+  markSectionDone('exercises');
+}
+function checkEx6(){
+  const v=document.getElementById('ex6').value.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+  const ok = v.includes('yes') && v.includes('like') && v.includes('because') && v.includes('however');
+  setFeedback(document.getElementById('ex6fb'), ok, ok ? 'Correct! Good use of statement + reason + complement.' : 'Try again — include "Yes", "like", "because", and "However".');
+  markSectionDone('exercises');
+}
+
+/* ---------- LISTENING ---------- */
+function speakListening(){
+  if(!('speechSynthesis' in window)){
+    alert('Seu navegador não oferece reprodução de voz neste momento.');
+    return;
+  }
+  const text="Hi, my name is Mark. People often ask me if I like to read English books. Of course, I like reading them because they help me improve my vocabulary. However, I don't always have much free time, so I usually read on the bus. My favourite genre is science fiction. Another common question is whether I plan to continue doing this work in the future. Yes, I plan to continue the same job because I really love it. In addition, I feel I'm still learning and improving every day. For example, last month I finished a difficult project and learned a lot. Although the job can be tiring, I never get bored. Moreover, my colleagues are friendly and supportive. Therefore, I see myself doing this work for many years. Nevertheless, I know I should keep studying since the market changes fast. Finally, I'd say that loving what you do is the most important thing.";
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=.88;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  markSectionDone('listening');
+}
+function toggleTranscript(){
+  const t=document.getElementById('transcript');
+  t.style.display=t.style.display==='block'?'none':'block';
+  markSectionDone('listening');
+}
+function checkListening(){
+  let score=0;
+  if(document.getElementById('l1').value==='Because they help his vocabulary') score++;
+  if(document.getElementById('l2').value==='On the bus') score++;
+  if(document.getElementById('l3').value==='Science fiction') score++;
+  if(document.getElementById('l4').value==='Yes, because he loves it') score++;
+  if(document.getElementById('l5').value==='In addition') score++;
+  if(document.getElementById('l6').value==='He finished a difficult project') score++;
+  if(document.getElementById('l7').value==='Tiring but never boring') score++;
+  if(document.getElementById('l8').value==='They are friendly and supportive') score++;
+  if(document.getElementById('l9').value==='Because the market changes fast') score++;
+  if(document.getElementById('l10').value==='Loving what you do is the most important thing') score++;
+  const ok=score===10;
+  const msg=ok?'Excellent! 10/10 correct.':'You got '+score+'/10. Review the transcript and try again.';
+  setFeedback(document.getElementById('lfb'), ok, msg);
+  markSectionDone('listening');
+}
+
+/* ---------- QUIZ (RANDOMIZED) ---------- */
+const baseQuestions=[
+ {q:'What are the three parts of a complete answer?',a:['Statement + Reason + Complement','Question + Answer + Question','Yes + No + Maybe','Subject + Verb + Object'],c:0,e:'Statement (direct answer) + Reason (why) + Complement (extra information).'},
+ {q:'Which word introduces the reason in "I like it because it helps me"?',a:['like','because','it','helps'],c:1,e:'"Because" introduces the reason.'},
+ {q:'Which word introduces the complement in "I love it. However, it is hard."?',a:['love','However','hard','it'],c:1,e:'"However" introduces the complement (contrast).'},
+ {q:'"It is useful, ____ I practice every day." — Which linking word shows result?',a:['because','so','although','since'],c:1,e:'"So" shows result.'},
+ {q:'"____ it is hard, I enjoy it." — Which conjunction shows contrast?',a:['Because','Although','So','And'],c:1,e:'"Although" shows contrast.'},
+ {q:'Which sentence is a complete extended answer?',a:['Yes, I do.','Yes, I like it because it is fun. In addition, I practice daily.','No.','Because it is fun.'],c:1,e:'It has Statement + Reason + Complement.'},
+ {q:'What does "In addition" do in an answer?',a:['Introduces a reason','Adds extra information','Shows contrast','Ends the answer'],c:1,e:'"In addition" adds extra information.'},
+ {q:'Which is a good starting expression for a positive answer?',a:['To be honest, no.','Of course.','Not really.','Not exactly.'],c:1,e:'"Of course" is a positive starting expression.'},
+ {q:'"I plan to continue ____ I love it." — Which word fits?',a:['however','because','for example','so'],c:1,e:'"Because" introduces the reason.'},
+ {q:'What is the formula for an extended answer?',a:['Question + Answer','Statement + Reason + Complement','Yes + No','Subject + Verb'],c:1,e:'Statement + Reason + Complement.'}
+];
+
+let questions = [];
+let quizScore=0;
+let answered=0;
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuestions(){
+  questions = shuffle(baseQuestions).map(q => {
+    const pairs = q.a.map((text, idx) => ({text, correct: idx === q.c}));
+    const shuffledPairs = shuffle(pairs);
+    const newOptions = shuffledPairs.map(p => p.text);
+    const newCorrect = shuffledPairs.findIndex(p => p.correct);
+    return { q: q.q, a: newOptions, c: newCorrect, e: q.e };
+  });
+}
+
+function renderQuiz(){
+  buildQuestions();
+  const c=document.getElementById('quizContainer');
+  c.innerHTML='';
+  questions.forEach((item,i)=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    box.innerHTML='<h3>Question '+(i+1)+'</h3><p><strong>'+item.q+'</strong></p>';
+    item.a.forEach((ans,j)=>{
+      const b=document.createElement('button');
+      b.className='option';
+      b.textContent=String.fromCharCode(65+j)+') '+ans;
+      b.onclick=()=>answerQuiz(i,j,box);
+      box.appendChild(b);
+    });
+    const f=document.createElement('div');
+    f.className='feedback';
+    f.id='qfb'+i;
+    box.appendChild(f);
+    c.appendChild(box);
+  });
+  updateScore();
+}
+
+function answerQuiz(i,j,box){
+  const buttons=box.querySelectorAll('.option');
+  if([...buttons].some(b=>b.disabled)) return;
+  buttons.forEach(b=>b.disabled=true);
+  const correct=j===questions[i].c;
+  buttons[j].classList.add(correct?'correct':'wrong');
+  if(!correct) buttons[questions[i].c].classList.add('correct');
+  if(correct) quizScore++;
+  answered++;
+  const fb=document.getElementById('qfb'+i);
+  fb.className='feedback '+(correct?'correct':'wrong');
+  fb.textContent=(correct?'🟢 Correct! ':'🔴 Not quite. ')+questions[i].e;
+  updateScore();
+  if(answered===10) markSectionDone('quiz');
+}
+
+function updateScore(){
+  document.getElementById('score').textContent=quizScore+' / 10';
+  const msg=document.getElementById('scoreMessage');
+  if(answered===0) msg.textContent='Complete o quiz para ver seu resultado.';
+  else if(answered<10) msg.textContent='Keep going! '+answered+' of 10 answered.';
+  else if(quizScore===10) msg.textContent='🏆 Excellent! Perfect score!';
+  else if(quizScore>=8) msg.textContent='👏 Great job! Review the questions you missed.';
+  else if(quizScore>=6) msg.textContent='👍 Good start! Review the lesson and try again.';
+  else msg.textContent='📚 Keep practicing. Review the lesson and restart the quiz.';
+}
+
+function restartQuiz(){
+  quizScore=0; answered=0; renderQuiz();
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+
+renderQuiz();
+updateProgress();
+</script>
+
+</body>
+</html>
