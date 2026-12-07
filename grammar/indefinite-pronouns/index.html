@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Flashcards • Indefinite Pronouns (A2–B1)</title>
+  <style>
+    /* ===== GLOBAL ===== */
+    :root {
+      --people: #3b82f6;
+      --things: #10b981;
+      --places: #f59e0b;
+      --story: #8b5cf6;
+      --translation: #0e7490;
+      --practice: #1a7a5a;
+      --card-bg: #ffffff;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --radius: 24px;
+      --font: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font);
+      background: #f1f5f9;
+      padding: 16px 12px 40px;
+      line-height: 1.5;
+      color: #0f172a;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #475569;
+      margin-bottom: 24px;
+      font-style: italic;
+      padding: 0 8px;
+    }
+
+    /* ===== FILTER BUTTONS ===== */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .category-btn {
+      padding: 8px 18px;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      background: white;
+      color: #1e293b;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .category-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06); }
+    .category-btn.active { background: #0f172a; color: white; border-color: #0f172a; }
+
+    .people-btn { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .things-btn { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .places-btn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .story-btn { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+    .trans-btn { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
+
+    .category-btn.active.people-btn { background: #3b82f6; color: white; border-color: #3b82f6; }
+    .category-btn.active.things-btn { background: #10b981; color: white; border-color: #10b981; }
+    .category-btn.active.places-btn { background: #f59e0b; color: white; border-color: #f59e0b; }
+    .category-btn.active.story-btn { background: #8b5cf6; color: white; border-color: #8b5cf6; }
+    .category-btn.active.trans-btn { background: #0e7490; color: white; border-color: #0e7490; }
+
+    /* ===== FLASHCARDS GRID ===== */
+    .flashcards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    /* ===== CARD BASE ===== */
+    .flashcard {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      border-left: 8px solid #cbd5e1;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .flashcard:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1); }
+
+    .flashcard[data-category="people"] { border-left-color: var(--people); }
+    .flashcard[data-category="things"] { border-left-color: var(--things); }
+    .flashcard[data-category="places"] { border-left-color: var(--places); }
+    .flashcard[data-category="story"] { border-left-color: var(--story); }
+    .flashcard[data-category="translation"] { border-left-color: var(--translation); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .level-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 40px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .step-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 40px;
+      background: #e2e8f0;
+      color: #1e293b;
+      transition: 0.2s;
+    }
+
+    .step-badge.step2 { background: #bfdbfe; color: #1e40af; }
+    .step-badge.step3 { background: #10b981; color: white; }
+
+    /* ===== CARD CONTENT ===== */
+    .card-content { flex: 1; display: flex; flex-direction: column; }
+
+    .question {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .answer-box {
+      background: #f0f9ff;
+      border-left: 4px solid #3b82f6;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin: 12px 0;
+      font-size: 0.98rem;
+      color: #0c4a6e;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+
+    .feature-list li {
+      padding: 8px 12px;
+      background: #f8fafc;
+      margin: 4px 0;
+      border-radius: 8px;
+      border-left: 3px solid #4f7df3;
+      font-size: 0.92rem;
+    }
+
+    .feature-list li strong { color: #4f7df3; }
+
+    .example-box {
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+
+    .example-item {
+      padding: 10px 0 10px 16px;
+      position: relative;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .example-item:last-of-type { border-bottom: none; }
+
+    .example-item::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      color: #3b82f6;
+      font-weight: 700;
+    }
+
+    .en { font-weight: 600; color: #0f172a; display: block; }
+    .pt { color: #475569; font-size: 0.9rem; margin-top: 2px; display: block; }
+
+    .example-audio {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .audio-btn {
+      background: #eef2f6;
+      border: none;
+      border-radius: 30px;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.15s;
+      border: 1px solid #e2e8f0;
+    }
+
+    .audio-btn:hover { background: #d0d9e6; }
+    .audio-btn.playing { background: #3b82f6; color: white; border-color: #3b82f6; }
+
+    .hidden-step { display: none; }
+
+    .story-text {
+      background: #faf5ff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-left: 4px solid #8b5cf6;
+      margin: 10px 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #4c1d95;
+    }
+
+    /* ===== PRACTICE SECTIONS ===== */
+    .practice-section {
+      background: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow);
+      margin-top: 30px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .practice-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .practice-sub {
+      text-align: center;
+      color: #475569;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .practice-item {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+      border-left: 6px solid #3b82f6;
+    }
+
+    .practice-question {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .practice-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .practice-option {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1e293b;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: left;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+
+    .practice-option:hover { border-color: #94a3b8; background: #f1f5f9; }
+
+    .practice-option.correct-highlight {
+      background: #10b981;
+      border-color: #10b981;
+      color: white;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 14px 18px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .practice-option.incorrect-highlight {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: white;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 14px 18px;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .practice-option.correct-highlight::after { content: " ✓"; font-size: 1.2rem; margin-left: 8px; }
+    .practice-option.incorrect-highlight::after { content: " ✗"; font-size: 1.2rem; margin-left: 8px; }
+
+    .practice-explanation {
+      background: #fef9c3;
+      border-left: 4px solid #eab308;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      color: #713f12;
+      margin-top: 8px;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .practice-explanation.show { display: block; animation: fadeIn 0.25s; }
+    .practice-explanation strong { color: #0f172a; }
+
+    .shadowing-text {
+      background: #f0f7ff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border-left: 3px solid #4f7df3;
+      margin: 8px 0;
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== QUIZ SCORE ===== */
+    .score-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: #f1f5f9;
+      padding: 18px 24px;
+      border-radius: 60px;
+      margin-top: 30px;
+    }
+
+    .score-text { font-size: 1.2rem; font-weight: 700; color: #0f172a; }
+    .score-percent { font-size: 1.6rem; font-weight: 800; color: #3b82f6; }
+
+    .restart-btn {
+      background: #0f172a;
+      color: white;
+      border: none;
+      border-radius: 60px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .restart-btn:hover { background: #1e293b; transform: scale(1.02); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #777;
+      padding: 20px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    footer a { color: #1d4b8f; text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    footer .copyright { font-size: 0.9rem; }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 600px) {
+      body { padding: 12px 8px 30px; }
+      .flashcards-container { grid-template-columns: 1fr; }
+      .practice-option { padding: 10px 12px; font-size: 0.9rem; }
+      .practice-option.correct-highlight,
+      .practice-option.incorrect-highlight { font-size: 1rem; padding: 12px 14px; }
+      .score-panel { flex-direction: column; align-items: stretch; text-align: center; border-radius: 28px; }
+      .restart-btn { width: 100%; }
+      .category-btn { padding: 6px 12px; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 Indefinite Pronouns</h1>
+  <p class="subtitle">some / any / no / every · People · Things · Places · A2–B1 · Áudio US/UK</p>
+
+  <!-- FILTERS -->
+  <div class="categories" id="filterBar">
+    <button class="category-btn active" data-filter="all">📚 Todos</button>
+    <button class="category-btn people-btn" data-filter="people">👥 People</button>
+    <button class="category-btn things-btn" data-filter="things">📦 Things</button>
+    <button class="category-btn places-btn" data-filter="places">📍 Places</button>
+    <button class="category-btn story-btn" data-filter="story">📖 Story</button>
+    <button class="category-btn trans-btn" data-filter="translation">🌐 Translation</button>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="flashcards-container" id="flashcardsContainer"></div>
+
+  <!-- PRACTICE SECTIONS -->
+  <div id="practiceContainer"></div>
+
+  <!-- QUIZ SCORE -->
+  <div class="score-panel" id="scorePanel">
+    <div class="score-text">Score: <span id="scoreCorrect">0</span>/<span id="scoreTotal">0</span></div>
+    <div class="score-percent" id="scorePercent">0%</div>
+    <button class="restart-btn" id="restartQuizBtn">🔄 Restart Quiz</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="text-align:center;margin-top:40px;color:#777;">
+    Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+    <span class="copyright">© English VClass • Edson D'Aguiar</span>
+    • WhatsApp ➡️<a href="https://wa.me/5541991725009" target="_blank">• VClass English •</a>
+  </footer>
+
+  <script>
+    // ============================================================
+    // 1. FLASHCARDS DATA
+    // ============================================================
+    const flashcardsData = [
+      // ==================== PEOPLE ====================
+      {
+        id: 'people-1', category: 'people', emoji: '👥', title: 'Indefinite Pronouns (People)',
+        question: 'Pronomes indefinidos para pessoas',
+        answer: '✅ Someone : alguém (afirmativa) · Anyone : alguém/ninguém (neg/perg) · No one / Nobody : ninguém · Everyone : todos',
+        features: [
+          { feature: 'Some', description: 'Em frases afirmativas: "Someone is here."' },
+          { feature: 'Any', description: 'Em negativas/perguntas: "I don\'t know anyone."' },
+          { feature: 'No', description: 'Verbo positivo + nobody: "Nobody came."' },
+          { feature: 'Every', description: 'Todos: "Everyone likes ice cream."' }
+        ],
+        examples: [
+          { en: 'Someone is waiting for you.', pt: 'Alguém está esperando por você.' },
+          { en: 'I don\'t know anyone here.', pt: 'Não conheço ninguém aqui.' },
+          { en: 'No one answered the phone.', pt: 'Ninguém atendeu o telefone.' },
+          { en: 'Everyone likes ice cream.', pt: 'Todos gostam de sorvete.' }
+        ],
+        tip: '💡 some- = afirmativas. any- = negativas/perguntas. no- = negativo com verbo positivo.'
+      },
+      // ==================== THINGS ====================
+      {
+        id: 'things-1', category: 'things', emoji: '📦', title: 'Indefinite Pronouns (Things)',
+        question: 'Pronomes indefinidos para coisas',
+        answer: '✅ Something : algo (afirmativa) · Anything : algo/nada (neg/perg) · Nothing : nada · Everything : tudo',
+        features: [
+          { feature: 'Something', description: 'Em afirmativas: "I want something to eat."' },
+          { feature: 'Anything', description: 'Em neg/perg: "Do you need anything?"' },
+          { feature: 'Nothing', description: '= not ... anything: "I have nothing."' },
+          { feature: 'Everything', description: 'Tudo: "Everything is fine."' }
+        ],
+        examples: [
+          { en: 'I need something cold to drink.', pt: 'Preciso de algo gelado para beber.' },
+          { en: 'Is there anything in the box?', pt: 'Tem alguma coisa na caixa?' },
+          { en: 'There\'s nothing to do.', pt: 'Não há nada para fazer.' },
+          { en: 'Everything is fine.', pt: 'Tudo está bem.' }
+        ],
+        tip: '💡 "I have nothing" = "I don\'t have anything".'
+      },
+      // ==================== PLACES ====================
+      {
+        id: 'places-1', category: 'places', emoji: '📍', title: 'Indefinite Pronouns (Places)',
+        question: 'Pronomes indefinidos para lugares',
+        answer: '✅ Somewhere : algum lugar (afirm) · Anywhere : qualquer lugar / nenhum (neg) · Nowhere : nenhum lugar · Everywhere : todos os lugares',
+        features: [
+          { feature: 'Somewhere', description: 'Em afirmativas: "Let\'s go somewhere nice."' },
+          { feature: 'Anywhere', description: 'Em neg/perg: "I can\'t find it anywhere."' },
+          { feature: 'Nowhere', description: '= not ... anywhere: "There\'s nowhere to sit."' },
+          { feature: 'Everywhere', description: 'Todos os lugares: "I\'ve looked everywhere."' }
+        ],
+        examples: [
+          { en: 'I left my keys somewhere.', pt: 'Deixei minhas chaves em algum lugar.' },
+          { en: 'I can\'t see him anywhere.', pt: 'Não consigo vê-lo em lugar nenhum.' },
+          { en: 'There\'s nowhere like home.', pt: 'Não há lugar como casa.' },
+          { en: 'I\'ve looked everywhere.', pt: 'Procurei em todos os lugares.' }
+        ],
+        tip: '💡 "Nowhere" = "not ... anywhere".'
+      },
+      // ==================== STORY ====================
+      {
+        id: 'story-1', category: 'story', emoji: '📖', title: 'The Story: Everybody, Somebody, Anybody, Nobody',
+        question: 'História famosa com indefinidos',
+        answer: 'There was an important job to be done and Everybody was sure that Somebody would do it. Anybody could have done it, but Nobody did it. Somebody got angry about that, because it was Everybody\'s job.',
+        features: [
+          { feature: 'Parte 1', description: '"Everybody thought Anybody could do it, but Nobody realized that Everybody wouldn\'t do it."' },
+          { feature: 'Parte 2', description: '"In the end, Everybody blamed Somebody when Nobody did what Anybody could have done."' }
+        ],
+        examples: [
+          { en: 'Everybody was sure that Somebody would do it.', pt: 'Todos tinham certeza de que Alguém faria isso.' },
+          { en: 'Anybody could have done it, but Nobody did it.', pt: 'Qualquer um poderia ter feito, mas Ninguém fez.' },
+          { en: 'Somebody got angry about that.', pt: 'Alguém ficou bravo com isso.' },
+          { en: 'Everybody blamed Somebody when Nobody did it.', pt: 'Todos culparam Alguém quando Ninguém fez.' }
+        ],
+        tip: '📖 Essa história mostra o uso de everybody, somebody, anybody e nobody em contexto.'
+      },
+      // ==================== TRANSLATION ====================
+      {
+        id: 'trans-people', category: 'translation', emoji: '🌐', title: 'Translation: People',
+        question: 'Traduza as frases usando pronomes para pessoas',
+        answer: '🇧🇷 1. Alguém está na porta. · 2. Você viu alguém na festa? · 3. Não conheço ninguém aqui. · 4. Todos gostam de música.',
+        features: [
+          { feature: '1', description: 'Someone is at the door.' },
+          { feature: '2', description: 'Did you see anyone at the party?' },
+          { feature: '3', description: 'I don\'t know anyone here. / I know no one here.' },
+          { feature: '4', description: 'Everyone likes music.' }
+        ],
+        examples: [
+          { en: 'Someone is at the door.', pt: 'Alguém está na porta.' },
+          { en: 'Did you see anyone at the party?', pt: 'Você viu alguém na festa?' },
+          { en: 'I don\'t know anyone here.', pt: 'Não conheço ninguém aqui.' },
+          { en: 'Everyone likes music.', pt: 'Todos gostam de música.' }
+        ],
+        tip: '🌐 "alguém" = someone (afirm) / anyone (neg/perg).'
+      },
+      {
+        id: 'trans-things', category: 'translation', emoji: '🌐', title: 'Translation: Things',
+        question: 'Traduza usando something/anything/nothing/everything',
+        answer: '🇧🇷 1. Eu quero comer algo. · 2. Você precisa de alguma coisa? · 3. Não há nada na geladeira. · 4. Tudo está bem.',
+        features: [
+          { feature: '1', description: 'I want to eat something.' },
+          { feature: '2', description: 'Do you need anything?' },
+          { feature: '3', description: 'There\'s nothing in the fridge.' },
+          { feature: '4', description: 'Everything is fine.' }
+        ],
+        examples: [
+          { en: 'I want to eat something.', pt: 'Eu quero comer algo.' },
+          { en: 'Do you need anything?', pt: 'Você precisa de alguma coisa?' },
+          { en: 'There\'s nothing in the fridge.', pt: 'Não há nada na geladeira.' },
+          { en: 'Everything is fine.', pt: 'Tudo está bem.' }
+        ],
+        tip: '🌐 "alguma coisa" = something (afirm) / anything (neg/perg).'
+      },
+      {
+        id: 'trans-places', category: 'translation', emoji: '🌐', title: 'Translation: Places',
+        question: 'Traduza usando somewhere/anywhere/nowhere/everywhere',
+        answer: '🇧🇷 1. Vamos a algum lugar legal. · 2. Eu não encontro meu telefone em lugar nenhum. · 3. Não tenho lugar para ir. · 4. Há sorvete em todos os lugares!',
+        features: [
+          { feature: '1', description: 'Let\'s go somewhere nice.' },
+          { feature: '2', description: 'I can\'t find my phone anywhere.' },
+          { feature: '3', description: 'I have nowhere to go.' },
+          { feature: '4', description: 'There\'s ice cream everywhere!' }
+        ],
+        examples: [
+          { en: 'Let\'s go somewhere nice.', pt: 'Vamos a algum lugar legal.' },
+          { en: 'I can\'t find my phone anywhere.', pt: 'Não encontro meu telefone em lugar nenhum.' },
+          { en: 'I have nowhere to go.', pt: 'Não tenho lugar para ir.' },
+          { en: 'There\'s ice cream everywhere!', pt: 'Há sorvete em todos os lugares!' }
+        ],
+        tip: '🌐 "nenhum lugar" = nowhere / not ... anywhere.'
+      }
+    ];
+
+    // ============================================================
+    // 2. PRACTICE QUIZ DATA
+    // ============================================================
+    const practiceData = {
+      completePeople: {
+        title: '📝 Practice • Complete (People)',
+        sub: 'Complete com o pronome correto',
+        questions: [
+          { q: 'I don\'t know ____ here. (pessoas)', options: ['anyone', 'someone', 'everyone'], correct: 'anyone', explanation: 'Em negativas usamos "anyone". Ex.: "I don\'t know anyone here."' },
+          { q: '____ is waiting for you. (afirmativa)', options: ['Someone', 'Anyone', 'No one'], correct: 'Someone', explanation: 'Em afirmativas usamos "someone". Ex.: "Someone is waiting for you."' },
+          { q: '____ answered the phone. (ninguém)', options: ['No one', 'Anyone', 'Someone'], correct: 'No one', explanation: '"No one" = ninguém, com verbo positivo. Ex.: "No one answered the phone."' },
+          { q: '____ likes ice cream. (todos)', options: ['Everyone', 'Someone', 'Anyone'], correct: 'Everyone', explanation: '"Everyone" = todos. Ex.: "Everyone likes ice cream."' },
+          { q: 'Did you see ____ at the party? (pergunta)', options: ['anyone', 'someone', 'everyone'], correct: 'anyone', explanation: 'Em perguntas usamos "anyone". Ex.: "Did you see anyone at the party?"' },
+          { q: 'I know ____ here. (ninguém, verbo positivo)', options: ['no one', 'anyone', 'someone'], correct: 'no one', explanation: '"No one" = ninguém, com verbo positivo. Ex.: "I know no one here."' }
+        ]
+      },
+      completeThings: {
+        title: '📦 Practice • Complete (Things)',
+        sub: 'Complete com something/anything/nothing/everything',
+        questions: [
+          { q: 'I want to eat ____. (afirmativa)', options: ['something', 'anything', 'nothing'], correct: 'something', explanation: 'Em afirmativas usamos "something". Ex.: "I want to eat something."' },
+          { q: 'Do you need ____? (pergunta)', options: ['anything', 'something', 'everything'], correct: 'anything', explanation: 'Em perguntas usamos "anything". Ex.: "Do you need anything?"' },
+          { q: 'There\'s ____ in the fridge. (nada)', options: ['nothing', 'anything', 'something'], correct: 'nothing', explanation: '"Nothing" = nada. Ex.: "There\'s nothing in the fridge."' },
+          { q: '____ is fine. (tudo)', options: ['Everything', 'Something', 'Nothing'], correct: 'Everything', explanation: '"Everything" = tudo. Ex.: "Everything is fine."' },
+          { q: 'I need ____ cold to drink. (afirmativa)', options: ['something', 'anything', 'nothing'], correct: 'something', explanation: 'Em afirmativas usamos "something". Ex.: "I need something cold to drink."' },
+          { q: 'Is there ____ in the box? (pergunta)', options: ['anything', 'something', 'nothing'], correct: 'anything', explanation: 'Em perguntas usamos "anything". Ex.: "Is there anything in the box?"' }
+        ]
+      },
+      completePlaces: {
+        title: '📍 Practice • Complete (Places)',
+        sub: 'Complete com somewhere/anywhere/nowhere/everywhere',
+        questions: [
+          { q: 'Let\'s go ____ nice. (afirmativa)', options: ['somewhere', 'anywhere', 'nowhere'], correct: 'somewhere', explanation: 'Em afirmativas usamos "somewhere". Ex.: "Let\'s go somewhere nice."' },
+          { q: 'I can\'t find my phone ____. (nenhum lugar)', options: ['anywhere', 'somewhere', 'everywhere'], correct: 'anywhere', explanation: 'Em negativas usamos "anywhere". Ex.: "I can\'t find my phone anywhere."' },
+          { q: 'I have ____ to go. (nenhum lugar)', options: ['nowhere', 'anywhere', 'somewhere'], correct: 'nowhere', explanation: '"Nowhere" = nenhum lugar. Ex.: "I have nowhere to go."' },
+          { q: 'I\'ve looked ____. (todos os lugares)', options: ['everywhere', 'somewhere', 'anywhere'], correct: 'everywhere', explanation: '"Everywhere" = todos os lugares. Ex.: "I\'ve looked everywhere."' },
+          { q: 'I left my keys ____. (afirmativa)', options: ['somewhere', 'anywhere', 'nowhere'], correct: 'somewhere', explanation: 'Em afirmativas usamos "somewhere". Ex.: "I left my keys somewhere."' },
+          { q: 'There\'s ____ like home. (nenhum lugar)', options: ['nowhere', 'anywhere', 'everywhere'], correct: 'nowhere', explanation: '"Nowhere" = nenhum lugar. Ex.: "There\'s nowhere like home."' }
+        ]
+      },
+      quizPart1: {
+        title: '❓ Quiz • Part 1',
+        sub: 'Escolha o pronome correto',
+        questions: [
+          { q: 'I don\'t know ____. (para pessoas)', options: ['anyone', 'someone', 'everyone'], correct: 'anyone', explanation: 'Em negativas usamos "anyone". Ex.: "I don\'t know anyone."' },
+          { q: '____ is waiting for you. (afirmativa)', options: ['Someone', 'Anyone', 'No one'], correct: 'Someone', explanation: 'Em afirmativas usamos "someone". Ex.: "Someone is waiting for you."' },
+          { q: '____ answered the phone. (ninguém)', options: ['No one', 'Anyone', 'Someone'], correct: 'No one', explanation: '"No one" = ninguém. Ex.: "No one answered the phone."' },
+          { q: '____ likes ice cream. (todos)', options: ['Everyone', 'Someone', 'Anyone'], correct: 'Everyone', explanation: '"Everyone" = todos. Ex.: "Everyone likes ice cream."' },
+          { q: 'Did you see ____ at the party? (pergunta)', options: ['anyone', 'someone', 'everyone'], correct: 'anyone', explanation: 'Em perguntas usamos "anyone". Ex.: "Did you see anyone at the party?"' },
+          { q: 'I know ____ here. (ninguém, verbo positivo)', options: ['no one', 'anyone', 'someone'], correct: 'no one', explanation: '"No one" = ninguém, com verbo positivo. Ex.: "I know no one here."' },
+          { q: 'I need ____ cold to drink. (afirmativa)', options: ['something', 'anything', 'nothing'], correct: 'something', explanation: 'Em afirmativas usamos "something". Ex.: "I need something cold to drink."' },
+          { q: 'Is there ____ in the box? (pergunta)', options: ['anything', 'something', 'nothing'], correct: 'anything', explanation: 'Em perguntas usamos "anything". Ex.: "Is there anything in the box?"' },
+          { q: 'There\'s ____ to do. (nada)', options: ['nothing', 'anything', 'something'], correct: 'nothing', explanation: '"Nothing" = nada. Ex.: "There\'s nothing to do."' },
+          { q: '____ is fine. (tudo)', options: ['Everything', 'Something', 'Nothing'], correct: 'Everything', explanation: '"Everything" = tudo. Ex.: "Everything is fine."' }
+        ]
+      },
+      quizPart2: {
+        title: '❓ Quiz • Part 2',
+        sub: 'Escolha o pronome correto',
+        questions: [
+          { q: 'I looked ______ for my cat, but I couldn\'t find it.', options: ['everywhere', 'somewhere', 'anywhere'], correct: 'everywhere', explanation: '"Everywhere" = todos os lugares. Ex.: "I looked everywhere for my cat."' },
+          { q: 'Let\'s go ____ nice. (afirmativa)', options: ['somewhere', 'anywhere', 'nowhere'], correct: 'somewhere', explanation: 'Em afirmativas usamos "somewhere". Ex.: "Let\'s go somewhere nice."' },
+          { q: 'I can\'t find my phone ____. (nenhum lugar)', options: ['anywhere', 'somewhere', 'everywhere'], correct: 'anywhere', explanation: 'Em negativas usamos "anywhere". Ex.: "I can\'t find my phone anywhere."' },
+          { q: 'I have ____ to go. (nenhum lugar)', options: ['nowhere', 'anywhere', 'somewhere'], correct: 'nowhere', explanation: '"Nowhere" = nenhum lugar. Ex.: "I have nowhere to go."' },
+          { q: 'I\'ve looked ____. (todos os lugares)', options: ['everywhere', 'somewhere', 'anywhere'], correct: 'everywhere', explanation: '"Everywhere" = todos os lugares. Ex.: "I\'ve looked everywhere."' },
+          { q: 'I left my keys ____. (afirmativa)', options: ['somewhere', 'anywhere', 'nowhere'], correct: 'somewhere', explanation: 'Em afirmativas usamos "somewhere". Ex.: "I left my keys somewhere."' },
+          { q: 'There\'s ____ like home. (nenhum lugar)', options: ['nowhere', 'anywhere', 'everywhere'], correct: 'nowhere', explanation: '"Nowhere" = nenhum lugar. Ex.: "There\'s nowhere like home."' },
+          { q: 'There\'s ice cream ____! (todos os lugares)', options: ['everywhere', 'somewhere', 'anywhere'], correct: 'everywhere', explanation: '"Everywhere" = todos os lugares. Ex.: "There\'s ice cream everywhere!"' },
+          { q: 'I don\'t know ____ here. (pessoas)', options: ['anyone', 'someone', 'everyone'], correct: 'anyone', explanation: 'Em negativas usamos "anyone". Ex.: "I don\'t know anyone here."' },
+          { q: '____ is waiting for you. (afirmativa)', options: ['Someone', 'Anyone', 'No one'], correct: 'Someone', explanation: 'Em afirmativas usamos "someone". Ex.: "Someone is waiting for you."' }
+        ]
+      },
+      translation: {
+        title: '🌐 Practice • Translation',
+        sub: 'Traduza as frases',
+        questions: [
+          { q: '"Alguém está na porta."', options: ['Someone is at the door.', 'Anyone is at the door.', 'No one is at the door.'], correct: 'Someone is at the door.', explanation: 'Em afirmativas usamos "someone". Ex.: "Someone is at the door."' },
+          { q: '"Você viu alguém na festa?"', options: ['Did you see anyone at the party?', 'Did you see someone at the party?', 'Did you see no one at the party?'], correct: 'Did you see anyone at the party?', explanation: 'Em perguntas usamos "anyone". Ex.: "Did you see anyone at the party?"' },
+          { q: '"Não conheço ninguém aqui."', options: ['I don\'t know anyone here.', 'I know someone here.', 'I know everyone here.'], correct: 'I don\'t know anyone here.', explanation: 'Em negativas usamos "anyone". Ex.: "I don\'t know anyone here."' },
+          { q: '"Todos gostam de música."', options: ['Everyone likes music.', 'Someone likes music.', 'No one likes music.'], correct: 'Everyone likes music.', explanation: '"Everyone" = todos. Ex.: "Everyone likes music."' },
+          { q: '"Eu quero comer algo."', options: ['I want to eat something.', 'I want to eat anything.', 'I want to eat nothing.'], correct: 'I want to eat something.', explanation: 'Em afirmativas usamos "something". Ex.: "I want to eat something."' },
+          { q: '"Você precisa de alguma coisa?"', options: ['Do you need anything?', 'Do you need something?', 'Do you need nothing?'], correct: 'Do you need anything?', explanation: 'Em perguntas usamos "anything". Ex.: "Do you need anything?"' },
+          { q: '"Não há nada na geladeira."', options: ['There\'s nothing in the fridge.', 'There\'s anything in the fridge.', 'There\'s something in the fridge.'], correct: 'There\'s nothing in the fridge.', explanation: '"Nothing" = nada. Ex.: "There\'s nothing in the fridge."' },
+          { q: '"Tudo está bem."', options: ['Everything is fine.', 'Something is fine.', 'Nothing is fine.'], correct: 'Everything is fine.', explanation: '"Everything" = tudo. Ex.: "Everything is fine."' },
+          { q: '"Vamos a algum lugar legal."', options: ['Let\'s go somewhere nice.', 'Let\'s go anywhere nice.', 'Let\'s go nowhere nice.'], correct: 'Let\'s go somewhere nice.', explanation: 'Em afirmativas usamos "somewhere". Ex.: "Let\'s go somewhere nice."' },
+          { q: '"Não encontro meu telefone em lugar nenhum."', options: ['I can\'t find my phone anywhere.', 'I can\'t find my phone somewhere.', 'I can\'t find my phone everywhere.'], correct: 'I can\'t find my phone anywhere.', explanation: 'Em negativas usamos "anywhere". Ex.: "I can\'t find my phone anywhere."' },
+          { q: '"Não tenho lugar para ir."', options: ['I have nowhere to go.', 'I have anywhere to go.', 'I have somewhere to go.'], correct: 'I have nowhere to go.', explanation: '"Nowhere" = nenhum lugar. Ex.: "I have nowhere to go."' },
+          { q: '"Há sorvete em todos os lugares!"', options: ['There\'s ice cream everywhere!', 'There\'s ice cream somewhere!', 'There\'s ice cream anywhere!'], correct: 'There\'s ice cream everywhere!', explanation: '"Everywhere" = todos os lugares. Ex.: "There\'s ice cream everywhere!"' }
+        ]
+      }
+    };
+
+    // ============================================================
+    // 3. UTILITIES
+    // ============================================================
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ============================================================
+    // 4. RENDER FLASHCARDS
+    // ============================================================
+    const container = document.getElementById('flashcardsContainer');
+
+    function renderFlashcards(filter = 'all') {
+      let html = '';
+      const filtered = filter === 'all'
+        ? flashcardsData
+        : flashcardsData.filter(c => c.category === filter);
+
+      filtered.forEach(card => {
+        const examplesHtml = card.examples.map(ex => `
+          <div class="example-item">
+            <span class="en">${ex.en}</span>
+            ${ex.pt ? `<span class="pt">${ex.pt}</span>` : ''}
+            <div class="example-audio">
+              <button class="audio-btn" data-phrase="${ex.en}" data-accent="us">🇺🇸 US</button>
+              <button class="audio-btn" data-phrase="${ex.en}" data-accent="uk">🇬🇧 UK</button>
+            </div>
+          </div>
+        `).join('');
+
+        let featuresHtml = '';
+        if (card.features) {
+          featuresHtml = `
+            <ul class="feature-list">
+              ${card.features.map(f => `<li><strong>${f.feature}:</strong> ${f.description}</li>`).join('')}
+            </ul>
+          `;
+        }
+
+        // Story special layout
+        const isStory = card.category === 'story';
+        const storyHtml = isStory
+          ? `<div class="story-text">${card.answer}</div>`
+          : '';
+
+        html += `
+          <div class="flashcard" data-category="${card.category}" data-id="${card.id}">
+            <div class="card-header">
+              <span class="level-badge">${card.emoji} ${card.title}</span>
+              <span class="step-badge" id="badge-${card.id}">Pergunta</span>
+            </div>
+            <div class="card-content">
+              <div class="question">${card.question}</div>
+              <div class="answer-box hidden-step" id="answer-${card.id}">
+                ${isStory ? storyHtml : card.answer}
+              </div>
+              <div class="hidden-step" id="features-${card.id}">
+                ${featuresHtml}
+              </div>
+              <div class="example-box hidden-step" id="examples-${card.id}">
+                <div style="font-weight:600;margin-bottom:6px;">📌 Exemplos com áudio:</div>
+                ${examplesHtml}
+                <div style="margin-top:10px;font-size:0.9rem;color:#475569;font-style:italic;">
+                  💡 ${card.tip}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      attachCardEvents();
+    }
+
+    // ============================================================
+    // 5. CARD INTERACTIVITY
+    // ============================================================
+    function attachCardEvents() {
+      document.querySelectorAll('.flashcard').forEach(card => {
+        const id = card.dataset.id;
+        const answerBox = document.getElementById(`answer-${id}`);
+        const featuresBox = document.getElementById(`features-${id}`);
+        const examplesBox = document.getElementById(`examples-${id}`);
+        const badge = document.getElementById(`badge-${id}`);
+        let step = 1;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.audio-btn')) return;
+          if (e.target.closest('.practice-option')) return;
+
+          if (step === 1) {
+            answerBox.classList.remove('hidden-step');
+            badge.textContent = 'Resposta';
+            badge.classList.add('step2');
+            step = 2;
+          } else if (step === 2) {
+            if (featuresBox) featuresBox.classList.remove('hidden-step');
+            examplesBox.classList.remove('hidden-step');
+            badge.textContent = 'Exemplos + Áudio';
+            badge.classList.remove('step2');
+            badge.classList.add('step3');
+            step = 3;
+          } else {
+            answerBox.classList.add('hidden-step');
+            if (featuresBox) featuresBox.classList.add('hidden-step');
+            examplesBox.classList.add('hidden-step');
+            badge.textContent = 'Pergunta';
+            badge.classList.remove('step2', 'step3');
+            step = 1;
+          }
+        });
+      });
+    }
+
+    // ============================================================
+    // 6. AUDIO
+    // ============================================================
+    document.addEventListener('click', function(e) {
+      const btn = e.target.closest('.audio-btn');
+      if (!btn) return;
+      e.stopPropagation();
+      const phrase = btn.dataset.phrase;
+      const accent = btn.dataset.accent || 'us';
+      if (!phrase) return;
+
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(phrase);
+      utterance.lang = accent === 'uk' ? 'en-GB' : 'en-US';
+      utterance.rate = 0.85;
+      utterance.pitch = 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        const found = voices.find(v => v.lang.startsWith(accent === 'uk' ? 'en-GB' : 'en-US'));
+        if (found) utterance.voice = found;
+      }
+
+      btn.classList.add('playing');
+      utterance.onend = () => btn.classList.remove('playing');
+      utterance.onerror = () => btn.classList.remove('playing');
+      window.speechSynthesis.speak(utterance);
+    });
+
+    // ============================================================
+    // 7. RENDER PRACTICE SECTIONS
+    // ============================================================
+    const practiceContainer = document.getElementById('practiceContainer');
+
+    function renderAllPractice() {
+      let html = '';
+
+      const sectionOrder = [
+        'completePeople', 'completeThings', 'completePlaces',
+        'quizPart1', 'quizPart2', 'translation'
+      ];
+
+      sectionOrder.forEach(key => {
+        const section = practiceData[key];
+        if (!section) return;
+
+        let questionsHtml = '';
+        section.questions.forEach((item, idx) => {
+          const shuffled = shuffleArray(item.options);
+          const optionsHtml = shuffled.map(opt => `
+            <button class="practice-option" data-answer="${opt}" data-correct="${item.correct}">
+              ${opt}
+            </button>
+          `).join('');
+
+          questionsHtml += `
+            <div class="practice-item" data-answered="false">
+              <div class="practice-question">${item.q}</div>
+              <div class="practice-options">${optionsHtml}</div>
+              <div class="practice-explanation" id="expl-${key}-${idx}">
+                <strong>✅ Resposta correta: ${item.correct}</strong><br>
+                ${item.explanation}
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="practice-section" id="section-${key}">
+            <h2 class="practice-title">${section.title}</h2>
+            <p class="practice-sub">${section.sub}</p>
+            <div id="practice-${key}">
+              ${questionsHtml}
+            </div>
+          </div>
+        `;
+      });
+
+      practiceContainer.innerHTML = html;
+      attachPracticeEvents();
+    }
+
+    // ============================================================
+    // 8. PRACTICE INTERACTIVITY + SCORE
+    // ============================================================
+    let totalQuestions = 0;
+    let correctAnswers = 0;
+
+    function attachPracticeEvents() {
+      totalQuestions = document.querySelectorAll('.practice-item').length;
+      document.getElementById('scoreTotal').textContent = totalQuestions;
+
+      document.querySelectorAll('.practice-option').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const parent = this.closest('.practice-item');
+          const explanation = parent.querySelector('.practice-explanation');
+          const options = parent.querySelectorAll('.practice-option');
+
+          if (parent.dataset.answered === 'true') return;
+          parent.dataset.answered = 'true';
+
+          const selected = this.dataset.answer;
+          const correct = this.dataset.correct;
+          const isCorrect = selected === correct;
+
+          if (isCorrect) {
+            this.classList.add('correct-highlight');
+            correctAnswers++;
+          } else {
+            this.classList.add('incorrect-highlight');
+            options.forEach(opt => {
+              if (opt.dataset.answer === correct) {
+                opt.classList.add('correct-highlight');
+              }
+            });
+          }
+
+          options.forEach(opt => opt.disabled = true);
+          explanation.classList.add('show');
+          updateScore();
+        });
+      });
+    }
+
+    function updateScore() {
+      document.getElementById('scoreCorrect').textContent = correctAnswers;
+      const pct = totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0;
+      document.getElementById('scorePercent').textContent = pct + '%';
+    }
+
+    document.getElementById('restartQuizBtn').addEventListener('click', () => {
+      correctAnswers = 0;
+      updateScore();
+      renderAllPractice();
+    });
+
+    // ============================================================
+    // 9. FILTER CARDS
+    // ============================================================
+    document.querySelectorAll('#filterBar .category-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#filterBar .category-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        renderFlashcards(filter);
+      });
+    });
+
+    // ============================================================
+    // 10. INIT
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFlashcards('all');
+      renderAllPractice();
+      updateScore();
+
+      if (window.speechSynthesis) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
+      }
+    });
+  </script>
+</body>
+</html>
