@@ -1,1 +1,1404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="description" content="Easy Tech Interview Flashcards — A2–B1 — Information Systems">
+<title>Easy Tech Interview Flashcards • A2–B1 • Information Systems</title>
+<style>
+:root{
+  --primary:#0b3d4f;
+  --secondary:#1a7a8c;
+  --accent:#f4b942;
+  --light:#f4f7fb;
+  --dark:#17202a;
+  --muted:#667085;
+  --green:#16803c;
+  --green-bg:#eaf7ee;
+  --red:#c62828;
+  --red-bg:#fdecec;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(11,61,79,.10);
+  --radius:20px;
+  --code-bg:#1e2a33;
+  --code-fg:#e6edf3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.7;
+  font-size:18px;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:30px 16px 38px;
+}
+.header-inner{max-width:1000px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95;font-size:1rem}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:10%;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid #e5e7eb;
+  overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;
+}
+nav .nav-inner{max-width:1000px;margin:auto;display:flex}
+nav a{
+  display:inline-block;padding:13px 16px;color:var(--primary);
+  text-decoration:none;font-weight:700;font-size:.9rem;
+}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:1000px;margin:auto;padding:20px 14px 60px}
+.card{
+  background:white;border-radius:var(--radius);padding:24px;
+  margin:20px 0;box-shadow:var(--shadow);
+}
+.card h2{color:var(--primary);margin-top:0;font-size:clamp(1.3rem,3.5vw,1.6rem)}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:800;
+}
+.goal-list{padding-left:22px}
+.goal-list li{margin:8px 0}
+.example{
+  background:#f8fafc;border-left:5px solid var(--secondary);
+  padding:14px 16px;margin:14px 0;border-radius:10px;
+}
+.example-audio{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.audio-btn{
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:30px;padding:6px 14px;font-size:.8rem;
+  font-weight:700;color:var(--primary);cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:.15s;
+  min-height:36px;
+}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:white;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{
+  background:#fff8e7;border-left:5px solid var(--accent);
+  padding:16px;border-radius:10px;margin-top:16px;
+}
+.exercise{
+  border:1px solid #e3e8ef;border-radius:16px;padding:18px;margin:16px 0;
+}
+input[type="text"],textarea,select{
+  width:100%;padding:14px;border:1px solid #ccd5df;border-radius:12px;
+  font:inherit;background:white;font-size:1rem;
+}
+textarea{min-height:120px;resize:vertical}
+button{
+  border:0;border-radius:12px;padding:14px 20px;
+  background:var(--primary);color:white;font-weight:800;
+  cursor:pointer;font-size:1rem;min-height:48px;
+  transition:.15s;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+button.accent{background:var(--accent);color:var(--dark)}
+.feedback{
+  margin-top:12px;padding:14px;border-radius:12px;font-weight:700;display:none;
+}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{
+  display:block;width:100%;text-align:left;margin:10px 0;
+  background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9;
+  font-size:.95rem;line-height:1.5;padding:14px 16px;
+}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{
+  text-align:center;background:#eef4fa;border-radius:18px;padding:24px;
+  margin-top:20px;
+}
+.score strong{font-size:2.4rem;color:var(--primary)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:14px 12px;border-bottom:1px solid #e8ebef;text-align:left;font-size:.92rem}
+th{background:#eef4fa;color:var(--primary)}
+footer{
+  text-align:center;margin-top:30px;padding:30px 16px;
+  color:#777;background:white;border-top:1px solid #e5e7eb;
+}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
 
+/* ================================================================
+   FLASHCARD GRID — large, touch-friendly
+   ================================================================ */
+.fc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:18px;
+  margin:22px 0;
+}
+@media(max-width:700px){
+  .fc-grid{grid-template-columns:1fr}
+}
+
+.fc-card{
+  background:white;
+  border-radius:20px;
+  border:2px solid #e3e8ef;
+  padding:0;
+  overflow:hidden;
+  transition:.2s;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+.fc-card:hover{box-shadow:0 10px 28px rgba(11,61,79,.14);border-color:#c5d5e8}
+.fc-card.completed{border-color:var(--green);background:#f6fdf8}
+
+.fc-header{
+  padding:18px 18px 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.fc-header .fc-icon{font-size:1.8rem;flex-shrink:0;line-height:1}
+.fc-header .fc-title-wrap{flex:1}
+.fc-header .fc-topic{
+  font-size:.72rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.6px;color:var(--muted);margin-bottom:2px;
+}
+.fc-header .fc-question{
+  font-size:1.05rem;font-weight:700;color:var(--primary);
+  line-height:1.35;
+}
+.fc-header .fc-toggle{
+  font-size:1.4rem;color:var(--secondary);
+  transition:transform .25s;flex-shrink:0;
+}
+.fc-card.open .fc-toggle{transform:rotate(180deg)}
+
+.fc-level{
+  display:inline-block;font-size:.68rem;font-weight:800;
+  padding:3px 10px;border-radius:999px;margin:0 18px 10px;
+  letter-spacing:.3px;
+}
+.lvl-a2{background:#e3f2fd;color:#0d47a1}
+.lvl-b1{background:#e8f5e9;color:#1b5e20}
+
+.fc-body{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+  padding:0 18px;
+}
+.fc-card.open .fc-body{
+  max-height:2000px;
+  padding:0 18px 18px;
+}
+
+.fc-step{
+  background:#f8fafc;
+  border-radius:12px;
+  padding:14px 16px;
+  margin:10px 0;
+  border-left:4px solid var(--secondary);
+  animation:fadeIn .35s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.fc-step .step-label{
+  font-size:.7rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.6px;margin-bottom:6px;
+  display:flex;align-items:center;gap:5px;
+}
+.fc-step.answer{border-left-color:var(--green);background:#f0faf4}
+.fc-step.answer .step-label{color:var(--green)}
+.fc-step.explanation{border-left-color:var(--accent);background:#fffbf0}
+.fc-step.explanation .step-label{color:#b07d10}
+.fc-step.examples{border-left-color:var(--secondary);background:#f4f9fc}
+.fc-step.examples .step-label{color:var(--secondary)}
+.fc-step .step-text{font-size:.95rem;line-height:1.7}
+.fc-step .step-text strong{color:var(--primary)}
+
+.fc-step .audio-line{
+  display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;
+}
+
+.fc-progress{
+  display:flex;gap:6px;
+  padding:0 18px 14px;
+  align-items:center;
+}
+.fc-progress .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:#d0d9e6;transition:.25s;
+}
+.fc-progress .dot.done{background:var(--green)}
+.fc-progress .dot.active{background:var(--secondary);box-shadow:0 0 0 3px rgba(26,122,140,.2)}
+.fc-progress .fc-count{
+  margin-left:auto;font-size:.75rem;color:var(--muted);font-weight:700;
+}
+
+.fc-actions{
+  display:flex;gap:8px;padding:0 18px 16px;flex-wrap:wrap;
+}
+.fc-actions button{
+  flex:1;min-width:120px;font-size:.85rem;padding:10px 14px;min-height:42px;
+}
+
+/* Filter bar */
+.filter-bar{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  margin:16px 0 8px;
+}
+.filter-bar label{font-weight:700;font-size:.85rem;color:var(--primary)}
+.filter-bar select{
+  width:auto;min-width:150px;padding:10px 14px;font-size:.88rem;
+  border-radius:10px;
+}
+.filter-bar .count{
+  font-size:.82rem;color:var(--muted);margin-left:auto;font-weight:700;
+}
+
+/* Tab bar */
+.tab-bar{
+  display:flex;gap:0;margin:18px 0 0;
+  border-bottom:2px solid #e3e8ef;
+  flex-wrap:wrap;
+}
+.tab-bar button{
+  background:none;color:var(--muted);border:0;border-radius:0;
+  padding:12px 18px;font-weight:700;font-size:.9rem;
+  border-bottom:3px solid transparent;margin-bottom:-2px;
+  cursor:pointer;width:auto;min-height:auto;
+}
+.tab-bar button.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab-bar button:hover{color:var(--primary)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* STAR grid */
+.star-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:12px;margin:16px 0;
+}
+.star-box{
+  background:#f8fafc;border-radius:14px;padding:16px;
+  border:1px solid #e3e8ef;
+}
+.star-box strong{color:var(--secondary);display:block;margin-bottom:6px;font-size:.9rem}
+.star-box p{margin:0;font-size:.9rem}
+
+/* Vocab highlight */
+.vocab-word{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:2px 8px;border-radius:6px;font-weight:700;font-size:.88rem;
+  margin:2px 2px;cursor:pointer;transition:.15s;
+}
+.vocab-word:hover{background:#d0e2f5}
+
+/* Reset all */
+.reset-all{
+  margin-left:auto;font-size:.82rem;padding:10px 16px;
+  border-radius:12px;background:#eaf0f6;color:var(--primary);
+  width:auto;min-height:42px;
+}
+
+/* Pronunciation guide */
+.pron-guide{
+  background:#f0f7fa;border-radius:10px;padding:10px 14px;margin-top:10px;
+  font-size:.88rem;color:var(--secondary);
+}
+.pron-guide strong{color:var(--primary)}
+
+/* Simple phrase box */
+.simple-phrase{
+  background:#e8f2fb;border-radius:10px;padding:12px 16px;margin:10px 0;
+  border-left:4px solid var(--primary);
+}
+.simple-phrase .label{
+  font-size:.7rem;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;color:var(--primary);margin-bottom:4px;
+}
+.simple-phrase .text{font-size:1rem;font-weight:700;color:var(--dark)}
+
+/* Responsive */
+@media(max-width:600px){
+  body{font-size:17px}
+  header{padding-top:24px}
+  .card{padding:18px;margin:16px 0}
+  nav a{padding:12px 14px;font-size:.84rem}
+  button{width:100%;margin-top:6px}
+  .audio-btn{width:auto;margin-top:0}
+  .filter-bar select{width:100%}
+  .filter-bar .count{margin-left:0;width:100%}
+  .fc-header{padding:16px 16px 10px}
+  .fc-header .fc-question{font-size:1rem}
+  .fc-body{padding:0 16px}
+  .fc-card.open .fc-body{padding:0 16px 16px}
+  .fc-progress{padding:0 16px 12px}
+  .fc-actions{padding:0 16px 14px}
+  .tab-bar button{padding:10px 12px;font-size:.82rem}
+}
+@media(min-width:601px) and (max-width:900px){
+  .fc-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">Easy Tech Interview Coach • Edson D'Aguiar</div>
+    <h1>💻 Easy Interview Flashcards — A2–B1</h1>
+    <p>Simple English · Clear Answers · Follow-up Explanations · Information Systems</p>
+    <div class="progress-wrap" aria-label="Progresso"><div class="progress" id="globalProgress"></div></div>
+    <p class="small" style="color:white;margin-top:8px"><span id="progressLabel">0</span>% concluído • Tech Career English • Easy Level</p>
+  </div>
+</header>
+
+<nav aria-label="Navegação">
+  <div class="nav-inner">
+    <a href="#objetivos" data-section="objetivos">Objetivos</a>
+    <a href="#flashcards" data-section="flashcards">Flashcards</a>
+    <a href="#vocabulary" data-section="vocabulary">Vocabulary</a>
+    <a href="#star" data-section="star">STAR Method</a>
+    <a href="#practice" data-section="practice">Practice</a>
+    <a href="#quiz" data-section="quiz">Quiz</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========== OBJETIVOS ========== -->
+<section class="card" id="objetivos">
+  <span class="badge">A2–B1 • EASY ENGLISH</span>
+  <h2>🎯 Objetivos do simulador</h2>
+  <p>Este simulador usa <strong>inglês simples e claro</strong> para ajudar você a se preparar para entrevistas em <strong>Sistemas de Informação</strong>. Cada resposta vem com uma <strong>explicação fácil</strong> e <strong>exemplos</strong> para você entender melhor.</p>
+  <ul class="goal-list">
+    <li>Responder perguntas de <strong>entrevistas técnicas</strong> com frases simples e claras.</li>
+    <li>Usar o método <strong>STAR</strong> (Situação, Tarefa, Ação, Resultado) para perguntas comportamentais.</li>
+    <li>Aprender <strong>vocabulário técnico</strong> essencial com pronúncia em áudio.</li>
+    <li>Praticar respostas com <strong>áudio US/UK</strong> para melhorar sua fala.</li>
+    <li>Entender cada resposta com explicações fáceis e exemplos do dia a dia.</li>
+  </ul>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Não tenha medo de errar! Use frases curtas e claras. O importante é comunicar sua ideia. Clique nos cartões para ver a resposta, a explicação e os exemplos.
+  </div>
+</section>
+
+<!-- ========== FLASHCARDS ========== -->
+<section class="card" id="flashcards">
+  <h2>🃏 Flashcards — Easy Interview Questions</h2>
+  <p>Clique em um cartão para ver a <strong>resposta</strong>, depois a <strong>explicação fácil</strong> e os <strong>exemplos</strong>. Use os botões de áudio para ouvir a pronúncia. Seu progresso é salvo automaticamente.</p>
+
+  <div class="tab-bar" id="tabBar">
+    <button class="active" data-tab="all" onclick="switchTab('all')">📋 Todos</button>
+    <button data-tab="technical" onclick="switchTab('technical')">⚙️ Technical</button>
+    <button data-tab="behavioral" onclick="switchTab('behavioral')">🧠 Behavioral</button>
+    <button data-tab="scrum" onclick="switchTab('scrum')">🗓️ Daily Scrum</button>
+    <button data-tab="architecture" onclick="switchTab('architecture')">🏗️ Architecture</button>
+  </div>
+
+  <div class="filter-bar">
+    <label for="levelFilter">Nível:</label>
+    <select id="levelFilter" onchange="renderFlashcards()">
+      <option value="all">Todos</option>
+      <option value="A2">A2</option>
+      <option value="B1">B1</option>
+    </select>
+    <span class="count" id="fcCount"></span>
+    <button class="reset-all" onclick="resetAllCards()">🔄 Reset all</button>
+  </div>
+
+  <div class="tip" style="margin-top:12px">
+    <strong>💡 Dica:</strong> Fale devagar e claro. Use frases curtas. Você não precisa de palavras difíceis — o importante é explicar sua ideia de forma simples.
+  </div>
+
+  <div class="fc-grid" id="flashcardGrid"></div>
+</section>
+
+<!-- ========== VOCABULARY ========== -->
+<section class="card" id="vocabulary">
+  <h2>📚 Vocabulary — Easy Tech Words</h2>
+  <p>Aprenda o vocabulário técnico essencial com explicações simples e exemplos fáceis. Clique nos botões de áudio para ouvir a pronúncia.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Word</th><th>Simple Meaning</th><th>Easy Example</th><th>Audio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Microservices</strong></td>
+          <td>Small parts of a big system</td>
+          <td>Our system has many small services. Each service does one job.</td>
+          <td><div class="example-audio"><button class="audio-btn" data-phrase="Our system has many small services. Each service does one job." data-accent="us">🇺🇸</button><button class="audio-btn" data-phrase="Our system has many small services. Each service does one job." data-accent="uk">🇬🇧</button></div></td>
+        </tr>
+        <tr>
+          <td><strong>API Gateway</strong></td>
+          <td>The front door for your APIs</td>
+          <td>The API Gateway checks who can enter our system.</td>
+          <td><div class="example-audio"><button class="audio-btn" data-phrase="The API Gateway checks who can enter our system." data-accent="us">🇺🇸</button><button class="audio-btn" data-phrase="The API Gateway checks who can enter our system." data-accent="uk">🇬🇧</button></div></td>
+        </tr>
+        <tr>
+          <td><strong>CI/CD Pipeline</strong></td>
+          <td>Automatic way to test and send code</td>
+          <td>Our CI/CD pipeline tests the code and sends it to the server.</td>
+          <td><div class="example-audio"><button class="audio-btn" data-phrase="Our CI CD pipeline tests the code and sends it to the server." data-accent="us">🇺🇸</button><button class="audio-btn" data-phrase="Our CI CD pipeline tests the code and sends it to the server." data-accent="uk">🇬🇧</button></div></td>
+        </tr>
+        <tr>
+          <td><strong>Observability</strong></td>
+          <td>Watching how your system works</td>
+          <td>We use tools to watch our system and find problems early.</td>
+          <td><div class="example-audio"><button class="audio-btn" data-phrase="We use tools to watch our system and find problems early." data-accent="us">🇺🇸</button><button class="audio-btn" data-phrase="We use tools to watch our system and find problems early." data-accent="uk">🇬🇧</button></div></td>
+        </tr>
+        <tr>
+          <td><strong>Kubernetes</strong></td>
+          <td>A tool to manage many servers</td>
+          <td>Kubernetes helps us run our services on many machines.</td>
+          <td><div class="example-audio"><button class="audio-btn" data-phrase="Kubernetes helps us run our services on many machines." data-accent="us">🇺🇸</button><button class="audio-btn" data-phrase="Kubernetes helps us run our services on many machines." data-accent="uk">🇬🇧</button></div></td>
+        </tr>
+        <tr>
+          <td><strong>Scalability</strong></td>
+          <td>The ability to grow</td>
+          <td>Our system has good scalability. It can handle more users.</td>
+          <td><div class="example-audio"><button class="audio-btn" data-phrase="Our system has good scalability. It can handle more users." data-accent="us">🇺🇸</button><button class="audio-btn" data-phrase="Our system has good scalability. It can handle more users." data-accent="uk">🇬🇧</button></div></td>
+        </tr>
+        <tr>
+          <td><strong>Latency</strong></td>
+          <td>How fast your system answers</td>
+          <td>We reduced latency. Now the system answers faster.</td>
+          <td><div class="example-audio"><button class="audio-btn" data-phrase="We reduced latency. Now the system answers faster." data-accent="us">🇺🇸</button><button class="audio-btn" data-phrase="We reduced latency. Now the system answers faster." data-accent="uk">🇬🇧</button></div></td>
+        </tr>
+        <tr>
+          <td><strong>Tech Debt</strong></td>
+          <td>Old code that needs fixing</td>
+          <td>We spend time every week fixing old code and tech debt.</td>
+          <td><div class="example-audio"><button class="audio-btn" data-phrase="We spend time every week fixing old code and tech debt." data-accent="us">🇺🇸</button><button class="audio-btn" data-phrase="We spend time every week fixing old code and tech debt." data-accent="uk">🇬🇧</button></div></td>
+        </tr>
+        <tr>
+          <td><strong>Generative AI</strong></td>
+          <td>AI that creates things</td>
+          <td>We use generative AI to help write code and tests.</td>
+          <td><div class="example-audio"><button class="audio-btn" data-phrase="We use generative AI to help write code and tests." data-accent="us">🇺🇸</button><button class="audio-btn" data-phrase="We use generative AI to help write code and tests." data-accent="uk">🇬🇧</button></div></td>
+        </tr>
+        <tr>
+          <td><strong>Security</strong></td>
+          <td>Keeping your system safe</td>
+          <td>Security is very important. We protect our data.</td>
+          <td><div class="example-audio"><button class="audio-btn" data-phrase="Security is very important. We protect our data." data-accent="us">🇺🇸</button><button class="audio-btn" data-phrase="Security is very important. We protect our data." data-accent="uk">🇬🇧</button></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Use palavras simples. Por exemplo, em vez de "We implemented a solution", diga "We fixed the problem". O importante é comunicar bem.
+  </div>
+</section>
+
+<!-- ========== STAR METHOD ========== -->
+<section class="card" id="star">
+  <h2>🧠 STAR Method — Easy Explanation</h2>
+  <p>O método <strong>STAR</strong> ajuda você a contar uma história completa. É como contar uma história em 4 partes:</p>
+
+  <div class="star-grid">
+    <div class="star-box"><strong>S — Situation</strong><p>What happened? Where were you? (O que aconteceu? Onde você estava?)</p></div>
+    <div class="star-box"><strong>T — Task</strong><p>What was your job? (Qual era a sua tarefa?)</p></div>
+    <div class="star-box"><strong>A — Action</strong><p>What did you do? (O que você fez?)</p></div>
+    <div class="star-box"><strong>R — Result</strong><p>What happened in the end? (O que aconteceu no final?)</p></div>
+  </div>
+
+  <h3>Easy Example (STAR)</h3>
+
+  <div class="exercise">
+    <h3>❓ "Tell me about a time you failed."</h3>
+    <div class="simple-phrase">
+      <div class="label">Simple Answer</div>
+      <div class="text">"We moved our system to the cloud. I was responsible for the database. I made a mistake. The move took 3 hours longer. I told my team immediately. We fixed it in 30 minutes. Now I make a checklist before every move."</div>
+    </div>
+
+    <div class="example">
+      <div class="en"><strong>S:</strong> We moved our old system to the cloud. <strong>T:</strong> I was responsible for the database move. <strong>A:</strong> I made a mistake. The move took 3 hours longer. I told my team immediately and we fixed it. <strong>R:</strong> We fixed it in 30 minutes. Now I make a checklist before every move.</div>
+      <div class="pt">Nós movemos nosso sistema antigo para a nuvem. Eu era responsável pela mudança do banco de dados. Cometi um erro. A mudança levou 3 horas a mais. Avisei minha equipe imediatamente e consertamos. Consertamos em 30 minutos. Agora faço um checklist antes de cada mudança.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="We moved our old system to the cloud. I was responsible for the database move. I made a mistake. The move took 3 hours longer. I told my team immediately and we fixed it. We fixed it in 30 minutes. Now I make a checklist before every move." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="We moved our old system to the cloud. I was responsible for the database move. I made a mistake. The move took 3 hours longer. I told my team immediately and we fixed it. We fixed it in 30 minutes. Now I make a checklist before every move." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+
+    <div class="pron-guide">
+      <strong>🗣️ Pronunciation Guide:</strong> <em>responsible</em> = res-PON-si-bol · <em>immediately</em> = i-MEE-di-at-li · <em>checklist</em> = CHEK-list
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>❓ "How do you handle team conflict?"</h3>
+    <div class="simple-phrase">
+      <div class="label">Simple Answer</div>
+      <div class="text">"Two people on my team disagreed about the API. I organized a short meeting. I asked both to explain their ideas. We agreed on a middle way. I wrote down the decision. We finished the API on time."</div>
+    </div>
+
+    <div class="example">
+      <div class="en"><strong>S:</strong> Two people on my team disagreed about the API. <strong>T:</strong> I needed to help them decide. <strong>A:</strong> I organized a short meeting. I asked both to explain their ideas. We agreed on a middle way. I wrote down the decision. <strong>R:</strong> We finished the API on time.</div>
+      <div class="pt">Duas pessoas da minha equipe discordaram sobre a API. Eu precisava ajudá-los a decidir. Organizei uma reunião curta. Pedi que ambos explicassem suas ideias. Concordamos com um meio-termo. Escrevi a decisão. Terminamos a API no prazo.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Two people on my team disagreed about the API. I needed to help them decide. I organized a short meeting. I asked both to explain their ideas. We agreed on a middle way. I wrote down the decision. We finished the API on time." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Two people on my team disagreed about the API. I needed to help them decide. I organized a short meeting. I asked both to explain their ideas. We agreed on a middle way. I wrote down the decision. We finished the API on time." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+
+    <div class="pron-guide">
+      <strong>🗣️ Pronunciation Guide:</strong> <em>disagreed</em> = dis-a-GREED · <em>organized</em> = OR-ga-nized · <em>decision</em> = di-SI-zhon
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>❓ "How do you prioritize tasks?"</h3>
+    <div class="simple-phrase">
+      <div class="label">Simple Answer</div>
+      <div class="text">"One week, I had many urgent tasks. I used a simple rule: urgent and important first. I fixed the production bug first. I asked my team to help with code reviews. I asked for more time for the new feature. We released with no critical bugs."</div>
+    </div>
+
+    <div class="example">
+      <div class="en"><strong>S:</strong> One week, I had many urgent tasks. <strong>T:</strong> I needed to manage all of them. <strong>A:</strong> I used a simple rule: urgent and important first. I fixed the production bug first. I asked my team to help with code reviews. I asked for more time for the new feature. <strong>R:</strong> We released with no critical bugs.</div>
+      <div class="pt">Uma semana, eu tinha muitas tarefas urgentes. Eu precisava gerenciar todas. Usei uma regra simples: urgente e importante primeiro. Corrigi o bug de produção primeiro. Pedi ajuda à minha equipe com code reviews. Pedi mais tempo para a nova feature. Lançamos sem bugs críticos.</div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="One week, I had many urgent tasks. I needed to manage all of them. I used a simple rule: urgent and important first. I fixed the production bug first. I asked my team to help with code reviews. I asked for more time for the new feature. We released with no critical bugs." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="One week, I had many urgent tasks. I needed to manage all of them. I used a simple rule: urgent and important first. I fixed the production bug first. I asked my team to help with code reviews. I asked for more time for the new feature. We released with no critical bugs." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+
+    <div class="pron-guide">
+      <strong>🗣️ Pronunciation Guide:</strong> <em>urgent</em> = UR-jent · <em>critical</em> = KRI-ti-kol · <em>released</em> = ri-LEEST
+    </div>
+  </div>
+
+  <h3>✏️ Your Turn — Write your STAR answer</h3>
+  <p>Choose one question and write your answer using STAR. Then practice speaking it aloud.</p>
+  <select id="behavioralSelect">
+    <option value="fail">Tell me about a time you failed.</option>
+    <option value="conflict">How do you handle conflict within a team?</option>
+    <option value="pressure">Describe a stressful situation you handled well.</option>
+    <option value="leadership">Tell me about a time you led a project.</option>
+    <option value="feedback">Tell me about a time you received difficult feedback.</option>
+  </select>
+  <textarea id="behavioralNotes" placeholder="Use STAR: Situation → Task → Action → Result" style="margin-top:10px"></textarea>
+  <button class="secondary" onclick="saveBehavioral()" style="margin-top:10px">💾 Save My STAR Answer</button>
+  <div id="behavioralFb" class="feedback"></div>
+</section>
+
+<!-- ========== PRACTICE ========== -->
+<section class="card" id="practice">
+  <h2>🗣️ Practice — Speak like a Tech Professional</h2>
+  <p>Choose a topic and practice your answer out loud. Use simple sentences and add technical details.</p>
+
+  <div class="exercise">
+    <h3>🎯 Choose a topic</h3>
+    <select id="practiceTopic">
+      <option value="daily">Daily Scrum — What did you do yesterday?</option>
+      <option value="arch">Architecture — Describe your microservices</option>
+      <option value="cicd">DevOps — Describe your CI/CD pipeline</option>
+      <option value="bug">Debugging — Tell me about a complex bug</option>
+      <option value="ai">AI — How do you use AI in your workflow?</option>
+      <option value="remote">Remote Work — How do you collaborate globally?</option>
+    </select>
+    <button class="secondary" onclick="showPractice()" style="margin-top:10px">🔍 Show Question & Model</button>
+
+    <div id="practiceOutput" class="exercise" style="display:none;background:#f8fafc;">
+      <h4 id="practiceQuestion" style="color:var(--primary);margin-top:0"></h4>
+      <div id="practiceModel"></div>
+      <div id="practiceAudio" class="example-audio" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">🎤 Your Turn — Speak for 30–45 seconds</h3>
+  <ol>
+    <li>Describe your daily routine as a developer. Use simple sentences.</li>
+    <li>Explain your project architecture to a friend. Use easy words.</li>
+    <li>Tell me about a time you solved a problem at work.</li>
+    <li>How do you learn new things in tech?</li>
+  </ol>
+
+  <textarea id="speakingNotes" placeholder="Write your answers here before speaking..."></textarea>
+  <button onclick="saveSpeaking()">💾 Save My Practice</button>
+  <div id="speakFb" class="feedback"></div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section class="card" id="quiz">
+  <h2>🎮 Easy Quiz</h2>
+  <p>10 questions about Tech Interview English. Choose the best answer. Feedback appears immediately. <em>Questions are shuffled.</em></p>
+
+  <div id="quizContainer"></div>
+
+  <div class="score">
+    <div>YOUR SCORE</div>
+    <strong id="score">0 / 10</strong>
+    <p id="scoreMessage">Complete the quiz to see your result.</p>
+    <button class="light" onclick="restartQuiz()">🔄 Restart Quiz</button>
+  </div>
+</section>
+
+<!-- ========== CHALLENGE ========== -->
+<section class="card">
+  <h2>🏁 Challenge — Your turn!</h2>
+  <p>Without looking at the content, answer in English:</p>
+  <div class="example">
+    <strong>1. Daily Scrum:</strong> "Yesterday I fixed a bug. Today I will write tests. I have no blockers."<br><br>
+    <strong>2. Mock Interview:</strong> "Our system has small services. We use Kubernetes. We watch the system with special tools."<br><br>
+    <strong>3. Behavioral (STAR):</strong> "One week, I had many urgent tasks. I fixed the most important bug first. We released on time."
+  </div>
+  <p class="small">Goal: produce clear, simple answers for real tech situations.</p>
+</section>
+
+</main>
+
+<footer>
+  Easy Tech Interview Coach • Preparation for International Interviews • Cambridge • IELTS • TOEFL<br>
+  <span class="copyright">© English VClass • Edson D'Aguiar</span>
+  • WhatsApp ➡️ <a href="https://wa.me/5541991725009" target="_blank" rel="noopener">Contact</a>
+</footer>
+
+<script>
+/* ================================================================
+   AUDIO — global click handler
+   ================================================================ */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.audio-btn');
+  if (!btn) return;
+  e.stopPropagation();
+  const phrase = btn.dataset.phrase;
+  const accent = btn.dataset.accent || 'us';
+  if (!phrase) return;
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(phrase);
+  utterance.lang = accent === 'uk' ? 'en-GB' : 'en-US';
+  utterance.rate = 0.8;
+  utterance.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const found = voices.find(v => v.lang.startsWith(accent === 'uk' ? 'en-GB' : 'en-US'));
+    if (found) utterance.voice = found;
+  }
+
+  btn.classList.add('playing');
+  utterance.onend = () => btn.classList.remove('playing');
+  utterance.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+});
+
+/* ================================================================
+   FEEDBACK HELPER
+   ================================================================ */
+function setFeedback(id, correct, text){
+  const el=document.getElementById(id);
+  el.className='feedback '+(correct?'correct':'wrong');
+  el.textContent=(correct?'🟢 ':'🔴 ')+text;
+}
+
+/* ================================================================
+   PROGRESS TRACKING
+   ================================================================ */
+const SECTIONS = ['objetivos','flashcards','vocabulary','star','practice','quiz'];
+const sectionState = {};
+SECTIONS.forEach(s => sectionState[s] = false);
+
+function markSectionDone(id){
+  if (sectionState[id]) return;
+  sectionState[id] = true;
+  const link = document.querySelector('nav a[data-section="'+id+'"]');
+  if (link) link.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = SECTIONS.filter(s => sectionState[s]).length;
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct;
+}
+
+document.querySelectorAll('#star .exercise button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('star'));
+});
+document.querySelectorAll('#practice button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('practice'));
+});
+
+/* ================================================================
+   FLASHCARD DATA — SIMPLE ENGLISH A2/B1
+   Each card: { id, category, level, icon, topic, question, answer, explanation, examples[], audio }
+   ================================================================ */
+const FLASHCARDS = [
+  /* ---------- TECHNICAL ---------- */
+  {
+    id:'t-self', category:'technical', level:'A2', icon:'👋', topic:'Self Introduction',
+    question: 'Tell me about yourself.',
+    answer: "My name is [your name]. I am a developer. I work with computers. I have three years of experience. I build websites and apps. I like my job because I learn new things every day.",
+    explanation: 'This question asks about you and your job. Keep it simple. Say your name, your job, your experience, and why you like it.',
+    examples: [
+      "I am a frontend developer. I build websites with React.",
+      "I am a backend developer. I work with databases and APIs.",
+      "I am a software engineer. I fix bugs and write new code."
+    ],
+    audio: "My name is John. I am a developer. I work with computers. I have three years of experience. I build websites and apps. I like my job because I learn new things every day."
+  },
+  {
+    id:'t-experience', category:'technical', level:'A2', icon:'💼', topic:'Experience',
+    question: 'Tell me about your work experience.',
+    answer: "I started as a junior developer. I worked on a small website. Then I moved to a bigger company. I worked with a team. We made our system faster. We used Docker and GitHub. I learned a lot.",
+    explanation: 'Talk about your jobs. Start from the beginning. Say what you did and what you learned.',
+    examples: [
+      "I worked in a small company. I made websites for restaurants.",
+      "I worked with a team of five people. We built a mobile app.",
+      "I learned cloud computing at my last job. I used AWS every day."
+    ],
+    audio: "I started as a junior developer. I worked on a small website. Then I moved to a bigger company. I worked with a team. We made our system faster. We used Docker and GitHub. I learned a lot."
+  },
+  {
+    id:'t-stack', category:'technical', level:'A2', icon:'⚙️', topic:'Tech Stack',
+    question: 'What tools do you use at work?',
+    answer: "I use JavaScript and Python. I use React for the frontend. I use Node.js for the backend. I use PostgreSQL for the database. I use Docker and GitHub every day. I also use VS Code to write code.",
+    explanation: 'Name the tools you use. You can say the language, the framework, and the database.',
+    examples: [
+      "I use Java and Spring Boot for the backend.",
+      "I use Vue.js and CSS for the frontend.",
+      "I use MySQL and MongoDB for databases."
+    ],
+    audio: "I use JavaScript and Python. I use React for the frontend. I use Node.js for the backend. I use PostgreSQL for the database. I use Docker and GitHub every day. I also use VS Code to write code."
+  },
+  {
+    id:'t-arch', category:'technical', level:'B1', icon:'🏗️', topic:'Architecture',
+    question: 'Describe your project architecture.',
+    answer: "Our system has many small services. Each service does one job. We use an API Gateway. The API Gateway checks who can enter. We use PostgreSQL for data. We use Redis for fast answers. We use Prometheus to watch the system.",
+    explanation: 'Describe how your system works. Use simple words. Say "small services" instead of "microservices" if it is easier.',
+    examples: [
+      "Our system has a frontend and a backend. They talk through an API.",
+      "We use a message queue. It helps services talk to each other.",
+      "We have a main server and a backup server. If one fails, the other works."
+    ],
+    audio: "Our system has many small services. Each service does one job. We use an API Gateway. The API Gateway checks who can enter. We use PostgreSQL for data. We use Redis for fast answers. We use Prometheus to watch the system."
+  },
+  {
+    id:'t-bug', category:'technical', level:'B1', icon:'🔧', topic:'Problem Solving',
+    question: 'Tell me about a bug you fixed.',
+    answer: "One time, our app crashed every two days. I looked at the code. I used special tools to find the problem. The problem was a cache. The cache kept old data. I fixed the cache. I added a timer. The app stopped crashing.",
+    explanation: 'Tell a simple story. Say what happened, what you did, and what the result was.',
+    examples: [
+      "Our website was very slow. I found a slow database query. I fixed it. Now it is fast.",
+      "A button did not work. I found a small error in the code. I fixed it in 10 minutes.",
+      "Our app showed wrong data. I found a problem in the API. I fixed it and tested it."
+    ],
+    audio: "One time, our app crashed every two days. I looked at the code. I used special tools to find the problem. The problem was a cache. The cache kept old data. I fixed the cache. I added a timer. The app stopped crashing."
+  },
+  {
+    id:'t-cicd', category:'technical', level:'B1', icon:'☁️', topic:'CI/CD Pipeline',
+    question: 'How do you test and send your code?',
+    answer: "We use GitHub Actions. When we write new code, it runs tests. If the tests pass, it builds a Docker image. Then it sends the image to the server. We use ArgoCD to send it to staging. After QA checks, we send it to production.",
+    explanation: 'Explain the steps. Use words like "tests", "build", "send", and "server".',
+    examples: [
+      "Every time we save code, the pipeline runs tests automatically.",
+      "If a test fails, the pipeline stops. We cannot send bad code.",
+      "We use blue-green deployment. It means we have two environments. We switch between them."
+    ],
+    audio: "We use GitHub Actions. When we write new code, it runs tests. If the tests pass, it builds a Docker image. Then it sends the image to the server. We use ArgoCD to send it to staging. After QA checks, we send it to production."
+  },
+  {
+    id:'t-ai', category:'technical', level:'B1', icon:'🤖', topic:'AI & 2026–2027',
+    question: 'How do you use AI at work?',
+    answer: "I use AI to help me write code. I use Copilot. It suggests code while I type. I also use AI to write tests. But I always check the code. AI can make mistakes. I also use AI tools to find problems in our system.",
+    explanation: 'Talk about how AI helps you. But also say that you check the AI work.',
+    examples: [
+      "AI helps me write documentation faster.",
+      "AI finds bugs in our code before we send it.",
+      "I use AI to explain code that I do not understand."
+    ],
+    audio: "I use AI to help me write code. I use Copilot. It suggests code while I type. I also use AI to write tests. But I always check the code. AI can make mistakes. I also use AI tools to find problems in our system."
+  },
+  {
+    id:'t-security', category:'technical', level:'B1', icon:'🔒', topic:'Security',
+    question: 'How do you keep your system safe?',
+    answer: "We use passwords and keys. We do not put passwords in the code. We use a secret manager. We test our code for security problems. We use a tool called SAST. We also train our team about security.",
+    explanation: 'Talk about simple security steps. Say "password", "secret", "test", and "train".',
+    examples: [
+      "We use HTTPS to protect data.",
+      "We check our libraries for security problems.",
+      "Only some people can access the production server."
+    ],
+    audio: "We use passwords and keys. We do not put passwords in the code. We use a secret manager. We test our code for security problems. We use a tool called SAST. We also train our team about security."
+  },
+
+  /* ---------- BEHAVIORAL ---------- */
+  {
+    id:'b-fail', category:'behavioral', level:'A2', icon:'📉', topic:'Failure',
+    question: 'Tell me about a time you failed.',
+    answer: "One time, I moved a database. I made a mistake. The move took three hours longer. I told my team immediately. We fixed it in 30 minutes. Now I always make a checklist before I move a database.",
+    explanation: 'Talk about a mistake. Say what happened, what you did, and what you learned.',
+    examples: [
+      "I sent a bug to production. I told my manager. I fixed it fast. Now I test more.",
+      "I missed a deadline. I told my team early. Now I ask for help when I need it.",
+      "I forgot to save my work. I lost two hours. Now I save every 5 minutes."
+    ],
+    audio: "One time, I moved a database. I made a mistake. The move took three hours longer. I told my team immediately. We fixed it in 30 minutes. Now I always make a checklist before I move a database."
+  },
+  {
+    id:'b-conflict', category:'behavioral', level:'A2', icon:'🤝', topic:'Team Conflict',
+    question: 'How do you handle conflict in a team?',
+    answer: "Two people on my team disagreed about the API. I organized a short meeting. I asked both to explain their ideas. We agreed on a middle way. I wrote down the decision. We finished the API on time.",
+    explanation: 'Talk about a time two people disagreed. Say what you did to help.',
+    examples: [
+      "I listen to both people. I ask questions. Then we find a solution together.",
+      "I focus on the problem, not the person. This helps everyone stay calm.",
+      "I write down the decision so everyone remembers it."
+    ],
+    audio: "Two people on my team disagreed about the API. I organized a short meeting. I asked both to explain their ideas. We agreed on a middle way. I wrote down the decision. We finished the API on time."
+  },
+  {
+    id:'b-pressure', category:'behavioral', level:'A2', icon:'🔥', topic:'Pressure',
+    question: 'How do you work under pressure?',
+    answer: "I stay calm. I make a list of tasks. I do the most important task first. I take short breaks. I ask my team for help if I need it. This helps me work fast and well.",
+    explanation: 'Talk about how you stay calm. Say what you do when you have many tasks.',
+    examples: [
+      "I breathe deeply. I focus on one task at a time.",
+      "I tell my manager if I have too much work.",
+      "I use a simple rule: urgent and important first."
+    ],
+    audio: "I stay calm. I make a list of tasks. I do the most important task first. I take short breaks. I ask my team for help if I need it. This helps me work fast and well."
+  },
+  {
+    id:'b-prioritize', category:'behavioral', level:'B1', icon:'📋', topic:'Prioritization',
+    question: 'How do you choose what to do first?',
+    answer: "One week, I had many urgent tasks. I used a simple rule. Urgent and important first. I fixed the production bug first. I asked my team to help with code reviews. I asked for more time for the new feature. We released with no critical bugs.",
+    explanation: 'Talk about a time you had many tasks. Say how you chose the order.',
+    examples: [
+      "I make a list. I mark tasks as urgent or important.",
+      "I ask my manager which task is most important.",
+      "I do the task that helps the most people first."
+    ],
+    audio: "One week, I had many urgent tasks. I used a simple rule. Urgent and important first. I fixed the production bug first. I asked my team to help with code reviews. I asked for more time for the new feature. We released with no critical bugs."
+  },
+  {
+    id:'b-feedback', category:'behavioral', level:'A2', icon:'📝', topic:'Feedback',
+    question: 'How do you feel about feedback?',
+    answer: "I like feedback. It helps me learn. One time, my manager said I needed to talk more. I started to send a short update every week. Now my team knows what I am doing. Feedback is good.",
+    explanation: 'Talk about a time someone gave you feedback. Say what you did after.',
+    examples: [
+      "I listen carefully. I ask questions. Then I try to improve.",
+      "I say thank you. Feedback helps me get better.",
+      "I write down the feedback so I remember it."
+    ],
+    audio: "I like feedback. It helps me learn. One time, my manager said I needed to talk more. I started to send a short update every week. Now my team knows what I am doing. Feedback is good."
+  },
+  {
+    id:'b-leadership', category:'behavioral', level:'B1', icon:'👑', topic:'Leadership',
+    question: 'Tell me about a time you led a project.',
+    answer: "I led a small team for a sales event. We had five people. I made a plan. I gave each person a job. We met every morning for five minutes. We finished on time. We had 10% more sales.",
+    explanation: 'Talk about a time you were the leader. Say what you did and what happened.',
+    examples: [
+      "I led two junior developers. I helped them learn. They finished their first project.",
+      "I organized a hackathon. My team made a new feature. The company used it.",
+      "I was the leader of a study group. We all passed the exam."
+    ],
+    audio: "I led a small team for a sales event. We had five people. I made a plan. I gave each person a job. We met every morning for five minutes. We finished on time. We had ten percent more sales."
+  },
+
+  /* ---------- DAILY SCRUM ---------- */
+  {
+    id:'s-yesterday', category:'scrum', level:'A2', icon:'📅', topic:'What did you do yesterday?',
+    question: 'What did you do yesterday?',
+    answer: "Yesterday, I fixed a bug. I wrote new code. I tested the code. I sent it to the server. I also talked to my team about a new feature.",
+    explanation: 'Use the past simple. Use action verbs: fixed, wrote, tested, sent, talked.',
+    examples: [
+      "Yesterday, I had a meeting with the product team.",
+      "I wrote tests for the new login page.",
+      "I helped a colleague with a problem."
+    ],
+    audio: "Yesterday, I fixed a bug. I wrote new code. I tested the code. I sent it to the server. I also talked to my team about a new feature."
+  },
+  {
+    id:'s-today', category:'scrum', level:'A2', icon:'🎯', topic:'What will you do today?',
+    question: 'What will you do today?',
+    answer: "Today, I will write tests for the new page. I am going to fix a small bug. I will also talk to the designer about the colors. After that, I will review my teammate's code.",
+    explanation: 'Use "I will" or "I am going to" for future plans. Say what you will do.',
+    examples: [
+      "Today, I will finish the database script.",
+      "I am going to help my teammate with the API.",
+      "I will prepare for tomorrow's meeting."
+    ],
+    audio: "Today, I will write tests for the new page. I am going to fix a small bug. I will also talk to the designer about the colors. After that, I will review my teammate's code."
+  },
+  {
+    id:'s-blocker', category:'scrum', level:'A2', icon:'🚧', topic:'Any blockers?',
+    question: 'Do you have any blockers?',
+    answer: "Yes, I need help. I cannot access the database. I need a password. I sent an email to the DevOps team. Can someone help me? If not, I will work on another task.",
+    explanation: 'Use "I am blocked" or "I need help". Say what you need and who can help.',
+    examples: [
+      "I am blocked because the server is down. I am waiting for DevOps.",
+      "I need a code review. Can someone check my code?",
+      "No blockers today. I have everything I need."
+    ],
+    audio: "Yes, I need help. I cannot access the database. I need a password. I sent an email to the DevOps team. Can someone help me? If not, I will work on another task."
+  },
+  {
+    id:'s-arch', category:'scrum', level:'B1', icon:'🏗️', topic:'Describing Architecture',
+    question: 'Describe your system in a Daily Scrum.',
+    answer: "Our system has many small services. They run on Kubernetes. We use an API Gateway. The gateway checks users. We use PostgreSQL for data. We use Prometheus to watch the system. Yesterday, I worked on the notification service. It was using too much CPU. I made it faster.",
+    explanation: 'Say how the system works. Use present simple. Then say what you did yesterday. Use past simple.',
+    examples: [
+      "We have a frontend in React and a backend in Node.js.",
+      "Our services talk through RabbitMQ. It is a message queue.",
+      "We use Redis to make the system faster. It saves data in memory."
+    ],
+    audio: "Our system has many small services. They run on Kubernetes. We use an API Gateway. The gateway checks users. We use PostgreSQL for data. We use Prometheus to watch the system. Yesterday, I worked on the notification service. It was using too much CPU. I made it faster."
+  },
+
+  /* ---------- ARCHITECTURE ---------- */
+  {
+    id:'a-micro', category:'architecture', level:'B1', icon:'🔗', topic:'Microservices',
+    question: 'Why do you use small services?',
+    answer: "We use small services because they are easy to change. Each service does one job. We can fix one service without breaking the others. We can also make one service bigger if many people use it. But small services are harder to watch. We use special tools to see all services.",
+    explanation: 'Say why small services are good. Also say one problem. Use simple words.',
+    examples: [
+      "Small services are easy to test. We test one service at a time.",
+      "Small services help teams work faster. Each team has its own service.",
+      "Small services can be slow. The services talk through the network."
+    ],
+    audio: "We use small services because they are easy to change. Each service does one job. We can fix one service without breaking the others. We can also make one service bigger if many people use it. But small services are harder to watch. We use special tools to see all services."
+  },
+  {
+    id:'a-k8s', category:'architecture', level:'B1', icon:'☸️', topic:'Kubernetes',
+    question: 'How do you use Kubernetes?',
+    answer: "Kubernetes runs our services. It puts each service in a container. If a container stops, Kubernetes starts a new one. We use Helm to install things. We use ArgoCD to send new code. We use Prometheus and Grafana to watch everything.",
+    explanation: 'Say what Kubernetes does. Use simple words: "runs", "starts", "watches".',
+    examples: [
+      "Kubernetes helps us run many containers on many servers.",
+      "If one server has a problem, Kubernetes moves the service to another server.",
+      "We use Kubernetes because it is easy to grow our system."
+    ],
+    audio: "Kubernetes runs our services. It puts each service in a container. If a container stops, Kubernetes starts a new one. We use Helm to install things. We use ArgoCD to send new code. We use Prometheus and Grafana to watch everything."
+  },
+  {
+    id:'a-db', category:'architecture', level:'B1', icon:'🗄️', topic:'Database Design',
+    question: 'How do you design your database?',
+    answer: "We use PostgreSQL for main data. We use Redis for fast data. We have one main database and two copies. The copies help us read data faster. If the main database stops, a copy can work. We also save old data in another place.",
+    explanation: 'Say what databases you use. Say why you use copies. Use simple words.',
+    examples: [
+      "We use MySQL for user data. We use MongoDB for product data.",
+      "We make a copy of the database every night. This keeps data safe.",
+      "We use indexes to find data faster."
+    ],
+    audio: "We use PostgreSQL for main data. We use Redis for fast data. We have one main database and two copies. The copies help us read data faster. If the main database stops, a copy can work. We also save old data in another place."
+  }
+];
+
+/* ================================================================
+   FLASHCARD RENDERING
+   ================================================================ */
+let currentTab = 'all';
+const cardState = {}; // id -> { step: 0..3, open: bool }
+
+FLASHCARDS.forEach(c => { cardState[c.id] = { step: 0, open: false }; });
+
+// Load saved state
+try {
+  const saved = localStorage.getItem('easyTechFlashcardState');
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    Object.keys(parsed).forEach(k => {
+      if (cardState[k]) cardState[k] = parsed[k];
+    });
+  }
+} catch(e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem('easyTechFlashcardState', JSON.stringify(cardState));
+  } catch(e) {}
+}
+
+function getLevelClass(level) {
+  return 'lvl-' + level.toLowerCase();
+}
+
+function renderFlashcards() {
+  const grid = document.getElementById('flashcardGrid');
+  const levelFilter = document.getElementById('levelFilter').value;
+  let filtered = FLASHCARDS;
+
+  if (currentTab !== 'all') {
+    filtered = filtered.filter(c => c.category === currentTab);
+  }
+  if (levelFilter !== 'all') {
+    filtered = filtered.filter(c => c.level === levelFilter);
+  }
+
+  document.getElementById('fcCount').textContent = filtered.length + ' cards';
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<p class="small" style="grid-column:1/-1;text-align:center;padding:30px;">No cards found with this filter.</p>';
+    return;
+  }
+
+  grid.innerHTML = '';
+  filtered.forEach(card => {
+    const state = cardState[card.id];
+    const el = document.createElement('div');
+    el.className = 'fc-card' + (state.step >= 3 ? ' completed' : '') + (state.open ? ' open' : '');
+    el.id = 'fc-' + card.id;
+    el.dataset.cardId = card.id;
+
+    // Progress dots
+    let dotsHtml = '<div class="fc-progress">';
+    for (let i = 0; i < 3; i++) {
+      const dotClass = i < state.step ? 'dot done' : (i === state.step ? 'dot active' : 'dot');
+      dotsHtml += '<div class="' + dotClass + '"></div>';
+    }
+    dotsHtml += '<span class="fc-count">' + state.step + '/3</span>';
+    dotsHtml += '</div>';
+
+    // Steps
+    let answerStep = '';
+    let explanationStep = '';
+    let examplesStep = '';
+
+    if (state.step >= 1) {
+      answerStep = '<div class="fc-step answer">' +
+        '<div class="step-label">✅ Answer</div>' +
+        '<div class="step-text">' + card.answer + '</div>' +
+        '<div class="audio-line">' +
+          '<button class="audio-btn" data-phrase="' + card.audio.replace(/"/g, '&quot;') + '" data-accent="us">🇺🇸 US</button>' +
+          '<button class="audio-btn" data-phrase="' + card.audio.replace(/"/g, '&quot;') + '" data-accent="uk">🇬🇧 UK</button>' +
+        '</div>' +
+      '</div>';
+    }
+    if (state.step >= 2) {
+      explanationStep = '<div class="fc-step explanation">' +
+        '<div class="step-label">💡 Easy Explanation</div>' +
+        '<div class="step-text">' + card.explanation + '</div>' +
+      '</div>';
+    }
+    if (state.step >= 3) {
+      let examplesHtml = card.examples.map(ex => '<div style="margin:6px 0;">✅ ' + ex + '</div>').join('');
+      examplesStep = '<div class="fc-step examples">' +
+        '<div class="step-label">📘 More Examples</div>' +
+        '<div class="step-text">' + examplesHtml + '</div>' +
+      '</div>';
+    }
+
+    el.innerHTML =
+      '<div class="fc-header" onclick="toggleCard(\'' + card.id + '\')">' +
+        '<span class="fc-icon">' + card.icon + '</span>' +
+        '<div class="fc-title-wrap">' +
+          '<div class="fc-topic">' + card.topic + '</div>' +
+          '<div class="fc-question">' + card.question + '</div>' +
+        '</div>' +
+        '<span class="fc-toggle">▼</span>' +
+      '</div>' +
+      '<span class="fc-level ' + getLevelClass(card.level) + '">' + card.level + '</span>' +
+      '<div class="fc-body">' +
+        answerStep +
+        explanationStep +
+        examplesStep +
+        '<div class="fc-actions">' +
+          (state.step < 3
+            ? '<button class="secondary" onclick="event.stopPropagation();advanceCard(\'' + card.id + '\')">' +
+                (state.step === 0 ? '▶ Show Answer' : state.step === 1 ? '▶ Show Explanation' : '▶ Show Examples') +
+              '</button>'
+            : '<button class="accent" onclick="event.stopPropagation();resetCard(\'' + card.id + '\')">🔄 Reset Card</button>') +
+          '<button class="light" onclick="event.stopPropagation();nextCard(\'' + card.id + '\')">⏭ Next</button>' +
+        '</div>' +
+      '</div>' +
+      dotsHtml;
+
+    grid.appendChild(el);
+  });
+
+  saveState();
+}
+
+function toggleCard(id) {
+  const state = cardState[id];
+  state.open = !state.open;
+  if (state.open && state.step === 0) {
+    state.step = 1; // auto-reveal answer on first open
+    markSectionDone('flashcards');
+  }
+  renderFlashcards();
+}
+
+function advanceCard(id) {
+  const state = cardState[id];
+  if (state.step < 3) {
+    state.step++;
+    state.open = true;
+    if (state.step >= 1) markSectionDone('flashcards');
+    renderFlashcards();
+  }
+}
+
+function resetCard(id) {
+  const state = cardState[id];
+  state.step = 0;
+  state.open = false;
+  renderFlashcards();
+}
+
+function nextCard(id) {
+  // Find the next card in the current filtered list
+  const levelFilter = document.getElementById('levelFilter').value;
+  let filtered = FLASHCARDS;
+  if (currentTab !== 'all') filtered = filtered.filter(c => c.category === currentTab);
+  if (levelFilter !== 'all') filtered = filtered.filter(c => c.level === levelFilter);
+
+  const idx = filtered.findIndex(c => c.id === id);
+  if (idx >= 0 && idx < filtered.length - 1) {
+    const nextId = filtered[idx + 1].id;
+    const nextEl = document.getElementById('fc-' + nextId);
+    if (nextEl) {
+      nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        if (!cardState[nextId].open) {
+          cardState[nextId].open = true;
+          if (cardState[nextId].step === 0) cardState[nextId].step = 1;
+          markSectionDone('flashcards');
+          renderFlashcards();
+        }
+      }, 300);
+    }
+  }
+}
+
+function resetAllCards() {
+  Object.keys(cardState).forEach(k => { cardState[k] = { step: 0, open: false }; });
+  renderFlashcards();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('#tabBar button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  renderFlashcards();
+  markSectionDone('flashcards');
+}
+
+/* ================================================================
+   BEHAVIORAL SAVE
+   ================================================================ */
+function saveBehavioral() {
+  const notes = document.getElementById('behavioralNotes').value.trim();
+  if (notes.length < 20) {
+    setFeedback('behavioralFb', false, 'Write a more detailed answer using STAR (at least 20 characters).');
+    return;
+  }
+  setFeedback('behavioralFb', true, 'Excellent! Your STAR answer is saved. Practice speaking it aloud without looking.');
+  localStorage.setItem('easyTechBehavioral', notes);
+  markSectionDone('star');
+}
+
+/* ================================================================
+   PRACTICE DATA — SIMPLE ENGLISH
+   ================================================================ */
+const practiceData = {
+  daily: {
+    question: "Daily Scrum: What did you do yesterday, what will you do today, and are there any blockers?",
+    model: "<div class='en'>Yesterday, I fixed a bug in the login page. Today, I will write tests for the new page. I am blocked because I need a database password.</div><div class='pt'>Ontem, consertei um bug na página de login. Hoje, vou escrever testes para a nova página. Estou bloqueado porque preciso de uma senha do banco de dados.</div>",
+    audio: "Yesterday, I fixed a bug in the login page. Today, I will write tests for the new page. I am blocked because I need a database password."
+  },
+  arch: {
+    question: "Mock Interview: Describe your system architecture.",
+    model: "<div class='en'>Our system has many small services. They run on Kubernetes. We use an API Gateway. It checks users. We use PostgreSQL for data. We use Redis for fast answers. We use Prometheus to watch the system.</div><div class='pt'>Nosso sistema tem muitos serviços pequenos. Eles rodam no Kubernetes. Usamos um API Gateway. Ele verifica os usuários. Usamos PostgreSQL para dados. Usamos Redis para respostas rápidas. Usamos Prometheus para observar o sistema.</div>",
+    audio: "Our system has many small services. They run on Kubernetes. We use an API Gateway. It checks users. We use PostgreSQL for data. We use Redis for fast answers. We use Prometheus to watch the system."
+  },
+  cicd: {
+    question: "Mock Interview: How do you test and send your code?",
+    model: "<div class='en'>We use GitHub Actions. When we write new code, it runs tests. If the tests pass, it builds a Docker image. Then it sends the image to the server. We use ArgoCD to send it to staging. After QA checks, we send it to production.</div><div class='pt'>Usamos GitHub Actions. Quando escrevemos novo código, ele roda testes. Se os testes passam, ele constrói uma imagem Docker. Depois envia a imagem para o servidor. Usamos ArgoCD para enviar para staging. Após verificação do QA, enviamos para produção.</div>",
+    audio: "We use GitHub Actions. When we write new code, it runs tests. If the tests pass, it builds a Docker image. Then it sends the image to the server. We use ArgoCD to send it to staging. After QA checks, we send it to production."
+  },
+  bug: {
+    question: "Mock Interview: Tell me about a bug you fixed.",
+    model: "<div class='en'>One time, our app crashed every two days. I looked at the code. I used special tools to find the problem. The problem was a cache. The cache kept old data. I fixed the cache. I added a timer. The app stopped crashing.</div><div class='pt'>Uma vez, nosso app travava a cada dois dias. Olhei o código. Usei ferramentas especiais para encontrar o problema. O problema era um cache. O cache guardava dados antigos. Consertei o cache. Adicionei um timer. O app parou de travar.</div>",
+    audio: "One time, our app crashed every two days. I looked at the code. I used special tools to find the problem. The problem was a cache. The cache kept old data. I fixed the cache. I added a timer. The app stopped crashing."
+  },
+  ai: {
+    question: "Mock Interview: How do you use AI at work?",
+    model: "<div class='en'>I use AI to help me write code. I use Copilot. It suggests code while I type. I also use AI to write tests. But I always check the code. AI can make mistakes. I also use AI tools to find problems in our system.</div><div class='pt'>Uso IA para me ajudar a escrever código. Uso Copilot. Ele sugere código enquanto digito. Também uso IA para escrever testes. Mas sempre verifico o código. A IA pode cometer erros. Também uso ferramentas de IA para encontrar problemas no sistema.</div>",
+    audio: "I use AI to help me write code. I use Copilot. It suggests code while I type. I also use AI to write tests. But I always check the code. AI can make mistakes. I also use AI tools to find problems in our system."
+  },
+  remote: {
+    question: "Mock Interview: How do you work with people in other countries?",
+    model: "<div class='en'>I use Slack and email to talk to my team. I write things down in Notion. We have meetings with video. I always share notes after meetings. I respect different cultures. This helps us work well together.</div><div class='pt'>Uso Slack e email para falar com minha equipe. Escrevo as coisas no Notion. Temos reuniões com vídeo. Sempre compartilho notas após as reuniões. Respeito culturas diferentes. Isso nos ajuda a trabalhar bem juntos.</div>",
+    audio: "I use Slack and email to talk to my team. I write things down in Notion. We have meetings with video. I always share notes after meetings. I respect different cultures. This helps us work well together."
+  }
+};
+
+function showPractice() {
+  const topic = document.getElementById('practiceTopic').value;
+  const data = practiceData[topic];
+  const out = document.getElementById('practiceOutput');
+  out.style.display = 'block';
+  document.getElementById('practiceQuestion').textContent = data.question;
+  document.getElementById('practiceModel').innerHTML = data.model;
+  document.getElementById('practiceAudio').innerHTML =
+    '<button class="audio-btn" data-phrase="' + data.audio.replace(/"/g, '&quot;') + '" data-accent="us">🇺🇸 US</button>' +
+    '<button class="audio-btn" data-phrase="' + data.audio.replace(/"/g, '&quot;') + '" data-accent="uk">🇬🇧 UK</button>';
+  markSectionDone('practice');
+}
+
+/* ================================================================
+   SPEAKING SAVE
+   ================================================================ */
+function saveSpeaking(){
+  const box=document.getElementById('speakingNotes');
+  const fb=document.getElementById('speakFb');
+  if(box.value.trim().length<10){
+    setFeedback('speakFb',false,'Write a few sentences first, then practice speaking them aloud.');
+  }else{
+    setFeedback('speakFb',true,'Great! Now read your sentences aloud and try to speak without looking.');
+    localStorage.setItem('easyTechSpeaking',box.value);
+  }
+  markSectionDone('practice');
+}
+
+/* ================================================================
+   QUIZ — SIMPLE ENGLISH
+   ================================================================ */
+const baseQuestions=[
+ {q:'Daily Scrum — What is the best way to say what you did yesterday?',a:['I do authentication service.','Yesterday, I fixed a bug in the login page.','I am fixing.','Authentication.'],c:1,e:'Use past simple: fixed, wrote, tested.'},
+ {q:'Mock Interview — "Describe your system" — Which answer is more professional?',a:['We use small services.','Our system has many small services on Kubernetes. We use an API Gateway.','It is on the cloud.','Many servers.'],c:1,e:'Say the technologies and how they work together.'},
+ {q:'Behavioral — What does STAR mean?',a:['Situation, Task, Action, Result','Story, Talk, Answer, Reply','Situation, Time, Action, Reason','Skill, Talent, Ability, Result'],c:0,e:'STAR = Situação, Tarefa, Ação, Resultado.'},
+ {q:'How do you describe a bug you fixed?',a:['I fixed a bug.','Our app crashed every two days. I found the problem in the cache. I fixed it. The app stopped crashing.','It was hard.','Bug fixed.'],c:1,e:'Context → Action → Result (STAR).'},
+ {q:'DevOps — "How do you test and send code?" — Which answer is more complete?',a:['We use GitHub Actions.','We use GitHub Actions for tests. If tests pass, we build a Docker image and send it to the server.','CI/CD is important.','We send code.'],c:1,e:'Say the steps: test, build, send.'},
+ {q:'AI (2026–2027) — How do you use AI at work?',a:['I use ChatGPT.','I use AI for code and tests, but I always check the work because AI can make mistakes.','AI is the future.','I do not use AI.'],c:1,e:'Say how AI helps you and that you check the work.'},
+ {q:'What is the best way to answer behavioral questions?',a:['Yes, no, maybe','STAR: Situation, Task, Action, Result','Only the result','Talk a lot without stopping'],c:1,e:'STAR is the best structure.'},
+ {q:'Remote Work — How do you work with people in other countries?',a:['I use email.','I use Slack and Notion, write things down, and respect different cultures.','I do not like remote work.','We have meetings.'],c:1,e:'Show that you can work with different people.'},
+ {q:'Security — How do you keep your system safe?',a:['We use a firewall.','We do not put passwords in code. We use a secret manager and test for security problems.','Security is important.','We have passwords.'],c:1,e:'Say simple security steps.'},
+ {q:'What is the best way to describe your system to a friend?',a:['We use small services and Kubernetes.','Our system is like many small boxes. Each box does one job.','It is complex.','We have many servers.'],c:1,e:'Use simple words and examples.'}
+];
+
+let questions = [];
+let quizScore=0;
+let answered=0;
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuestions(){
+  questions = shuffle(baseQuestions).map(q => {
+    const pairs = q.a.map((text, idx) => ({text, correct: idx === q.c}));
+    const shuffledPairs = shuffle(pairs);
+    const newOptions = shuffledPairs.map(p => p.text);
+    const newCorrect = shuffledPairs.findIndex(p => p.correct);
+    return { q: q.q, a: newOptions, c: newCorrect, e: q.e };
+  });
+}
+
+function renderQuiz(){
+  buildQuestions();
+  const c=document.getElementById('quizContainer');
+  c.innerHTML='';
+  questions.forEach((item,i)=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    box.innerHTML='<h3>Question '+(i+1)+'</h3><p><strong>'+item.q+'</strong></p>';
+    item.a.forEach((ans,j)=>{
+      const b=document.createElement('button');
+      b.className='option';
+      b.textContent=String.fromCharCode(65+j)+') '+ans;
+      b.onclick=()=>answerQuiz(i,j,box);
+      box.appendChild(b);
+    });
+    const f=document.createElement('div');
+    f.className='feedback';
+    f.id='qfb'+i;
+    box.appendChild(f);
+    c.appendChild(box);
+  });
+  updateScore();
+}
+
+function answerQuiz(i,j,box){
+  const buttons=box.querySelectorAll('.option');
+  if([...buttons].some(b=>b.disabled)) return;
+  buttons.forEach(b=>b.disabled=true);
+  const correct=j===questions[i].c;
+  buttons[j].classList.add(correct?'correct':'wrong');
+  if(!correct) buttons[questions[i].c].classList.add('correct');
+  if(correct) quizScore++;
+  answered++;
+  const fb=document.getElementById('qfb'+i);
+  fb.className='feedback '+(correct?'correct':'wrong');
+  fb.textContent=(correct?'🟢 Correct! ':'🔴 Not quite. ')+questions[i].e;
+  updateScore();
+  if(answered===10) markSectionDone('quiz');
+}
+
+function updateScore(){
+  document.getElementById('score').textContent=quizScore+' / 10';
+  const msg=document.getElementById('scoreMessage');
+  if(answered===0) msg.textContent='Complete the quiz to see your result.';
+  else if(answered<10) msg.textContent='Keep going! '+answered+' of 10 answered.';
+  else if(quizScore===10) msg.textContent='🏆 Excellent! Perfect score!';
+  else if(quizScore>=8) msg.textContent='👏 Great job! Review the questions you missed.';
+  else if(quizScore>=6) msg.textContent='👍 Good start! Review the lesson and try again.';
+  else msg.textContent='📚 Keep practicing. Review the lesson and restart the quiz.';
+}
+
+function restartQuiz(){
+  quizScore=0; answered=0; renderQuiz();
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+
+/* ================================================================
+   INIT
+   ================================================================ */
+renderFlashcards();
+renderQuiz();
+
+/* Intersection observer for sections */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      if (['objetivos','flashcards','vocabulary','star','practice'].includes(id)) markSectionDone(id);
+    }
+  });
+}, { threshold: 0.35 });
+['objetivos','flashcards','vocabulary','star','practice'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+/* Load saved data */
+const savedBehavioral = localStorage.getItem('easyTechBehavioral');
+if (savedBehavioral) document.getElementById('behavioralNotes').value = savedBehavioral;
+const savedSpeaking = localStorage.getItem('easyTechSpeaking');
+if (savedSpeaking) document.getElementById('speakingNotes').value = savedSpeaking;
+
+updateProgress();
+</script>
+
+</body>
+</html>
