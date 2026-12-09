@@ -1,1 +1,1268 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="English VClass — Aula • English Grammar Fundamentals">
+<title>English VClass • Aula • Grammar Fundamentals</title>
+<style>
+:root{
+  --primary:#123c69;
+  --secondary:#1f7a8c;
+  --accent:#f4b942;
+  --light:#f4f7fb;
+  --dark:#17202a;
+  --muted:#667085;
+  --green:#16803c;
+  --green-bg:#eaf7ee;
+  --red:#c62828;
+  --red-bg:#fdecec;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(18,60,105,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:28px 16px 34px;
+}
+.header-inner{max-width:980px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95;font-size:1rem}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:10%;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid #e5e7eb;
+  overflow-x:auto;white-space:nowrap;
+}
+nav .nav-inner{max-width:980px;margin:auto;display:flex}
+nav a{
+  display:inline-block;padding:12px 14px;color:var(--primary);
+  text-decoration:none;font-weight:700;font-size:.9rem;
+}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+.card{
+  background:white;border-radius:var(--radius);padding:22px;
+  margin:18px 0;box-shadow:var(--shadow);
+}
+.card h2{color:var(--primary);margin-top:0;font-size:1.45rem}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800;
+}
+.goal-list{padding-left:20px}
+.goal-list li{margin:7px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px;border-bottom:1px solid #e8ebef;text-align:left}
+th{background:#eef4fa;color:var(--primary)}
+.example{
+  background:#f8fafc;border-left:5px solid var(--secondary);
+  padding:13px 15px;margin:12px 0;border-radius:8px;
+}
+.example-audio{
+  display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.audio-btn{
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:30px;padding:4px 12px;font-size:.75rem;
+  font-weight:700;color:var(--primary);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:white;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{
+  background:#fff8e7;border-left:5px solid var(--accent);
+  padding:14px;border-radius:8px;margin-top:14px;
+}
+.exercise{
+  border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:14px 0;
+}
+input[type="text"],textarea,select{
+  width:100%;padding:12px;border:1px solid #ccd5df;border-radius:10px;
+  font:inherit;background:white;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  border:0;border-radius:12px;padding:12px 17px;
+  background:var(--primary);color:white;font-weight:800;
+  cursor:pointer;font-size:1rem;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+.feedback{
+  margin-top:10px;padding:11px;border-radius:10px;font-weight:700;display:none;
+}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{
+  display:block;width:100%;text-align:left;margin:8px 0;
+  background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9;
+}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{
+  text-align:center;background:#eef4fa;border-radius:16px;padding:20px;
+  margin-top:20px;
+}
+.score strong{font-size:2.2rem;color:var(--primary)}
+.audio-box{
+  text-align:center;background:#f5f8fb;border-radius:15px;padding:20px;
+}
+#transcript{display:none;margin-top:15px}
+.speaking-card{
+  background:linear-gradient(135deg,#f5f8fb,#ffffff);
+  border:1px solid #e0e7ef;
+}
+footer{
+  text-align:center;margin-top:30px;padding:28px 15px;
+  color:#777;background:white;border-top:1px solid #e5e7eb;
+}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
+@media(max-width:600px){
+  header{padding-top:23px}
+  .card{padding:18px;margin:14px 0}
+  nav a{padding:11px 12px;font-size:.82rem}
+  button{width:100%;margin-top:5px}
+  .audio-btn{width:auto;margin-top:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">English VClass • Edson D'Aguiar</div>
+    <h1>Aula — English Grammar Fundamentals</h1>
+    <p>Parts of Speech · Syntax · Tenses · Voice & Mood · Modals · Conditionals · Reported Speech · Áudio US/UK</p>
+    <div class="progress-wrap" aria-label="Progresso da aula"><div class="progress" id="globalProgress"></div></div>
+    <p class="small" style="color:white;margin-top:8px"><span id="progressLabel">0</span>% concluído • Curso English Foundations • Módulo Grammar</p>
+  </div>
+</header>
+
+<nav aria-label="Navegação da aula">
+  <div class="nav-inner">
+    <a href="#objetivos" data-section="objetivos">Objetivos</a>
+    <a href="#parts" data-section="parts">Parts of Speech</a>
+    <a href="#syntax" data-section="syntax">Syntax</a>
+    <a href="#tenses" data-section="tenses">Tenses</a>
+    <a href="#voice" data-section="voice">Voice & Mood</a>
+    <a href="#modals" data-section="modals">Modals & Conditionals</a>
+    <a href="#determiners" data-section="determiners">Determiners</a>
+    <a href="#speech" data-section="speech">Reported Speech</a>
+    <a href="#exercises" data-section="exercises">Exercises</a>
+    <a href="#listening" data-section="listening">Listening</a>
+    <a href="#quiz" data-section="quiz">Quiz</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="card" id="objetivos">
+  <span class="badge">A1–C1 • COMPREHENSIVE</span>
+  <h2>🎯 Objetivos da aula</h2>
+  <p>Ao terminar esta aula, você deverá ser capaz de:</p>
+  <ul class="goal-list">
+    <li>Identificar as <strong>8 partes do discurso</strong> (parts of speech) e suas funções.</li>
+    <li>Analisar a <strong>estrutura das frases</strong> (subject, predicate, objects, clauses, phrases).</li>
+    <li>Usar os <strong>12 tempos verbais</strong> do inglês com clareza.</li>
+    <li>Distinguir <strong>voz ativa e passiva</strong> e os <strong>3 modos verbais</strong> (indicative, imperative, subjunctive).</li>
+    <li>Empregar <strong>modais</strong> e <strong>condicionais</strong> em contextos reais.</li>
+    <li>Usar corretamente <strong>artigos e determinantes</strong>.</li>
+    <li>Transformar <strong>discurso direto em indireto</strong> (reported speech).</li>
+  </ul>
+</section>
+
+<!-- ===================== 1. PARTS OF SPEECH ===================== -->
+<section class="card" id="parts">
+  <h2>📘 1. Parts of Speech (Word Classes)</h2>
+  <p>Existem <strong>8 categorias básicas</strong> de palavras em inglês. Conhecer cada uma é o primeiro passo para construir frases corretas.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Part of Speech</th><th>Function</th><th>Examples</th><th>Example Sentence</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Noun</strong></td>
+          <td>Names people, places, things, ideas</td>
+          <td>dog, London, happiness</td>
+          <td>The <strong>dog</strong> lives in <strong>London</strong>.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="The dog lives in London." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="The dog lives in London." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Pronoun</strong></td>
+          <td>Replaces nouns</td>
+          <td>he, she, it, they</td>
+          <td><strong>She</strong> is my sister.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She is my sister." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She is my sister." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Verb</strong></td>
+          <td>Shows actions or states of being</td>
+          <td>run, be, have</td>
+          <td>They <strong>run</strong> every morning.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="They run every morning." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="They run every morning." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Adjective</strong></td>
+          <td>Describes nouns</td>
+          <td>big, happy, red</td>
+          <td>The <strong>big</strong> house is <strong>red</strong>.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="The big house is red." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="The big house is red." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Adverb</strong></td>
+          <td>Modifies verbs, adjectives, or other adverbs</td>
+          <td>quickly, very, well</td>
+          <td>She runs <strong>quickly</strong> and sings <strong>very well</strong>.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She runs quickly and sings very well." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She runs quickly and sings very well." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Preposition</strong></td>
+          <td>Shows relationships between words</td>
+          <td>in, on, at, under</td>
+          <td>The cat is <strong>under</strong> the table.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="The cat is under the table." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="The cat is under the table." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Conjunction</strong></td>
+          <td>Connects words, phrases, or clauses</td>
+          <td>and, but, because</td>
+          <td>I like tea <strong>and</strong> coffee, <strong>but</strong> I prefer tea.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I like tea and coffee, but I prefer tea." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I like tea and coffee, but I prefer tea." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Interjection</strong></td>
+          <td>Expresses emotions</td>
+          <td>Wow! Oh! Ouch!</td>
+          <td><strong>Wow!</strong> That's amazing!</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Wow! That's amazing!" data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Wow! That's amazing!" data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Tip:</strong> Algumas palavras podem pertencer a mais de uma classe. "Run" é verbo ("I run"), mas também substantivo ("a run"). O contexto define a classe.
+  </div>
+</section>
+
+<!-- ===================== 2. SYNTAX ===================== -->
+<section class="card" id="syntax">
+  <h2>📘 2. Sentence Structure & Syntax</h2>
+  <p>Uma frase em inglês combina <strong>sujeito</strong>, <strong>predicado</strong> e, frequentemente, <strong>objetos</strong>. Entender essa arquitetura é essencial para escrever e falar com clareza.</p>
+
+  <h3>🔹 Core Elements</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Element</th><th>Definition</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Subject</strong></td>
+          <td>The main noun/pronoun performing the action</td>
+          <td><strong>Maria</strong> reads a book.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Maria reads a book." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Maria reads a book." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Predicate</strong></td>
+          <td>Includes the verb and tells what the subject does</td>
+          <td>Maria <strong>reads a book</strong>.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Maria reads a book." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Maria reads a book." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Direct Object</strong></td>
+          <td>Receives the action of the verb</td>
+          <td>She reads <strong>a book</strong>.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She reads a book." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She reads a book." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Indirect Object</strong></td>
+          <td>Receives the direct object</td>
+          <td>She gave <strong>me</strong> a book.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She gave me a book." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She gave me a book." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:24px">🔹 Clauses & Phrases</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>Definition</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Independent Clause</strong></td>
+          <td>Has subject + verb, can stand alone</td>
+          <td><strong>She studies</strong> every day.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She studies every day." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She studies every day." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Dependent Clause</strong></td>
+          <td>Has subject + verb, cannot stand alone</td>
+          <td><strong>Because she studies</strong>, she passes.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Because she studies, she passes." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Because she studies, she passes." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Phrase</strong></td>
+          <td>Group of words without subject + verb</td>
+          <td><strong>In the morning</strong>, I run.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="In the morning, I run." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="In the morning, I run." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Prepositional Phrase</strong></td>
+          <td>Starts with a preposition</td>
+          <td>The book is <strong>on the table</strong>.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="The book is on the table." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="The book is on the table." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Tip:</strong> Uma frase completa em inglês segue, em regra, a ordem <strong>Subject + Verb + Object</strong> (SVO). Ex.: <em>I love English.</em>
+  </div>
+</section>
+
+<!-- ===================== 3. TENSES ===================== -->
+<section class="card" id="tenses">
+  <h2>📘 3. Tenses & Verb Forms</h2>
+  <p>O inglês tem <strong>12 tempos verbais</strong>: 4 no presente, 4 no passado e 4 no futuro. Veja a tabela completa com exemplos e áudio.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tense</th><th>Form</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Present Simple</strong></td>
+          <td>base / base + s</td>
+          <td>I work.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I work." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I work." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Present Continuous</strong></td>
+          <td>am / is / are + V-ing</td>
+          <td>I am working.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I am working." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I am working." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Present Perfect</strong></td>
+          <td>have / has + past participle</td>
+          <td>I have worked.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I have worked." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I have worked." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Present Perfect Continuous</strong></td>
+          <td>have / has been + V-ing</td>
+          <td>I have been working.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I have been working." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I have been working." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Past Simple</strong></td>
+          <td>verb + ed / irregular</td>
+          <td>I worked.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I worked." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I worked." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Past Continuous</strong></td>
+          <td>was / were + V-ing</td>
+          <td>I was working.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I was working." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I was working." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Past Perfect</strong></td>
+          <td>had + past participle</td>
+          <td>I had worked.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I had worked." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I had worked." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Past Perfect Continuous</strong></td>
+          <td>had been + V-ing</td>
+          <td>I had been working.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I had been working." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I had been working." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Future Simple</strong></td>
+          <td>will + base</td>
+          <td>I will work.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I will work." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I will work." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Future Continuous</strong></td>
+          <td>will be + V-ing</td>
+          <td>I will be working.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I will be working." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I will be working." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Future Perfect</strong></td>
+          <td>will have + past participle</td>
+          <td>I will have worked.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I will have worked." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I will have worked." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Future Perfect Continuous</strong></td>
+          <td>will have been + V-ing</td>
+          <td>I will have been working.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I will have been working." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I will have been working." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Tip:</strong> O <strong>Present Perfect</strong> liga passado e presente. Ex.: <em>I have lived here for 5 years.</em> (ainda vivo aqui). O <strong>Past Simple</strong> indica ação concluída. Ex.: <em>I lived there in 2010.</em>
+  </div>
+</section>
+
+<!-- ===================== 4. VOICE & MOOD ===================== -->
+<section class="card" id="voice">
+  <h2>📘 4. Voice & Mood</h2>
+
+  <h3>🔹 Voice</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Voice</th><th>Structure</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Active Voice</strong></td>
+          <td>Subject performs the action</td>
+          <td><strong>She wrote</strong> the book.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She wrote the book." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She wrote the book." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Passive Voice</strong></td>
+          <td>be + past participle (+ by agent)</td>
+          <td>The book <strong>was written by her</strong>.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="The book was written by her." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="The book was written by her." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:24px">🔹 Mood</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Mood</th><th>Purpose</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Indicative</strong></td>
+          <td>Statements / questions</td>
+          <td><strong>She studies</strong> every day.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She studies every day." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She studies every day." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Imperative</strong></td>
+          <td>Commands</td>
+          <td><strong>Study harder!</strong></td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Study harder!" data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Study harder!" data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Subjunctive</strong></td>
+          <td>Hypotheticals / wishes</td>
+          <td><strong>If I were rich</strong>, I would travel.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="If I were rich, I would travel." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="If I were rich, I would travel." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== 5. MODALS & CONDITIONALS ===================== -->
+<section class="card" id="modals">
+  <h2>📘 5. Modals & Conditionals</h2>
+
+  <h3>🔹 Modals</h3>
+  <p>Os <strong>modais</strong> expressam habilidade, possibilidade, permissão, obrigação, conselho. Eles nunca recebem -s e não usam do/does.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Modal</th><th>Meaning</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>can</strong></td>
+          <td>ability / permission</td>
+          <td>I <strong>can</strong> swim.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I can swim." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I can swim." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>could</strong></td>
+          <td>past ability / polite request</td>
+          <td>I <strong>could</strong> swim when I was five.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I could swim when I was five." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I could swim when I was five." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>may</strong></td>
+          <td>formal permission / possibility</td>
+          <td><strong>May</strong> I come in?</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="May I come in?" data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="May I come in?" data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>must</strong></td>
+          <td>strong obligation</td>
+          <td>You <strong>must</strong> wear a seatbelt.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="You must wear a seatbelt." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="You must wear a seatbelt." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>should</strong></td>
+          <td>advice</td>
+          <td>You <strong>should</strong> drink water.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="You should drink water." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="You should drink water." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:24px">🔹 Conditionals</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Structure</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Zero Conditional</strong></td>
+          <td>If + present, present</td>
+          <td><strong>If you heat water</strong>, it boils.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="If you heat water, it boils." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="If you heat water, it boils." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>First Conditional</strong></td>
+          <td>If + present, will + base</td>
+          <td><strong>If you study</strong>, you will pass.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="If you study, you will pass." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="If you study, you will pass." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Second Conditional</strong></td>
+          <td>If + past, would + base</td>
+          <td><strong>If I were rich</strong>, I would travel.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="If I were rich, I would travel." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="If I were rich, I would travel." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Third Conditional</strong></td>
+          <td>If + had + PP, would have + PP</td>
+          <td><strong>If I had studied</strong>, I would have passed.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="If I had studied, I would have passed." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="If I had studied, I would have passed." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== 6. DETERMINERS ===================== -->
+<section class="card" id="determiners">
+  <h2>📘 6. Articles & Determiners</h2>
+  <p>Os <strong>determiners</strong> vêm antes do substantivo e ajudam a especificar quantidade, posse ou referência.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Words</th><th>Example</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Articles</strong></td>
+          <td>a, an, the</td>
+          <td>I saw <strong>a</strong> dog. <strong>The</strong> dog was big.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I saw a dog. The dog was big." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I saw a dog. The dog was big." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Demonstratives</strong></td>
+          <td>this, that, these, those</td>
+          <td><strong>These</strong> books are mine.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="These books are mine." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="These books are mine." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Possessives</strong></td>
+          <td>my, your, his, her, our, their</td>
+          <td><strong>My</strong> car is new.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="My car is new." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="My car is new." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Quantifiers</strong></td>
+          <td>some, many, few, much, a lot of</td>
+          <td>I have <strong>some</strong> friends.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I have some friends." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I have some friends." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Tip:</strong> Use <strong>a</strong> antes de som consonantal (a dog) e <strong>an</strong> antes de som vocálico (an apple, an hour).
+  </div>
+</section>
+
+<!-- ===================== 7. REPORTED SPEECH ===================== -->
+<section class="card" id="speech">
+  <h2>📘 7. Direct & Reported Speech</h2>
+  <p>No <strong>discurso indireto</strong> (reported speech), mudamos tempos verbais e pronomes para relatar o que alguém disse.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Direct Speech</th><th>Reported Speech</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>"I am happy."</td>
+          <td>He said (that) he <strong>was</strong> happy.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="He said that he was happy." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="He said that he was happy." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>"I work here."</td>
+          <td>She said (that) she <strong>worked</strong> there.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She said that she worked there." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She said that she worked there." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>"I will call you."</td>
+          <td>He said (that) he <strong>would call</strong> me.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="He said that he would call me." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="He said that he would call me." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>"I can swim."</td>
+          <td>She said (that) she <strong>could</strong> swim.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She said that she could swim." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She said that she could swim." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:24px">🔹 Tense Shift Table</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Direct Tense</th><th>Reported Tense</th></tr></thead>
+      <tbody>
+        <tr><td>Present Simple</td><td>Past Simple</td></tr>
+        <tr><td>Present Continuous</td><td>Past Continuous</td></tr>
+        <tr><td>Present Perfect</td><td>Past Perfect</td></tr>
+        <tr><td>Past Simple</td><td>Past Perfect</td></tr>
+        <tr><td>will</td><td>would</td></tr>
+        <tr><td>can</td><td>could</td></tr>
+        <tr><td>may</td><td>might</td></tr>
+        <tr><td>must</td><td>had to</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== EXERCISES ===================== -->
+<section class="card" id="exercises">
+  <h2>✏️ 8. Exercises</h2>
+
+  <div class="exercise">
+    <h3>Exercise 1 — Parts of Speech</h3>
+    <p>In the sentence "She runs quickly," what part of speech is "quickly"?</p>
+    <select id="ex1">
+      <option value="">Choose an answer</option>
+      <option>Adjective</option>
+      <option>Adverb</option>
+      <option>Preposition</option>
+    </select>
+    <button class="secondary" onclick="checkEx1()">Check answer</button>
+    <div id="ex1fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 2 — Syntax</h3>
+    <p>Identify the direct object in: "She reads a book."</p>
+    <select id="ex2">
+      <option value="">Choose an answer</option>
+      <option>She</option>
+      <option>reads</option>
+      <option>a book</option>
+    </select>
+    <button class="secondary" onclick="checkEx2()">Check answer</button>
+    <div id="ex2fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 3 — Tenses</h3>
+    <p>"I have been working" is which tense?</p>
+    <select id="ex3">
+      <option value="">Choose an answer</option>
+      <option>Present Perfect</option>
+      <option>Present Perfect Continuous</option>
+      <option>Past Perfect</option>
+    </select>
+    <button class="secondary" onclick="checkEx3()">Check answer</button>
+    <div id="ex3fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 4 — Voice</h3>
+    <p>"The book was written by her" is in which voice?</p>
+    <select id="ex4">
+      <option value="">Choose an answer</option>
+      <option>Active</option>
+      <option>Passive</option>
+      <option>Imperative</option>
+    </select>
+    <button class="secondary" onclick="checkEx4()">Check answer</button>
+    <div id="ex4fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 5 — Conditionals</h3>
+    <p>"If I were rich, I would travel." is which conditional?</p>
+    <select id="ex5">
+      <option value="">Choose an answer</option>
+      <option>First</option>
+      <option>Second</option>
+      <option>Third</option>
+    </select>
+    <button class="secondary" onclick="checkEx5()">Check answer</button>
+    <div id="ex5fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 6 — Reported Speech</h3>
+    <p>"I am happy." → Reported: He said (that) he ______ happy.</p>
+    <input id="ex6" type="text" placeholder="Type only the missing word">
+    <button class="secondary" onclick="checkEx6()">Check answer</button>
+    <div id="ex6fb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== LISTENING ===================== -->
+<section class="card" id="listening">
+  <h2>🎧 9. Listening Practice</h2>
+  <p>Ouça o texto e responda às perguntas. O texto aplica todos os conceitos da aula.</p>
+
+  <div class="audio-box">
+    <button onclick="speakListening()">🔊 Play Listening</button>
+    <button class="light" onclick="toggleTranscript()">📄 Show / Hide Transcript</button>
+    <div id="transcript" class="example">
+      <div class="en">
+        Hi! My name is Daniel. I am a student, and I love grammar.
+        Every morning, I read a book and I study English. Yesterday
+        I studied for three hours. I have been learning English for
+        two years. My teacher is very kind. She said (that) I was a
+        fast learner. Last week, I wrote a short story. The story was
+        written in English. If I study every day, I will pass my exam.
+        If I were rich, I would travel to London. I can speak two
+        languages. I must work hard. You should practice every day.
+        These books are mine. My favorite subject is grammar!
+      </div>
+      <div class="pt">
+        Olá! Meu nome é Daniel. Sou estudante e adoro gramática.
+        Toda manhã, leio um livro e estudo inglês. Ontem
+        estudei por três horas. Estou aprendendo inglês há
+        dois anos. Minha professora é muito gentil. Ela disse (que) eu era um
+        aluno rápido. Na semana passada, escrevi uma história curta. A história foi
+        escrita em inglês. Se eu estudar todos os dias, passarei na prova.
+        Se eu fosse rico, viajaria para Londres. Eu sei falar dois
+        idiomas. Devo trabalhar duro. Você deveria praticar todos os dias.
+        Estes livros são meus. Minha matéria favorita é gramática!
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>Listening Questions</h3>
+    <p><strong>1.</strong> What does Daniel do every morning?</p>
+    <select id="l1">
+      <option value="">Choose</option><option>Read a book and study English</option><option>Watch TV</option><option>Run</option>
+    </select>
+
+    <p><strong>2.</strong> How long has Daniel been learning English?</p>
+    <select id="l2">
+      <option value="">Choose</option><option>One year</option><option>Two years</option><option>Three years</option>
+    </select>
+
+    <p><strong>3.</strong> What did Daniel do last week?</p>
+    <select id="l3">
+      <option value="">Choose</option><option>He read a story</option><option>He wrote a story</option><option>He traveled</option>
+    </select>
+
+    <p><strong>4.</strong> "The story was written in English" is in which voice?</p>
+    <select id="l4">
+      <option value="">Choose</option><option>Active</option><option>Passive</option><option>Imperative</option>
+    </select>
+
+    <p><strong>5.</strong> What does Daniel's teacher say about him?</p>
+    <select id="l5">
+      <option value="">Choose</option><option>He is lazy</option><option>He is a fast learner</option><option>He is late</option>
+    </select>
+
+    <p><strong>6.</strong> "If I study every day, I will pass my exam." is which conditional?</p>
+    <select id="l6">
+      <option value="">Choose</option><option>Zero</option><option>First</option><option>Second</option>
+    </select>
+
+    <p><strong>7.</strong> "If I were rich, I would travel to London." is which conditional?</p>
+    <select id="l7">
+      <option value="">Choose</option><option>First</option><option>Second</option><option>Third</option>
+    </select>
+
+    <p><strong>8.</strong> "I must work hard" uses which modal?</p>
+    <select id="l8">
+      <option value="">Choose</option><option>can</option><option>must</option><option>would</option>
+    </select>
+
+    <p><strong>9.</strong> "These books are mine" uses which determiner type?</p>
+    <select id="l9">
+      <option value="">Choose</option><option>Article</option><option>Demonstrative</option><option>Possessive</option>
+    </select>
+
+    <p><strong>10.</strong> What is Daniel's favorite subject?</p>
+    <select id="l10">
+      <option value="">Choose</option><option>Math</option><option>Grammar</option><option>History</option>
+    </select>
+
+    <button class="secondary" onclick="checkListening()">Check Listening</button>
+    <div id="lfb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section class="card" id="quiz">
+  <h2>🎮 10. Interactive Quiz</h2>
+  <p>10 questões sobre todos os temas da aula. O feedback aparece imediatamente. <em>As questões são embaralhadas a cada tentativa.</em></p>
+
+  <div id="quizContainer"></div>
+
+  <div class="score">
+    <div>YOUR SCORE</div>
+    <strong id="score">0 / 10</strong>
+    <p id="scoreMessage">Complete o quiz para ver seu resultado.</p>
+    <button class="light" onclick="restartQuiz()">🔄 Restart Quiz</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🏁 Lesson Challenge</h2>
+  <p>Sem consultar o conteúdo, tente identificar em inglês:</p>
+  <div class="example">
+    <strong>"I am a student. I have been studying English for two years. Yesterday I read a book. The book was written by a famous author. If I study every day, I will pass my exam. If I were rich, I would travel to London. My teacher said (that) I was a fast learner. You should practice every day!"</strong>
+  </div>
+  <p class="small">Objetivo: identificar pelo menos 5 componentes gramaticais (partes do discurso, tempos verbais, voz, condicionais, reported speech, determinantes) no texto acima.</p>
+</section>
+
+</main>
+
+<footer>
+  Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+  <span class="copyright">© English VClass • Edson D'Aguiar</span>
+  • WhatsApp ➡️ <a href="https://wa.me/5541991725009" target="_blank" rel="noopener">Contato</a>
+</footer>
+
+<script>
+/* ---------- AUDIO ---------- */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.audio-btn');
+  if (!btn) return;
+  e.stopPropagation();
+  const phrase = btn.dataset.phrase;
+  const accent = btn.dataset.accent || 'us';
+  if (!phrase) return;
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(phrase);
+  const langMap = { us: 'en-US', uk: 'en-GB', au: 'en-AU', ca: 'en-CA' };
+  utterance.lang = langMap[accent] || 'en-US';
+  utterance.rate = 0.85;
+  utterance.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const found = voices.find(v => v.lang.startsWith(utterance.lang)) ||
+                  voices.find(v => v.lang.startsWith('en'));
+    if (found) utterance.voice = found;
+  }
+
+  btn.classList.add('playing');
+  utterance.onend = () => btn.classList.remove('playing');
+  utterance.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+});
+
+/* ---------- FEEDBACK HELPER ---------- */
+function setFeedback(id, correct, text){
+  const el=document.getElementById(id);
+  el.className='feedback '+(correct?'correct':'wrong');
+  el.textContent=(correct?'🟢 ':'🔴 ')+text;
+}
+
+/* ---------- PROGRESS ---------- */
+const SECTIONS = ['objetivos','parts','syntax','tenses','voice','modals','determiners','speech','exercises','listening','quiz'];
+const sectionState = {};
+SECTIONS.forEach(s => sectionState[s] = false);
+
+function markSectionDone(id){
+  if (sectionState[id]) return;
+  sectionState[id] = true;
+  const link = document.querySelector('nav a[data-section="'+id+'"]');
+  if (link) link.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = SECTIONS.filter(s => sectionState[s]).length;
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct;
+}
+
+document.querySelectorAll('#exercises .exercise button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('exercises'));
+});
+document.querySelectorAll('#listening button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('listening'));
+});
+
+/* ---------- EXERCISES ---------- */
+function checkEx1(){
+  const v=document.getElementById('ex1').value;
+  setFeedback('ex1fb',v==='Adverb','Correct! "Quickly" modifies the verb "runs" — it is an adverb.');
+  if(v!=='Adverb') document.getElementById('ex1fb').textContent='🔴 Try again. "Quickly" is an adverb.';
+  markSectionDone('exercises');
+}
+function checkEx2(){
+  const v=document.getElementById('ex2').value;
+  setFeedback('ex2fb',v==='a book','Correct! "A book" receives the action of "reads".');
+  if(v!=='a book') document.getElementById('ex2fb').textContent='🔴 Try again. The direct object is "a book".';
+  markSectionDone('exercises');
+}
+function checkEx3(){
+  const v=document.getElementById('ex3').value;
+  setFeedback('ex3fb',v==='Present Perfect Continuous','Correct! Have/has been + V-ing = Present Perfect Continuous.');
+  if(v!=='Present Perfect Continuous') document.getElementById('ex3fb').textContent='🔴 Try again. It is Present Perfect Continuous.';
+  markSectionDone('exercises');
+}
+function checkEx4(){
+  const v=document.getElementById('ex4').value;
+  setFeedback('ex4fb',v==='Passive','Correct! The subject "book" receives the action.');
+  if(v!=='Passive') document.getElementById('ex4fb').textContent='🔴 Try again. It is the passive voice.';
+  markSectionDone('exercises');
+}
+function checkEx5(){
+  const v=document.getElementById('ex5').value;
+  setFeedback('ex5fb',v==='Second','Correct! "If I were" + "would" = Second Conditional.');
+  if(v!=='Second') document.getElementById('ex5fb').textContent='🔴 Try again. It is the Second Conditional.';
+  markSectionDone('exercises');
+}
+function checkEx6(){
+  const v=document.getElementById('ex6').value.trim().toLowerCase().replace(/[.!?]+$/,'');
+  const ok=v==='was';
+  setFeedback('ex6fb',ok,'Correct! "I am happy" → "he was happy".');
+  if(!ok) document.getElementById('ex6fb').textContent='🔴 Try again. Present "am" shifts to past "was".';
+  markSectionDone('exercises');
+}
+
+/* ---------- LISTENING ---------- */
+function speakListening(){
+  if(!('speechSynthesis' in window)){
+    alert('Seu navegador não oferece reprodução de voz neste momento.');
+    return;
+  }
+  const text="Hi! My name is Daniel. I am a student, and I love grammar. Every morning, I read a book and I study English. Yesterday I studied for three hours. I have been learning English for two years. My teacher is very kind. She said that I was a fast learner. Last week, I wrote a short story. The story was written in English. If I study every day, I will pass my exam. If I were rich, I would travel to London. I can speak two languages. I must work hard. You should practice every day. These books are mine. My favorite subject is grammar!";
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=.88;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  markSectionDone('listening');
+}
+function toggleTranscript(){
+  const t=document.getElementById('transcript');
+  t.style.display=t.style.display==='block'?'none':'block';
+  markSectionDone('listening');
+}
+function checkListening(){
+  let score=0;
+  if(document.getElementById('l1').value==='Read a book and study English') score++;
+  if(document.getElementById('l2').value==='Two years') score++;
+  if(document.getElementById('l3').value==='He wrote a story') score++;
+  if(document.getElementById('l4').value==='Passive') score++;
+  if(document.getElementById('l5').value==='He is a fast learner') score++;
+  if(document.getElementById('l6').value==='First') score++;
+  if(document.getElementById('l7').value==='Second') score++;
+  if(document.getElementById('l8').value==='must') score++;
+  if(document.getElementById('l9').value==='Demonstrative') score++;
+  if(document.getElementById('l10').value==='Grammar') score++;
+  const ok=score===10;
+  const msg=ok?'Excellent! 10/10 correct.':'You got '+score+'/10. Review the transcript and try again.';
+  setFeedback('lfb',ok,msg);
+  markSectionDone('listening');
+}
+
+/* ---------- QUIZ (RANDOMIZED) ---------- */
+const baseQuestions=[
+ {q:'Which part of speech names people, places, things, or ideas?',a:['Noun','Verb','Adjective','Adverb'],c:0,e:'Nouns name people, places, things, ideas.'},
+ {q:'Which element performs the action in a sentence?',a:['Object','Subject','Predicate','Phrase'],c:1,e:'Subject performs the action.'},
+ {q:'Which tense uses "have/has + past participle"?',a:['Present Simple','Present Continuous','Present Perfect','Past Simple'],c:2,e:'Present Perfect = have/has + past participle.'},
+ {q:'"The book was written by her" is in which voice?',a:['Active','Passive','Imperative','Subjunctive'],c:1,e:'Passive voice = be + past participle.'},
+ {q:'"If I were rich, I would travel" is which conditional?',a:['Zero','First','Second','Third'],c:2,e:'Second Conditional = if + past, would + base.'},
+ {q:'Which modal expresses strong obligation?',a:['can','could','must','might'],c:2,e:'Must expresses strong obligation.'},
+ {q:'Which determiner is "this"?',a:['Article','Demonstrative','Possessive','Quantifier'],c:1,e:'This/that/these/those are demonstratives.'},
+ {q:'"I am happy" → He said (that) he ___ happy.',a:['is','was','were','will be'],c:1,e:'Present "am" shifts to past "was".'},
+ {q:'Which clause cannot stand alone?',a:['Independent','Dependent','Main','Simple'],c:1,e:'Dependent clauses cannot stand alone.'},
+ {q:'Which is an example of a phrase (not a clause)?',a:['She studies.','Because she studies','In the morning','I run.'],c:2,e:'"In the morning" has no subject+verb — it is a phrase.'}
+];
+
+let questions = [];
+let quizScore=0;
+let answered=0;
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuestions(){
+  questions = shuffle(baseQuestions).map(q => {
+    const pairs = q.a.map((text, idx) => ({text, correct: idx === q.c}));
+    const shuffledPairs = shuffle(pairs);
+    const newOptions = shuffledPairs.map(p => p.text);
+    const newCorrect = shuffledPairs.findIndex(p => p.correct);
+    return { q: q.q, a: newOptions, c: newCorrect, e: q.e };
+  });
+}
+
+function renderQuiz(){
+  buildQuestions();
+  const c=document.getElementById('quizContainer');
+  c.innerHTML='';
+  questions.forEach((item,i)=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    box.innerHTML='<h3>Question '+(i+1)+'</h3><p><strong>'+item.q+'</strong></p>';
+    item.a.forEach((ans,j)=>{
+      const b=document.createElement('button');
+      b.className='option';
+      b.textContent=String.fromCharCode(65+j)+') '+ans;
+      b.onclick=()=>answerQuiz(i,j,box);
+      box.appendChild(b);
+    });
+    const f=document.createElement('div');
+    f.className='feedback';
+    f.id='qfb'+i;
+    box.appendChild(f);
+    c.appendChild(box);
+  });
+  updateScore();
+}
+
+function answerQuiz(i,j,box){
+  const buttons=box.querySelectorAll('.option');
+  if([...buttons].some(b=>b.disabled)) return;
+  buttons.forEach(b=>b.disabled=true);
+  const correct=j===questions[i].c;
+  buttons[j].classList.add(correct?'correct':'wrong');
+  if(!correct) buttons[questions[i].c].classList.add('correct');
+  if(correct) quizScore++;
+  answered++;
+  const fb=document.getElementById('qfb'+i);
+  fb.className='feedback '+(correct?'correct':'wrong');
+  fb.textContent=(correct?'🟢 Correct! ':'🔴 Not quite. ')+questions[i].e;
+  updateScore();
+  if(answered===10) markSectionDone('quiz');
+}
+
+function updateScore(){
+  document.getElementById('score').textContent=quizScore+' / 10';
+  const msg=document.getElementById('scoreMessage');
+  if(answered===0) msg.textContent='Complete o quiz para ver seu resultado.';
+  else if(answered<10) msg.textContent='Keep going! '+answered+' of 10 answered.';
+  else if(quizScore===10) msg.textContent='🏆 Excellent! Perfect score!';
+  else if(quizScore>=8) msg.textContent='👏 Great job! Review the questions you missed.';
+  else if(quizScore>=6) msg.textContent='👍 Good start! Review the lesson and try again.';
+  else msg.textContent='📚 Keep practicing. Review the lesson and restart the quiz.';
+}
+
+function restartQuiz(){
+  quizScore=0; answered=0; renderQuiz();
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+
+renderQuiz();
+
+/* ---------- INTERSECTION OBSERVER for content sections ---------- */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      if (['objetivos','parts','syntax','tenses','voice','modals','determiners','speech'].includes(id)) markSectionDone(id);
+    }
+  });
+}, { threshold: 0.35 });
+['objetivos','parts','syntax','tenses','voice','modals','determiners','speech'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+updateProgress();
+</script>
+
+</body>
+</html>
