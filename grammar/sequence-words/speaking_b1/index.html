@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="English VClass — Speaking Practice • B1 Conversation">
+<title>English VClass • Speaking Practice • B1 Conversation</title>
+<style>
+:root{
+  --primary:#123c69;
+  --secondary:#1f7a8c;
+  --accent:#f4b942;
+  --light:#f4f7fb;
+  --dark:#17202a;
+  --muted:#667085;
+  --green:#16803c;
+  --green-bg:#eaf7ee;
+  --red:#c62828;
+  --red-bg:#fdecec;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(18,60,105,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:28px 16px 34px;
+}
+.header-inner{max-width:980px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95;font-size:1rem}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:10%;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid #e5e7eb;
+  overflow-x:auto;white-space:nowrap;
+}
+nav .nav-inner{max-width:980px;margin:auto;display:flex}
+nav a{
+  display:inline-block;padding:12px 14px;color:var(--primary);
+  text-decoration:none;font-weight:700;font-size:.9rem;
+}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+.card{
+  background:white;border-radius:var(--radius);padding:22px;
+  margin:18px 0;box-shadow:var(--shadow);
+}
+.card h2{color:var(--primary);margin-top:0;font-size:1.45rem}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800;
+}
+.goal-list{padding-left:20px}
+.goal-list li{margin:7px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px;border-bottom:1px solid #e8ebef;text-align:left}
+th{background:#eef4fa;color:var(--primary)}
+.example{
+  background:#f8fafc;border-left:5px solid var(--secondary);
+  padding:13px 15px;margin:12px 0;border-radius:8px;
+}
+.example-audio{
+  display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.audio-btn{
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:30px;padding:4px 12px;font-size:.75rem;
+  font-weight:700;color:var(--primary);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:white;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{
+  background:#fff8e7;border-left:5px solid var(--accent);
+  padding:14px;border-radius:8px;margin-top:14px;
+}
+.exercise{
+  border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:14px 0;
+}
+input[type="text"],textarea,select{
+  width:100%;padding:12px;border:1px solid #ccd5df;border-radius:10px;
+  font:inherit;background:white;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  border:0;border-radius:12px;padding:12px 17px;
+  background:var(--primary);color:white;font-weight:800;
+  cursor:pointer;font-size:1rem;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+.feedback{
+  margin-top:10px;padding:11px;border-radius:10px;font-weight:700;display:none;
+}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{
+  display:block;width:100%;text-align:left;margin:8px 0;
+  background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9;
+}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{
+  text-align:center;background:#eef4fa;border-radius:16px;padding:20px;
+  margin-top:20px;
+}
+.score strong{font-size:2.2rem;color:var(--primary)}
+.audio-box{
+  text-align:center;background:#f5f8fb;border-radius:15px;padding:20px;
+}
+#transcript{display:none;margin-top:15px}
+.speaking-card{
+  background:linear-gradient(135deg,#f5f8fb,#ffffff);
+  border:1px solid #e0e7ef;
+}
+footer{
+  text-align:center;margin-top:30px;padding:28px 15px;
+  color:#777;background:white;border-top:1px solid #e5e7eb;
+}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
+
+/* Concept cards */
+.concept-card{
+  border:1px solid #e3e8ef;
+  border-radius:16px;
+  padding:18px;
+  margin:16px 0;
+  background:linear-gradient(135deg,#f8fafc,#ffffff);
+}
+.concept-header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;margin-bottom:10px;
+}
+.concept-title{font-weight:800;color:var(--primary);font-size:1.05rem;}
+.concept-level{
+  background:#e8f2fb;color:var(--primary);
+  padding:3px 10px;border-radius:999px;
+  font-size:.72rem;font-weight:800;letter-spacing:.5px;
+}
+.concept-question{
+  font-weight:700;color:var(--dark);margin:8px 0;
+}
+.concept-answer{
+  background:#f0f9ff;border-left:4px solid var(--primary);
+  padding:12px 14px;border-radius:8px;margin:10px 0;
+  color:#0c4a6e;
+}
+.concept-pt{color:var(--muted);font-size:.92rem;margin:6px 0;}
+.concept-example{
+  background:#f8fafc;border-radius:8px;padding:10px 12px;
+  margin:8px 0;font-size:.92rem;
+}
+.concept-example strong{color:var(--primary);}
+.vocab-audio{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:20px;padding:3px 10px;margin:3px 4px 3px 0;
+  font-size:.78rem;font-weight:600;color:var(--primary);cursor:pointer;
+}
+.vocab-audio:hover{background:#d0d9e6;}
+
+/* Speaking-specific */
+.prompt-box{
+  background:#f0f7ff;
+  border-left:5px solid var(--primary);
+  padding:14px 16px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.prompt-box .label{
+  font-weight:800;
+  color:var(--primary);
+  font-size:.85rem;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:6px;
+}
+.prompt-box p{
+  margin:4px 0;
+}
+.model-answer{
+  background:#f0fdf4;
+  border-left:5px solid var(--green);
+  padding:12px 16px;
+  border-radius:10px;
+  margin:10px 0;
+}
+.model-answer .label{
+  font-weight:800;
+  color:var(--green);
+  font-size:.85rem;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:6px;
+}
+.recording-controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:10px 0;
+}
+.recording-status{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:.85rem;
+}
+.recording-status.idle{background:#eef4fa;color:var(--muted)}
+.recording-status.recording{background:#fdecec;color:var(--red);animation:pulse 1.2s infinite}
+.recording-status.done{background:var(--green-bg);color:var(--green)}
+@keyframes pulse{0%{opacity:1}50%{opacity:.5}100%{opacity:1}}
+.speaking-tip{
+  background:#fffbeb;
+  border:1px solid #fde68a;
+  border-radius:10px;
+  padding:12px 16px;
+  margin:10px 0;
+  font-size:.92rem;
+}
+.checklist{
+  list-style:none;
+  padding:0;
+  margin:10px 0;
+}
+.checklist li{
+  padding:6px 0 6px 28px;
+  position:relative;
+}
+.checklist li::before{
+  content:"☐";
+  position:absolute;
+  left:0;
+  font-size:1.1rem;
+  color:var(--secondary);
+}
+.self-assessment{
+  background:#f8fafc;
+  border-radius:12px;
+  padding:16px;
+  margin:14px 0;
+}
+.self-assessment label{
+  display:block;
+  margin:6px 0;
+  font-size:.95rem;
+}
+.timer{
+  text-align:center;
+  font-size:2rem;
+  font-weight:800;
+  color:var(--primary);
+  padding:10px;
+  background:#f0f7ff;
+  border-radius:12px;
+  margin:10px 0;
+}
+@media(max-width:600px){
+  header{padding-top:23px}
+  .card{padding:18px;margin:14px 0}
+  nav a{padding:11px 12px;font-size:.82rem}
+  button{width:100%;margin-top:5px}
+  .audio-btn{width:auto;margin-top:0}
+  .recording-controls button{width:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">English VClass • Edson D'Aguiar</div>
+    <h1>Speaking Practice — B1 Conversation</h1>
+    <p>Sequence Words in Real Conversation · Fluency · Confidence · Everyday English</p>
+    <div class="progress-wrap" aria-label="Progresso da aula"><div class="progress" id="globalProgress"></div></div>
+    <p class="small" style="color:white;margin-top:8px"><span id="progressLabel">0</span>% concluído • English Foundations • Módulo Speaking B1</p>
+  </div>
+</header>
+
+<nav aria-label="Navegação da aula">
+  <div class="nav-inner">
+    <a href="#objetivos" data-section="objetivos">Objetivos</a>
+    <a href="#warmup" data-section="warmup">Warm-up</a>
+    <a href="#building" data-section="building">Building Blocks</a>
+    <a href="#guided" data-section="guided">Guided Practice</a>
+    <a href="#free" data-section="free">Free Speaking</a>
+    <a href="#roleplay" data-section="roleplay">Role-play</a>
+    <a href="#selfcheck" data-section="selfcheck">Self-check</a>
+    <a href="#challenge" data-section="challenge">Challenge</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========== OBJETIVOS ========== -->
+<section class="card" id="objetivos">
+  <span class="badge">B1 • SPEAKING PRACTICE</span>
+  <h2>🎯 Objetivos da aula</h2>
+  <p>Esta aula prática de speaking foi criada para alunos de inglês <strong>nível B1</strong> que querem melhorar a <strong>comunicação oral</strong>. O foco é usar <strong>sequence words</strong> para contar histórias, descrever processos e organizar ideias em tempo real. Ao final, você deverá ser capaz de:</p>
+  <ul class="goal-list">
+    <li>Falar sobre o seu dia e sua rotina usando sequence words de forma natural.</li>
+    <li>Contar uma história curta com <strong>início, meio, interrupção e fim</strong>.</li>
+    <li>Descrever um procedimento passo a passo em inglês.</li>
+    <li>Usar palavras como <strong>first, then, after that, suddenly, meanwhile, finally, in the end</strong> sem pausas longas.</li>
+    <li>Participar de um role-play simples com um colega ou professor.</li>
+    <li>Autoavaliar sua fluência, pronúncia e organização das ideias.</li>
+  </ul>
+  <div class="tip">
+    <strong>💡 Como usar esta aula:</strong> Você pode praticar sozinho (gravando sua voz) ou com um parceiro. Cada seção tem um <strong>prompt</strong> de fala, um <strong>modelo de resposta</strong> e um espaço para você <strong>gravar ou escrever</strong> sua própria resposta. Use o botão de áudio para ouvir os modelos em sotaque americano ou britânico.
+  </div>
+</section>
+
+<!-- ========== WARM-UP ========== -->
+<section class="card" id="warmup">
+  <h2>🔥 1. Warm-up — Let's Get Talking!</h2>
+  <p>Antes de começar, vamos aquecer a voz e a mente. Responda às perguntas abaixo em <strong>voz alta</strong> (ou grave sua resposta). Não se preocupe com erros — o objetivo é <strong>falar</strong>.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🗣️ Warm-up Question 1</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-question">❓ What did you do yesterday? Tell me 3 things in order.</div>
+    <div class="prompt-box">
+      <div class="label">Your turn — speak for 30 seconds</div>
+      <p>Use: <strong>First... Then... After that...</strong></p>
+    </div>
+    <div class="model-answer">
+      <div class="label">Model Answer</div>
+      <p><em>First, I woke up at 7 a.m. and had breakfast. Then, I went to work and had a meeting. After that, I came home and watched a movie with my family.</em></p>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="First, I woke up at 7 a.m. and had breakfast. Then, I went to work and had a meeting. After that, I came home and watched a movie with my family." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="First, I woke up at 7 a.m. and had breakfast. Then, I went to work and had a meeting. After that, I came home and watched a movie with my family." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="woke up" data-accent="us">🔊 woke up → acordei</span>
+      <span class="vocab-audio" data-phrase="had breakfast" data-accent="us">🔊 had breakfast → tomei café</span>
+      <span class="vocab-audio" data-phrase="had a meeting" data-accent="us">🔊 had a meeting → tive uma reunião</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🗣️ Warm-up Question 2</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-question">❓ How do you make your favorite breakfast? Describe the steps.</div>
+    <div class="prompt-box">
+      <div class="label">Your turn — speak for 30 seconds</div>
+      <p>Use: <strong>To begin... First... Second... Then... Finally...</strong></p>
+    </div>
+    <div class="model-answer">
+      <div class="label">Model Answer</div>
+      <p><em>To begin, I take two slices of bread. First, I toast them. Second, I spread butter on each slice. Then, I add cheese and ham. Finally, I put the two slices together and cut the sandwich in half.</em></p>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="To begin, I take two slices of bread. First, I toast them. Second, I spread butter on each slice. Then, I add cheese and ham. Finally, I put the two slices together and cut the sandwich in half." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="To begin, I take two slices of bread. First, I toast them. Second, I spread butter on each slice. Then, I add cheese and ham. Finally, I put the two slices together and cut the sandwich in half." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="toast" data-accent="us">🔊 toast → torrar</span>
+      <span class="vocab-audio" data-phrase="spread butter" data-accent="us">🔊 spread butter → passar manteiga</span>
+      <span class="vocab-audio" data-phrase="slice" data-accent="us">🔊 slice → fatia</span>
+    </div>
+  </div>
+
+  <div class="speaking-tip">
+    <strong>💬 Dica de fluência:</strong> Não pare para pensar na palavra perfeita. Se esquecer uma palavra, use uma descrição simples: <em>"I used a... thing to cut the bread — a knife!"</em> O importante é <strong>manter a fala</strong>.
+  </div>
+</section>
+
+<!-- ========== BUILDING BLOCKS ========== -->
+<section class="card" id="building">
+  <h2>🧱 2. Building Blocks — Sequence Words for Speaking</h2>
+  <p>Estas são as palavras que você mais vai usar ao falar. Pratique cada uma em voz alta. Clique no botão de áudio para ouvir a pronúncia.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Function</th><th>Sequence Words</th><th>Example Sentence</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Beginning</strong></td>
+          <td>First, To begin, Initially, First of all</td>
+          <td>First, I wake up at 7 a.m.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="First, I wake up at 7 a.m." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="First, I wake up at 7 a.m." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Middle</strong></td>
+          <td>Then, Next, After that, Later, Meanwhile</td>
+          <td>Then, I have breakfast. After that, I go to work.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Then, I have breakfast. After that, I go to work." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Then, I have breakfast. After that, I go to work." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Interruption</strong></td>
+          <td>Suddenly, All of a sudden, But then</td>
+          <td>Suddenly, the phone rang.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Suddenly, the phone rang." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Suddenly, the phone rang." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>Ending</strong></td>
+          <td>Finally, In the end, Eventually, At last</td>
+          <td>Finally, I finished my work. In the end, everything was fine.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="Finally, I finished my work. In the end, everything was fine." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="Finally, I finished my work. In the end, everything was fine." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica de pronúncia:</strong> <strong>Suddenly</strong> = /ˈsʌdənli/ (SÂ-dên-li). <strong>Meanwhile</strong> = /ˈmiːnwaɪl/ (MÍN-uail). <strong>Eventually</strong> = /ɪˈventʃuəli/ (i-VEN-tchu-a-li). Ouça e repita em voz alta 3 vezes.
+  </div>
+</section>
+
+<!-- ========== GUIDED PRACTICE ========== -->
+<section class="card" id="guided">
+  <h2>🎯 3. Guided Practice — Speak with Structure</h2>
+  <p>Agora vamos praticar de forma guiada. Cada exercício tem um <strong>prompt</strong>, um <strong>modelo</strong> e um espaço para você <strong>gravar sua resposta</strong> (ou escrever, se preferir).</p>
+
+  <!-- Exercise 1 -->
+  <div class="exercise">
+    <h3>Exercise 1 — Your Daily Routine</h3>
+    <div class="prompt-box">
+      <div class="label">Prompt</div>
+      <p>Describe your daily routine from morning to night. Use at least <strong>5 sequence words</strong>.</p>
+      <p><strong>Target length:</strong> 45–60 seconds</p>
+    </div>
+    <div class="model-answer">
+      <div class="label">Model Answer</div>
+      <p><em>First, I wake up at 6:30 a.m. Then, I take a shower and get dressed. After that, I have breakfast with my family. Next, I drive to work and start my day. At noon, I usually have lunch with my colleagues. Later, I work on my projects until 5 p.m. Finally, I go home, have dinner, and relax.</em></p>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="First, I wake up at 6:30 a.m. Then, I take a shower and get dressed. After that, I have breakfast with my family. Next, I drive to work and start my day. At noon, I usually have lunch with my colleagues. Later, I work on my projects until 5 p.m. Finally, I go home, have dinner, and relax." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="First, I wake up at 6:30 a.m. Then, I take a shower and get dressed. After that, I have breakfast with my family. Next, I drive to work and start my day. At noon, I usually have lunch with my colleagues. Later, I work on my projects until 5 p.m. Finally, I go home, have dinner, and relax." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="recording-controls">
+      <button class="secondary" onclick="startRecording('rec1')">🎙️ Start Recording</button>
+      <button class="light" onclick="stopRecording('rec1')">⏹️ Stop</button>
+      <span id="rec1-status" class="recording-status idle">Not recording</span>
+    </div>
+    <div id="rec1-audio" style="margin-top:8px;"></div>
+    <div class="speaking-tip">
+      <strong>💬 Dica:</strong> Grave sua resposta e ouça. Preste atenção em: (1) você usou os sequence words? (2) a ordem dos eventos está clara? (3) você conseguiu falar sem pausas longas?
+    </div>
+  </div>
+
+  <!-- Exercise 2 -->
+  <div class="exercise">
+    <h3>Exercise 2 — Tell a Short Story</h3>
+    <div class="prompt-box">
+      <div class="label">Prompt</div>
+      <p>Tell a short story about a day when something unexpected happened. Use <strong>Suddenly</strong> or <strong>All of a sudden</strong> for the interruption, and <strong>In the end</strong> for the resolution.</p>
+      <p><strong>Target length:</strong> 60–90 seconds</p>
+    </div>
+    <div class="model-answer">
+      <div class="label">Model Answer</div>
+      <p><em>Last Saturday, I decided to go to the park. First, I packed a picnic and called my friend. Then, we met at the entrance. All of a sudden, it started raining heavily! We ran to a small café nearby. Meanwhile, the rain stopped and the sun came out. In the end, we had our picnic in the park after all — it was a funny day!</em></p>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Last Saturday, I decided to go to the park. First, I packed a picnic and called my friend. Then, we met at the entrance. All of a sudden, it started raining heavily! We ran to a small café nearby. Meanwhile, the rain stopped and the sun came out. In the end, we had our picnic in the park after all — it was a funny day!" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Last Saturday, I decided to go to the park. First, I packed a picnic and called my friend. Then, we met at the entrance. All of a sudden, it started raining heavily! We ran to a small café nearby. Meanwhile, the rain stopped and the sun came out. In the end, we had our picnic in the park after all — it was a funny day!" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="recording-controls">
+      <button class="secondary" onclick="startRecording('rec2')">🎙️ Start Recording</button>
+      <button class="light" onclick="stopRecording('rec2')">⏹️ Stop</button>
+      <span id="rec2-status" class="recording-status idle">Not recording</span>
+    </div>
+    <div id="rec2-audio" style="margin-top:8px;"></div>
+    <div class="speaking-tip">
+      <strong>💬 Dica:</strong> Use <strong>entonação</strong> para mostrar surpresa! Quando disser "All of a sudden...", levante um pouco a voz. Isso torna a história mais envolvente.
+    </div>
+  </div>
+
+  <!-- Exercise 3 -->
+  <div class="exercise">
+    <h3>Exercise 3 — Describe a Process</h3>
+    <div class="prompt-box">
+      <div class="label">Prompt</div>
+      <p>Describe how to do something you know well (e.g., make coffee, send an email, study for a test). Use <strong>To begin, First, Second, Then, After that, Finally</strong>.</p>
+      <p><strong>Target length:</strong> 45–60 seconds</p>
+    </div>
+    <div class="model-answer">
+      <div class="label">Model Answer</div>
+      <p><em>To begin, I open my email app. First, I click on "Compose" to write a new message. Second, I type the recipient's address and the subject. Then, I write the body of the email. After that, I check for mistakes and attach any files. Finally, I click "Send" and wait for a reply.</em></p>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="To begin, I open my email app. First, I click on Compose to write a new message. Second, I type the recipient's address and the subject. Then, I write the body of the email. After that, I check for mistakes and attach any files. Finally, I click Send and wait for a reply." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="To begin, I open my email app. First, I click on Compose to write a new message. Second, I type the recipient's address and the subject. Then, I write the body of the email. After that, I check for mistakes and attach any files. Finally, I click Send and wait for a reply." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="recording-controls">
+      <button class="secondary" onclick="startRecording('rec3')">🎙️ Start Recording</button>
+      <button class="light" onclick="stopRecording('rec3')">⏹️ Stop</button>
+      <span id="rec3-status" class="recording-status idle">Not recording</span>
+    </div>
+    <div id="rec3-audio" style="margin-top:8px;"></div>
+    <div class="speaking-tip">
+      <strong>💬 Dica:</strong> Procedimentos são mais fáceis se você usar <strong>verbos no imperativo</strong> (open, click, type, check). Isso soa natural e claro.
+    </div>
+  </div>
+</section>
+
+<!-- ========== FREE SPEAKING ========== -->
+<section class="card" id="free">
+  <h2>🗣️ 4. Free Speaking — Your Turn to Talk</h2>
+  <p>Agora é com você! Escolha um dos tópicos abaixo e fale por <strong>1 a 2 minutos</strong>. Use quantas sequence words puder. Grave sua resposta e depois ouça para se autoavaliar.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">💬 Topic A — A Memorable Day</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-question">❓ Tell me about a day you will never forget.</div>
+    <div class="prompt-box">
+      <div class="label">Guidelines</div>
+      <p>Use: <strong>First... Then... Suddenly... Meanwhile... Finally... In the end...</strong></p>
+      <p>Speak for 1–2 minutes.</p>
+    </div>
+    <div class="recording-controls">
+      <button class="secondary" onclick="startRecording('recA')">🎙️ Start Recording</button>
+      <button class="light" onclick="stopRecording('recA')">⏹️ Stop</button>
+      <span id="recA-status" class="recording-status idle">Not recording</span>
+    </div>
+    <div id="recA-audio" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">💬 Topic B — A Problem You Solved</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-question">❓ Describe a time when you had a problem and how you solved it.</div>
+    <div class="prompt-box">
+      <div class="label">Guidelines</div>
+      <p>Use: <strong>Initially... Then... But then... After that... Eventually...</strong></p>
+      <p>Speak for 1–2 minutes.</p>
+    </div>
+    <div class="recording-controls">
+      <button class="secondary" onclick="startRecording('recB')">🎙️ Start Recording</button>
+      <button class="light" onclick="stopRecording('recB')">⏹️ Stop</button>
+      <span id="recB-status" class="recording-status idle">Not recording</span>
+    </div>
+    <div id="recB-audio" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">💬 Topic C — Your Future Plans</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-question">❓ What are your plans for the next few years? Describe them in order.</div>
+    <div class="prompt-box">
+      <div class="label">Guidelines</div>
+      <p>Use: <strong>First... Next... After that... Eventually... In conclusion...</strong></p>
+      <p>Speak for 1–2 minutes.</p>
+    </div>
+    <div class="recording-controls">
+      <button class="secondary" onclick="startRecording('recC')">🎙️ Start Recording</button>
+      <button class="light" onclick="stopRecording('recC')">⏹️ Stop</button>
+      <span id="recC-status" class="recording-status idle">Not recording</span>
+    </div>
+    <div id="recC-audio" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica de autoavaliação:</strong> Depois de gravar, ouça sua resposta e conte quantas sequence words você usou. Tente usar pelo menos <strong>5 diferentes</strong>. Se usou menos, repita o exercício.
+  </div>
+</section>
+
+<!-- ========== ROLE-PLAY ========== -->
+<section class="card" id="roleplay">
+  <h2>🎭 5. Role-play — Practice with a Partner</h2>
+  <p>O role-play simula situações reais de comunicação. Você pode praticar com um colega, professor, ou até mesmo sozinho(a) interpretando os dois papéis. Use as sequence words de forma natural.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🎭 Role-play 1 — At the Train Station</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-question">❓ You are at the train station. You missed your train. Explain what happened to the ticket agent and ask for help.</div>
+    <div class="prompt-box">
+      <div class="label">Situation</div>
+      <p>You arrived at the station late because something unexpected happened. The agent needs to understand your story to help you.</p>
+    </div>
+    <div class="model-answer">
+      <div class="label">Model Dialogue</div>
+      <p><strong>Agent:</strong> Good afternoon. How can I help you?</p>
+      <p><strong>You:</strong> Hello. I missed my train to London. <strong>First</strong>, I left home on time. <strong>Then</strong>, my car broke down. <strong>All of a sudden</strong>, I had to call a taxi. <strong>Meanwhile</strong>, the train left without me! <strong>In the end</strong>, I arrived here 20 minutes late. Can you help me?</p>
+      <p><strong>Agent:</strong> Of course. Let me check the next available train...</p>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Good afternoon. How can I help you? Hello. I missed my train to London. First, I left home on time. Then, my car broke down. All of a sudden, I had to call a taxi. Meanwhile, the train left without me! In the end, I arrived here 20 minutes late. Can you help me?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Good afternoon. How can I help you? Hello. I missed my train to London. First, I left home on time. Then, my car broke down. All of a sudden, I had to call a taxi. Meanwhile, the train left without me! In the end, I arrived here 20 minutes late. Can you help me?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="recording-controls">
+      <button class="secondary" onclick="startRecording('recR1')">🎙️ Practice & Record</button>
+      <button class="light" onclick="stopRecording('recR1')">⏹️ Stop</button>
+      <span id="recR1-status" class="recording-status idle">Not recording</span>
+    </div>
+    <div id="recR1-audio" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🎭 Role-play 2 — Explaining a Recipe</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-question">❓ A friend asks you how to make your favorite dish. Explain the steps using sequence words.</div>
+    <div class="prompt-box">
+      <div class="label">Situation</div>
+      <p>Your friend is visiting and wants to learn your recipe. Be clear and organized.</p>
+    </div>
+    <div class="model-answer">
+      <div class="label">Model Dialogue</div>
+      <p><strong>Friend:</strong> This pasta is delicious! How do you make it?</p>
+      <p><strong>You:</strong> Thanks! It's easy. <strong>To begin</strong>, boil water in a large pot. <strong>First</strong>, add salt and the pasta. <strong>Second</strong>, while the pasta cooks, heat some olive oil in a pan. <strong>Then</strong>, add garlic and tomatoes. <strong>After that</strong>, mix everything together. <strong>Finally</strong>, add some cheese on top and serve!</p>
+      <p><strong>Friend:</strong> I'll try it this weekend!</p>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="This pasta is delicious! How do you make it? Thanks! It's easy. To begin, boil water in a large pot. First, add salt and the pasta. Second, while the pasta cooks, heat some olive oil in a pan. Then, add garlic and tomatoes. After that, mix everything together. Finally, add some cheese on top and serve!" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="This pasta is delicious! How do you make it? Thanks! It's easy. To begin, boil water in a large pot. First, add salt and the pasta. Second, while the pasta cooks, heat some olive oil in a pan. Then, add garlic and tomatoes. After that, mix everything together. Finally, add some cheese on top and serve!" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="recording-controls">
+      <button class="secondary" onclick="startRecording('recR2')">🎙️ Practice & Record</button>
+      <button class="light" onclick="stopRecording('recR2')">⏹️ Stop</button>
+      <span id="recR2-status" class="recording-status idle">Not recording</span>
+    </div>
+    <div id="recR2-audio" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Em um role-play, não tenha medo de improvisar. Se esquecer uma palavra, descreva a ideia de outra forma. O importante é <strong>manter a comunicação</strong>.
+  </div>
+</section>
+
+<!-- ========== SELF-CHECK ========== -->
+<section class="card" id="selfcheck">
+  <h2>✅ 6. Self-check — How Did You Do?</h2>
+  <p>Depois de praticar, avalie sua própria performance. Seja honesto(a) — isso ajuda a identificar o que melhorar.</p>
+
+  <div class="self-assessment">
+    <h3>📋 Checklist de Autoavaliação</h3>
+    <ul class="checklist">
+      <li>Usei pelo menos 5 sequence words diferentes?</li>
+      <li>Consegui manter a fala sem pausas longas?</li>
+      <li>A ordem dos eventos ficou clara para quem ouve?</li>
+      <li>Minha pronúncia das sequence words foi compreensível?</li>
+      <li>Consegui contar uma história completa (início, meio, fim)?</li>
+      <li>Usei vocabulário variado (não repeti as mesmas palavras)?</li>
+      <li>Falei com confiança, mesmo cometendo erros?</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h3>📝 Quick Reflection</h3>
+    <p>Qual foi a parte mais fácil? E a mais difícil? O que você quer praticar mais?</p>
+    <textarea id="reflection" placeholder="Example: The easiest part was describing my daily routine. The most difficult part was telling a story with an interruption. I want to practice using 'meanwhile' and 'eventually' more naturally."></textarea>
+    <button class="secondary" onclick="saveReflection()">💾 Save Reflection</button>
+    <div id="reflectionFeedback" class="feedback"></div>
+  </div>
+
+  <div class="self-assessment">
+    <h3>📊 Self-Assessment Scale</h3>
+    <p>Dê uma nota de 1 a 5 para cada critério (1 = preciso melhorar muito, 5 = excelente).</p>
+    <div style="margin:10px 0;">
+      <label><strong>Fluência:</strong> Consegui falar sem pausas longas?</label>
+      <select id="selfFluency">
+        <option value="">Choose</option>
+        <option>1 — Preciso melhorar muito</option>
+        <option>2 — Ainda tenho dificuldade</option>
+        <option>3 — Razoável</option>
+        <option>4 — Bom</option>
+        <option>5 — Excelente</option>
+      </select>
+    </div>
+    <div style="margin:10px 0;">
+      <label><strong>Organização:</strong> Usei sequence words para organizar as ideias?</label>
+      <select id="selfOrganization">
+        <option value="">Choose</option>
+        <option>1 — Preciso melhorar muito</option>
+        <option>2 — Ainda tenho dificuldade</option>
+        <option>3 — Razoável</option>
+        <option>4 — Bom</option>
+        <option>5 — Excelente</option>
+      </select>
+    </div>
+    <div style="margin:10px 0;">
+      <label><strong>Pronúncia:</strong> Minha pronúncia foi compreensível?</label>
+      <select id="selfPronunciation">
+        <option value="">Choose</option>
+        <option>1 — Preciso melhorar muito</option>
+        <option>2 — Ainda tenho dificuldade</option>
+        <option>3 — Razoável</option>
+        <option>4 — Bom</option>
+        <option>5 — Excelente</option>
+      </select>
+    </div>
+    <button class="secondary" onclick="saveSelfAssessment()">📊 Save Assessment</button>
+    <div id="selfAssessmentFeedback" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== CHALLENGE ========== -->
+<section class="card" id="challenge">
+  <h2>🏆 7. Challenge — 2-Minute Speaking Sprint</h2>
+  <p>Este é o desafio final. Escolha um tema aleatório e fale por <strong>2 minutos</strong> sem parar. Use o máximo de sequence words que puder. Depois, ouça sua gravação e conte quantas usou.</p>
+
+  <div class="exercise">
+    <h3>🎲 Random Topic Generator</h3>
+    <button class="secondary" onclick="generateTopic()">🎲 Generate Topic</button>
+    <div id="topicDisplay" class="prompt-box" style="margin-top:12px;display:none;">
+      <div class="label">Your Topic</div>
+      <p id="topicText"></p>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>⏱️ Timer & Recording</h3>
+    <div class="timer" id="timerDisplay">02:00</div>
+    <div class="recording-controls">
+      <button class="secondary" onclick="startChallenge()">▶️ Start Challenge</button>
+      <button class="light" onclick="stopChallenge()">⏹️ Stop</button>
+      <span id="challengeStatus" class="recording-status idle">Ready</span>
+    </div>
+    <div id="challenge-audio" style="margin-top:8px;"></div>
+    <div class="tip" style="margin-top:12px;">
+      <strong>💡 Dica:</strong> Durante o desafio, não pare para corrigir erros. Continue falando. Se travar, diga <em>"Let me think..."</em> ou <em>"What I mean is..."</em> e siga em frente.
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>📝 Post-Challenge Reflection</h3>
+    <p>Quantas sequence words você usou? Conte e registre.</p>
+    <input type="text" id="seqCount" placeholder="Example: 7 sequence words">
+    <button class="secondary" onclick="submitChallenge()">✅ Submit</button>
+    <div id="challengeFeedback" class="feedback"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+  <span class="copyright">© English VClass • Edson D'Aguiar</span>
+  • WhatsApp ➡️ <a href="https://wa.me/5541991725009" target="_blank" rel="noopener">Contato</a>
+</footer>
+
+<script>
+/* ---------- AUDIO ---------- */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.audio-btn, .vocab-audio');
+  if (!btn) return;
+  e.stopPropagation();
+  const phrase = btn.dataset.phrase;
+  const accent = btn.dataset.accent || 'us';
+  if (!phrase) return;
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(phrase);
+  const langMap = { us: 'en-US', uk: 'en-GB' };
+  utterance.lang = langMap[accent] || 'en-US';
+  utterance.rate = 0.85;
+  utterance.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const found = voices.find(v => v.lang.startsWith(utterance.lang)) ||
+                  voices.find(v => v.lang.startsWith('en'));
+    if (found) utterance.voice = found;
+  }
+
+  btn.classList.add('playing');
+  utterance.onend = () => btn.classList.remove('playing');
+  utterance.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+});
+
+/* ---------- FEEDBACK HELPER ---------- */
+function setFeedback(el, correct, text){
+  el.className='feedback '+(correct?'correct':'wrong');
+  el.textContent=(correct?'🟢 ':'🔴 ')+text;
+}
+
+/* ---------- PROGRESS ---------- */
+const SECTIONS = ['objetivos','warmup','building','guided','free','roleplay','selfcheck','challenge'];
+const sectionState = {};
+SECTIONS.forEach(s => sectionState[s] = false);
+
+function markSectionDone(id){
+  if (sectionState[id]) return;
+  sectionState[id] = true;
+  const link = document.querySelector('nav a[data-section="'+id+'"]');
+  if (link) link.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = SECTIONS.filter(s => sectionState[s]).length;
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct;
+}
+
+/* Observer for automatic progress marking */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      if (SECTIONS.includes(id)) markSectionDone(id);
+    }
+  });
+}, { threshold: 0.2 });
+SECTIONS.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+/* ---------- RECORDING (MediaRecorder API) ---------- */
+const mediaRecorders = {};
+const audioChunks = {};
+
+function startRecording(recId){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('Seu navegador não suporta gravação de áudio. Use um navegador mais moderno (Chrome, Edge, Firefox).');
+    return;
+  }
+
+  const statusEl = document.getElementById(recId + '-status');
+  if (statusEl) {
+    statusEl.textContent = 'Recording...';
+    statusEl.className = 'recording-status recording';
+  }
+
+  navigator.mediaDevices.getUserMedia({ audio: true })
+    .then(stream => {
+      const recorder = new MediaRecorder(stream);
+      mediaRecorders[recId] = recorder;
+      audioChunks[recId] = [];
+
+      recorder.ondataavailable = event => {
+        if (event.data.size > 0) audioChunks[recId].push(event.data);
+      };
+
+      recorder.onstop = () => {
+        const audioBlob = new Blob(audioChunks[recId], { type: 'audio/webm' });
+        const audioUrl = URL.createObjectURL(audioBlob);
+        const audioContainer = document.getElementById(recId + '-audio');
+        if (audioContainer) {
+          audioContainer.innerHTML = '<p style="font-size:.88rem;color:var(--muted);margin:6px 0;">🔊 Your recording:</p><audio controls src="' + audioUrl + '" style="width:100%;"></audio>';
+        }
+        stream.getTracks().forEach(track => track.stop());
+
+        if (statusEl) {
+          statusEl.textContent = 'Done!';
+          statusEl.className = 'recording-status done';
+        }
+        markSectionDone('guided');
+        markSectionDone('free');
+        markSectionDone('roleplay');
+      };
+
+      recorder.start();
+    })
+    .catch(err => {
+      alert('Não foi possível acessar o microfone: ' + err.message);
+      if (statusEl) {
+        statusEl.textContent = 'Error';
+        statusEl.className = 'recording-status idle';
+      }
+    });
+}
+
+function stopRecording(recId){
+  const recorder = mediaRecorders[recId];
+  if (recorder && recorder.state === 'recording') {
+    recorder.stop();
+  }
+}
+
+/* ---------- CHALLENGE TIMER & RECORDING ---------- */
+let challengeTimer = null;
+let challengeSeconds = 120;
+let challengeRecorder = null;
+let challengeChunks = [];
+
+function startChallenge(){
+  if (challengeTimer) clearInterval(challengeTimer);
+  challengeSeconds = 120;
+  updateTimerDisplay();
+
+  // Start recording
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('Seu navegador não suporta gravação de áudio.');
+    return;
+  }
+
+  const statusEl = document.getElementById('challengeStatus');
+  statusEl.textContent = 'Recording...';
+  statusEl.className = 'recording-status recording';
+
+  navigator.mediaDevices.getUserMedia({ audio: true })
+    .then(stream => {
+      challengeRecorder = new MediaRecorder(stream);
+      challengeChunks = [];
+
+      challengeRecorder.ondataavailable = event => {
+        if (event.data.size > 0) challengeChunks.push(event.data);
+      };
+
+      challengeRecorder.onstop = () => {
+        const audioBlob = new Blob(challengeChunks, { type: 'audio/webm' });
+        const audioUrl = URL.createObjectURL(audioBlob);
+        const audioContainer = document.getElementById('challenge-audio');
+        if (audioContainer) {
+          audioContainer.innerHTML = '<p style="font-size:.88rem;color:var(--muted);margin:6px 0;">🔊 Your challenge recording:</p><audio controls src="' + audioUrl + '" style="width:100%;"></audio>';
+        }
+        stream.getTracks().forEach(track => track.stop());
+        statusEl.textContent = 'Done!';
+        statusEl.className = 'recording-status done';
+        markSectionDone('challenge');
+      };
+
+      challengeRecorder.start();
+
+      challengeTimer = setInterval(() => {
+        challengeSeconds--;
+        updateTimerDisplay();
+        if (challengeSeconds <= 0) {
+          clearInterval(challengeTimer);
+          challengeTimer = null;
+          stopChallenge();
+        }
+      }, 1000);
+    })
+    .catch(err => {
+      alert('Não foi possível acessar o microfone: ' + err.message);
+      statusEl.textContent = 'Error';
+      statusEl.className = 'recording-status idle';
+    });
+}
+
+function stopChallenge(){
+  if (challengeTimer) {
+    clearInterval(challengeTimer);
+    challengeTimer = null;
+  }
+  if (challengeRecorder && challengeRecorder.state === 'recording') {
+    challengeRecorder.stop();
+  }
+  challengeSeconds = 120;
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay(){
+  const min = Math.floor(challengeSeconds / 60);
+  const sec = challengeSeconds % 60;
+  document.getElementById('timerDisplay').textContent =
+    String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+}
+
+/* ---------- RANDOM TOPIC GENERATOR ---------- */
+const topics = [
+  "Describe your best vacation ever. What happened first, next, and last?",
+  "Tell me about a time you learned something new. How did you do it?",
+  "Describe a typical weekend in your life. What do you usually do?",
+  "Talk about a difficult decision you made. How did you decide?",
+  "Describe a memorable meal you had. Where were you? What happened?",
+  "Tell me about a time you helped someone. What was the situation?",
+  "Describe your favorite hobby. How did you start doing it?",
+  "Talk about a time you were late for something. What happened?",
+  "Describe a place you visited that surprised you. What was unexpected?",
+  "Tell me about a goal you achieved. How did you reach it?"
+];
+
+function generateTopic(){
+  const randomIndex = Math.floor(Math.random() * topics.length);
+  document.getElementById('topicText').textContent = topics[randomIndex];
+  document.getElementById('topicDisplay').style.display = 'block';
+}
+
+/* ---------- REFLECTION & SELF-ASSESSMENT ---------- */
+function saveReflection(){
+  const text = document.getElementById('reflection').value.trim();
+  const fb = document.getElementById('reflectionFeedback');
+  if (text.length < 20) {
+    setFeedback(fb, false, 'Escreva pelo menos algumas frases sobre sua experiência.');
+  } else {
+    setFeedback(fb, true, 'Reflection saved! Good job thinking about your progress.');
+    markSectionDone('selfcheck');
+  }
+}
+
+function saveSelfAssessment(){
+  const fluency = document.getElementById('selfFluency').value;
+  const organization = document.getElementById('selfOrganization').value;
+  const pronunciation = document.getElementById('selfPronunciation').value;
+  const fb = document.getElementById('selfAssessmentFeedback');
+
+  if (!fluency || !organization || !pronunciation) {
+    setFeedback(fb, false, 'Please rate all three criteria before saving.');
+  } else {
+    setFeedback(fb, true, 'Assessment saved! Use this to track your progress over time.');
+    markSectionDone('selfcheck');
+  }
+}
+
+function submitChallenge(){
+  const count = document.getElementById('seqCount').value.trim();
+  const fb = document.getElementById('challengeFeedback');
+  if (!count) {
+    setFeedback(fb, false, 'Please enter the number of sequence words you used.');
+  } else {
+    setFeedback(fb, true, 'Challenge complete! Great work. Try again with a new topic to improve even more.');
+    markSectionDone('challenge');
+  }
+}
+
+/* ---------- INITIAL PROGRESS ---------- */
+updateProgress();
+</script>
+
+</body>
+</html>
