@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="English VClass — Writing Practice • Produção de Textos">
+<title>English VClass • Writing Practice • Produção de Textos</title>
+<style>
+:root{
+  --primary:#123c69;
+  --secondary:#1f7a8c;
+  --accent:#f4b942;
+  --light:#f4f7fb;
+  --dark:#17202a;
+  --muted:#667085;
+  --green:#16803c;
+  --green-bg:#eaf7ee;
+  --red:#c62828;
+  --red-bg:#fdecec;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(18,60,105,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:28px 16px 34px;
+}
+.header-inner{max-width:980px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95;font-size:1rem}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:10%;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid #e5e7eb;
+  overflow-x:auto;white-space:nowrap;
+}
+nav .nav-inner{max-width:980px;margin:auto;display:flex}
+nav a{
+  display:inline-block;padding:12px 14px;color:var(--primary);
+  text-decoration:none;font-weight:700;font-size:.9rem;
+}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+.card{
+  background:white;border-radius:var(--radius);padding:22px;
+  margin:18px 0;box-shadow:var(--shadow);
+}
+.card h2{color:var(--primary);margin-top:0;font-size:1.45rem}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800;
+}
+.goal-list{padding-left:20px}
+.goal-list li{margin:7px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px;border-bottom:1px solid #e8ebef;text-align:left}
+th{background:#eef4fa;color:var(--primary)}
+.example{
+  background:#f8fafc;border-left:5px solid var(--secondary);
+  padding:13px 15px;margin:12px 0;border-radius:8px;
+}
+.example-audio{
+  display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.audio-btn{
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:30px;padding:4px 12px;font-size:.75rem;
+  font-weight:700;color:var(--primary);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:white;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{
+  background:#fff8e7;border-left:5px solid var(--accent);
+  padding:14px;border-radius:8px;margin-top:14px;
+}
+.exercise{
+  border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:14px 0;
+}
+input[type="text"],textarea,select{
+  width:100%;padding:12px;border:1px solid #ccd5df;border-radius:10px;
+  font:inherit;background:white;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  border:0;border-radius:12px;padding:12px 17px;
+  background:var(--primary);color:white;font-weight:800;
+  cursor:pointer;font-size:1rem;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+.feedback{
+  margin-top:10px;padding:11px;border-radius:10px;font-weight:700;display:none;
+}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{
+  display:block;width:100%;text-align:left;margin:8px 0;
+  background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9;
+}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{
+  text-align:center;background:#eef4fa;border-radius:16px;padding:20px;
+  margin-top:20px;
+}
+.score strong{font-size:2.2rem;color:var(--primary)}
+.audio-box{
+  text-align:center;background:#f5f8fb;border-radius:15px;padding:20px;
+}
+#transcript{display:none;margin-top:15px}
+footer{
+  text-align:center;margin-top:30px;padding:28px 15px;
+  color:#777;background:white;border-top:1px solid #e5e7eb;
+}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
+
+/* Concept cards */
+.concept-card{
+  border:1px solid #e3e8ef;
+  border-radius:16px;
+  padding:18px;
+  margin:16px 0;
+  background:linear-gradient(135deg,#f8fafc,#ffffff);
+}
+.concept-header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;margin-bottom:10px;
+}
+.concept-title{font-weight:800;color:var(--primary);font-size:1.05rem;}
+.concept-level{
+  background:#e8f2fb;color:var(--primary);
+  padding:3px 10px;border-radius:999px;
+  font-size:.72rem;font-weight:800;letter-spacing:.5px;
+}
+.concept-question{
+  font-weight:700;color:var(--dark);margin:8px 0;
+}
+.concept-answer{
+  background:#f0f9ff;border-left:4px solid var(--primary);
+  padding:12px 14px;border-radius:8px;margin:10px 0;
+  color:#0c4a6e;
+}
+.concept-pt{color:var(--muted);font-size:.92rem;margin:6px 0;}
+.concept-example{
+  background:#f8fafc;border-radius:8px;padding:10px 12px;
+  margin:8px 0;font-size:.92rem;
+}
+.concept-example strong{color:var(--primary);}
+.vocab-audio{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:20px;padding:3px 10px;margin:3px 4px 3px 0;
+  font-size:.78rem;font-weight:600;color:var(--primary);cursor:pointer;
+}
+.vocab-audio:hover{background:#d0d9e6;}
+
+/* Writing-specific */
+.prompt-box{
+  background:#f0f7ff;
+  border-left:5px solid var(--primary);
+  padding:14px 16px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.prompt-box .label{
+  font-weight:800;
+  color:var(--primary);
+  font-size:.85rem;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:6px;
+}
+.prompt-box p{margin:4px 0;}
+.model-answer{
+  background:#f0fdf4;
+  border-left:5px solid var(--green);
+  padding:12px 16px;
+  border-radius:10px;
+  margin:10px 0;
+}
+.model-answer .label{
+  font-weight:800;
+  color:var(--green);
+  font-size:.85rem;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:6px;
+}
+.writing-tip{
+  background:#fffbeb;
+  border:1px solid #fde68a;
+  border-radius:10px;
+  padding:12px 16px;
+  margin:10px 0;
+  font-size:.92rem;
+}
+.checklist{
+  list-style:none;
+  padding:0;
+  margin:10px 0;
+}
+.checklist li{
+  padding:6px 0 6px 28px;
+  position:relative;
+}
+.checklist li::before{
+  content:"☐";
+  position:absolute;
+  left:0;
+  font-size:1.1rem;
+  color:var(--secondary);
+}
+.self-assessment{
+  background:#f8fafc;
+  border-radius:12px;
+  padding:16px;
+  margin:14px 0;
+}
+.self-assessment label{
+  display:block;
+  margin:6px 0;
+  font-size:.95rem;
+}
+.word-count{
+  text-align:center;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--primary);
+  padding:8px;
+  background:#f0f7ff;
+  border-radius:10px;
+  margin:8px 0;
+}
+@media(max-width:600px){
+  header{padding-top:23px}
+  .card{padding:18px;margin:14px 0}
+  nav a{padding:11px 12px;font-size:.82rem}
+  button{width:100%;margin-top:5px}
+  .audio-btn{width:auto;margin-top:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">English VClass • Edson D'Aguiar</div>
+    <h1>Writing Practice — Produção de Textos</h1>
+    <p>Informative · Argumentative · Emails · Letters · News · Descriptions</p>
+    <div class="progress-wrap" aria-label="Progresso da aula"><div class="progress" id="globalProgress"></div></div>
+    <p class="small" style="color:white;margin-top:8px"><span id="progressLabel">0</span>% concluído • English Foundations • Módulo Writing</p>
+  </div>
+</header>
+
+<nav aria-label="Navegação da aula">
+  <div class="nav-inner">
+    <a href="#objetivos" data-section="objetivos">Objetivos</a>
+    <a href="#informative" data-section="informative">Informative</a>
+    <a href="#argumentative" data-section="argumentative">Argumentative</a>
+    <a href="#emails" data-section="emails">Emails</a>
+    <a href="#letters" data-section="letters">Letters & News</a>
+    <a href="#descriptions" data-section="descriptions">Descriptions</a>
+    <a href="#exercises" data-section="exercises">Exercises</a>
+    <a href="#selfcheck" data-section="selfcheck">Self-check</a>
+    <a href="#challenge" data-section="challenge">Challenge</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========== OBJETIVOS ========== -->
+<section class="card" id="objetivos">
+  <span class="badge">B1–B2 • PRODUÇÃO DE TEXTOS</span>
+  <h2>🎯 Objetivos da aula</h2>
+  <p>Esta aula ensina a produzir diferentes tipos de textos em inglês com <strong>clareza</strong>, <strong>coerência</strong>, <strong>gramática correta</strong>, <strong>vocabulário adequado</strong> e <strong>estrutura textual apropriada</strong>. Ao final, você deverá ser capaz de:</p>
+  <ul class="goal-list">
+    <li>Escrever um <strong>parágrafo informativo</strong> claro e objetivo.</li>
+    <li>Construir um <strong>parágrafo argumentativo</strong> com opinião e argumentos sólidos.</li>
+    <li>Produzir <strong>e-mails formais</strong> (inquiry e application).</li>
+    <li>Escrever <strong>cartas formais</strong>, <strong>notícias</strong> e <strong>descrições</strong> detalhadas.</li>
+    <li>Aplicar os critérios de avaliação: clareza, coerência, gramática, vocabulário e estrutura.</li>
+    <li>Revisar e melhorar seus próprios textos.</li>
+  </ul>
+  <div class="tip">
+    <strong>💡 Como usar esta aula:</strong> Cada seção apresenta uma <strong>explicação</strong>, <strong>exemplos</strong> e um <strong>modelo de texto</strong>. Depois, você pratica com exercícios de escrita. Use os botões de áudio para ouvir os modelos em sotaque americano ou britânico.
+  </div>
+</section>
+
+<!-- ========== INFORMATIVE ========== -->
+<section class="card" id="informative">
+  <h2>📚 1. Parágrafo de Textos Informativos</h2>
+  <p><strong>Objetivo:</strong> Aprender a escrever parágrafos informativos claros e objetivos.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">💡 Explicação</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      Um parágrafo informativo tem a função de apresentar informações de forma <strong>clara</strong> e objetiva. Ele deve manter a <strong>coerência</strong> entre as ideias, seguir as regras de <strong>gramática correta</strong>, utilizar um <strong>vocabulário</strong> apropriado e respeitar a <strong>estrutura</strong> típica de introdução, desenvolvimento e conclusão.
+    </div>
+    <div class="concept-pt">
+      <strong>Estrutura:</strong> Introdução (apresenta o tema) → Desenvolvimento (informações detalhadas) → Conclusão (resume os pontos principais).
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">📖 Exemplos</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        Climate change affects weather patterns globally. Rising temperatures cause severe droughts and stronger storms. Scientists urge immediate action to reduce carbon emissions.
+      </div>
+      <div class="pt">
+        As mudanças climáticas afetam os padrões climáticos globalmente. Temperaturas crescentes causam secas severas e tempestades mais fortes. Cientistas pedem ação imediata para reduzir as emissões de carbono.
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Climate change affects weather patterns globally. Rising temperatures cause severe droughts and stronger storms. Scientists urge immediate action to reduce carbon emissions." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Climate change affects weather patterns globally. Rising temperatures cause severe droughts and stronger storms. Scientists urge immediate action to reduce carbon emissions." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Texto Informativo — Modelo</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        Climate change has become a major concern in recent decades. Experts agree that human activities, such as the burning of fossil fuels, have significantly contributed to global warming. This phenomenon has led to extreme weather events around the world.
+      </div>
+      <div class="en" style="margin-top:10px;">
+        One of the most visible effects is the increase in natural disasters. Hurricanes, floods, and wildfires have become more frequent and intense, causing massive economic damage and loss of life. Addressing climate change is urgent to ensure a safer future for the next generations.
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Climate change has become a major concern in recent decades. Experts agree that human activities, such as the burning of fossil fuels, have significantly contributed to global warming. This phenomenon has led to extreme weather events around the world. One of the most visible effects is the increase in natural disasters. Hurricanes, floods, and wildfires have become more frequent and intense, causing massive economic damage and loss of life. Addressing climate change is urgent to ensure a safer future for the next generations." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Climate change has become a major concern in recent decades. Experts agree that human activities, such as the burning of fossil fuels, have significantly contributed to global warming. This phenomenon has led to extreme weather events around the world. One of the most visible effects is the increase in natural disasters. Hurricanes, floods, and wildfires have become more frequent and intense, causing massive economic damage and loss of life. Addressing climate change is urgent to ensure a safer future for the next generations." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="climate change" data-accent="us">🔊 climate change → mudança climática</span>
+      <span class="vocab-audio" data-phrase="global warming" data-accent="us">🔊 global warming → aquecimento global</span>
+      <span class="vocab-audio" data-phrase="natural disasters" data-accent="us">🔊 natural disasters → desastres naturais</span>
+    </div>
+  </div>
+
+  <div class="writing-tip">
+    <strong>✍️ Dica de escrita:</strong> Em textos informativos, use <strong>frases objetivas</strong> e evite opiniões pessoais. Prefira a <strong>terceira pessoa</strong> e verbos no <strong>presente simples</strong> para fatos gerais.
+  </div>
+</section>
+
+<!-- ========== ARGUMENTATIVE ========== -->
+<section class="card" id="argumentative">
+  <h2>📚 2. Parágrafo de Textos Argumentativos</h2>
+  <p><strong>Objetivo:</strong> Desenvolver a habilidade de construir parágrafos defendendo pontos de vista com argumentos fortes.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">💡 Explicação</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="concept-answer">
+      Um parágrafo argumentativo precisa apresentar uma <strong>opinião clara</strong> e embasá-la com <strong>argumentos sólidos</strong>. A <strong>clareza</strong> do ponto de vista, a <strong>coerência</strong> entre as ideias, a <strong>gramática correta</strong>, o uso de um <strong>vocabulário preciso</strong> e a <strong>estrutura lógica</strong> são fundamentais para a persuasão do leitor.
+    </div>
+    <div class="concept-pt">
+      <strong>Estrutura:</strong> Opinião (tese) → Argumento 1 → Argumento 2 → Conclusão.
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">📖 Exemplos</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        School uniforms should be mandatory. They promote equality among students and reduce peer pressure. Uniforms also help maintain a professional learning environment.
+      </div>
+      <div class="pt">
+        Uniformes escolares deveriam ser obrigatórios. Eles promovem igualdade entre os alunos e reduzem a pressão dos colegas. Uniformes também ajudam a manter um ambiente de aprendizado profissional.
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="School uniforms should be mandatory. They promote equality among students and reduce peer pressure. Uniforms also help maintain a professional learning environment." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="School uniforms should be mandatory. They promote equality among students and reduce peer pressure. Uniforms also help maintain a professional learning environment." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Texto Argumentativo — Modelo</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        School uniforms should be a mandatory policy in all educational institutions. When students wear the same clothing, it reduces visible economic differences and fosters a sense of community. It also minimizes distractions, allowing students to focus more on their studies.
+      </div>
+      <div class="en" style="margin-top:10px;">
+        Furthermore, uniforms can increase safety by making it easier to identify who belongs to the school and who does not. Implementing school uniforms helps create a disciplined environment conducive to academic success and social harmony.
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="School uniforms should be a mandatory policy in all educational institutions. When students wear the same clothing, it reduces visible economic differences and fosters a sense of community. It also minimizes distractions, allowing students to focus more on their studies. Furthermore, uniforms can increase safety by making it easier to identify who belongs to the school and who does not. Implementing school uniforms helps create a disciplined environment conducive to academic success and social harmony." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="School uniforms should be a mandatory policy in all educational institutions. When students wear the same clothing, it reduces visible economic differences and fosters a sense of community. It also minimizes distractions, allowing students to focus more on their studies. Furthermore, uniforms can increase safety by making it easier to identify who belongs to the school and who does not. Implementing school uniforms helps create a disciplined environment conducive to academic success and social harmony." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="mandatory" data-accent="us">🔊 mandatory → obrigatório</span>
+      <span class="vocab-audio" data-phrase="peer pressure" data-accent="us">🔊 peer pressure → pressão dos colegas</span>
+      <span class="vocab-audio" data-phrase="foster" data-accent="us">🔊 foster → promover</span>
+    </div>
+  </div>
+
+  <div class="writing-tip">
+    <strong>✍️ Dica de escrita:</strong> Use conectivos argumentativos como <strong>furthermore, moreover, in addition, however, on the other hand</strong> para ligar os argumentos. Comece com uma <strong>tese clara</strong> e termine com uma <strong>conclusão</strong> que reforce seu ponto de vista.
+  </div>
+</section>
+
+<!-- ========== EMAILS ========== -->
+<section class="card" id="emails">
+  <h2>📧 3. Produção de E-mails</h2>
+  <p><strong>Objetivo:</strong> Aprender a escrever e-mails formais e informais em inglês.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">💡 Explicação</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      Um e-mail em inglês deve conter uma <strong>saudação adequada</strong>, um <strong>corpo objetivo</strong> com informações claras e uma <strong>despedida apropriada</strong>. A <strong>clareza</strong>, a <strong>coerência</strong>, a <strong>gramática correta</strong> e o uso de <strong>vocabulário pertinente</strong> são essenciais para transmitir a mensagem de maneira eficiente. A <strong>estrutura</strong> básica inclui: saudação, introdução, desenvolvimento e fechamento.
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">📖 Exemplo — Meeting Rescheduling</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        <strong>Subject:</strong> Meeting Rescheduling<br><br>
+        Dear Mr. Johnson,<br><br>
+        I hope this message finds you well. I would like to reschedule our meeting initially planned for Thursday. Could we possibly meet next Monday instead?<br><br>
+        Thank you for your understanding.<br><br>
+        Best regards,<br>
+        Sarah Parker
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Subject: Meeting Rescheduling. Dear Mr. Johnson, I hope this message finds you well. I would like to reschedule our meeting initially planned for Thursday. Could we possibly meet next Monday instead? Thank you for your understanding. Best regards, Sarah Parker." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Subject: Meeting Rescheduling. Dear Mr. Johnson, I hope this message finds you well. I would like to reschedule our meeting initially planned for Thursday. Could we possibly meet next Monday instead? Thank you for your understanding. Best regards, Sarah Parker." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Inquiry e-mail</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        <strong>Subject:</strong> Inquiry About English Course<br><br>
+        Dear Sir/Madam,<br><br>
+        I am interested in enrolling in your English course starting next month. Could you please provide me with more information about the schedule and fees?<br><br>
+        Looking forward to your reply.<br><br>
+        Best regards,<br>
+        Lucas Pereira
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Subject: Inquiry About English Course. Dear Sir or Madam, I am interested in enrolling in your English course starting next month. Could you please provide me with more information about the schedule and fees? Looking forward to your reply. Best regards, Lucas Pereira." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Subject: Inquiry About English Course. Dear Sir or Madam, I am interested in enrolling in your English course starting next month. Could you please provide me with more information about the schedule and fees? Looking forward to your reply. Best regards, Lucas Pereira." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Application e-mail</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        <strong>Subject:</strong> Application for Internship<br><br>
+        Dear Hiring Manager,<br><br>
+        I am writing to express my interest in the Marketing Internship position advertised on your website. I have attached my résumé for your consideration and am available for an interview at your convenience.<br><br>
+        Thank you for your attention.<br><br>
+        Sincerely,<br>
+        Alice Souza
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Subject: Application for Internship. Dear Hiring Manager, I am writing to express my interest in the Marketing Internship position advertised on your website. I have attached my résumé for your consideration and am available for an interview at your convenience. Thank you for your attention. Sincerely, Alice Souza." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Subject: Application for Internship. Dear Hiring Manager, I am writing to express my interest in the Marketing Internship position advertised on your website. I have attached my résumé for your consideration and am available for an interview at your convenience. Thank you for your attention. Sincerely, Alice Souza." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="inquiry" data-accent="us">🔊 inquiry → consulta</span>
+      <span class="vocab-audio" data-phrase="résumé" data-accent="us">🔊 résumé → currículo</span>
+      <span class="vocab-audio" data-phrase="attached" data-accent="us">🔊 attached → anexado</span>
+    </div>
+  </div>
+
+  <div class="writing-tip">
+    <strong>✍️ Dica de escrita:</strong> Em e-mails formais, use <strong>Dear Sir/Madam</strong> ou <strong>Dear Mr./Ms. [Last Name]</strong>. Termine com <strong>Best regards</strong>, <strong>Sincerely</strong> ou <strong>Yours faithfully</strong>. Mantenha o corpo do e-mail <strong>curto e objetivo</strong>.
+  </div>
+</section>
+
+<!-- ========== LETTERS & NEWS ========== -->
+<section class="card" id="letters">
+  <h2>📰 4. Produção de Cartas e Notícias</h2>
+  <p><strong>Objetivo:</strong> Praticar a produção de cartas formais e notícias em inglês.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">💡 Explicação</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="concept-answer">
+      Cartas e notícias exigem atenção à <strong>clareza</strong> do texto, <strong>coerência</strong> entre as informações, uso de <strong>gramática correta</strong> e <strong>vocabulário</strong> específico. A <strong>estrutura</strong> depende do tipo textual, mas geralmente inclui título (no caso de notícias), introdução, detalhes principais e conclusão.
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">📖 Exemplo — Letter</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        Dear City Council,<br><br>
+        I am writing to request the installation of new streetlights in our neighborhood. The lack of lighting has led to several accidents recently. We kindly ask for your attention to this matter.<br><br>
+        Sincerely,<br>
+        Residents of Green Street
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Dear City Council, I am writing to request the installation of new streetlights in our neighborhood. The lack of lighting has led to several accidents recently. We kindly ask for your attention to this matter. Sincerely, Residents of Green Street." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Dear City Council, I am writing to request the installation of new streetlights in our neighborhood. The lack of lighting has led to several accidents recently. We kindly ask for your attention to this matter. Sincerely, Residents of Green Street." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">📖 Exemplo — News</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        <strong>Major Storm Hits the Coast</strong><br><br>
+        Last night, a powerful storm struck the eastern coast, causing floods and power outages. Emergency services are currently working to restore affected areas.
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Major Storm Hits the Coast. Last night, a powerful storm struck the eastern coast, causing floods and power outages. Emergency services are currently working to restore affected areas." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Major Storm Hits the Coast. Last night, a powerful storm struck the eastern coast, causing floods and power outages. Emergency services are currently working to restore affected areas." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Letter — Modelo</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        Dear Library Manager,<br><br>
+        I would like to suggest extending the opening hours of the community library. Many residents, including myself, find it difficult to visit during the current schedule due to work commitments.<br><br>
+        Thank you for your consideration.<br><br>
+        Yours sincerely,<br>
+        Mariana Lima
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="Dear Library Manager, I would like to suggest extending the opening hours of the community library. Many residents, including myself, find it difficult to visit during the current schedule due to work commitments. Thank you for your consideration. Yours sincerely, Mariana Lima." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="Dear Library Manager, I would like to suggest extending the opening hours of the community library. Many residents, including myself, find it difficult to visit during the current schedule due to work commitments. Thank you for your consideration. Yours sincerely, Mariana Lima." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ News — Modelo</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        <strong>City Opens New Community Center</strong><br><br>
+        The city has inaugurated a new community center offering sports facilities, classrooms, and spaces for cultural events. Officials expect it will benefit thousands of residents across the area.
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="City Opens New Community Center. The city has inaugurated a new community center offering sports facilities, classrooms, and spaces for cultural events. Officials expect it will benefit thousands of residents across the area." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="City Opens New Community Center. The city has inaugurated a new community center offering sports facilities, classrooms, and spaces for cultural events. Officials expect it will benefit thousands of residents across the area." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="writing-tip">
+    <strong>✍️ Dica de escrita:</strong> Em <strong>notícias</strong>, coloque a informação mais importante primeiro (o <strong>lead</strong>): quem, o quê, quando, onde. Em <strong>cartas formais</strong>, use <strong>Dear Sir/Madam</strong> e termine com <strong>Yours faithfully</strong> (se não souber o nome) ou <strong>Yours sincerely</strong> (se souber).
+  </div>
+</section>
+
+<!-- ========== DESCRIPTIONS ========== -->
+<section class="card" id="descriptions">
+  <h2>🖼️ 5. Produção de Descrições</h2>
+  <p><strong>Objetivo:</strong> Praticar a produção de descrições detalhadas em inglês.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">💡 Explicação</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      Descrições exigem atenção à <strong>clareza</strong> do texto, <strong>coerência</strong> entre as informações, uso de <strong>gramática correta</strong> e <strong>vocabulário</strong> específico (adjetivos, advérbios de lugar, verbos de percepção). A <strong>estrutura</strong> geralmente inclui uma <strong>impressão geral</strong>, <strong>detalhes principais</strong> e uma <strong>conclusão</strong>.
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">📖 Exemplo — Description</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        The park is a peaceful place filled with colorful flowers and tall trees. Families gather there every weekend to enjoy picnics, play games, and relax under the sunny sky.
+      </div>
+      <div class="pt">
+        O parque é um lugar tranquilo, cheio de flores coloridas e árvores altas. Famílias se reúnem lá todos os fins de semana para fazer piqueniques, jogar e relaxar sob o céu ensolarado.
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="The park is a peaceful place filled with colorful flowers and tall trees. Families gather there every weekend to enjoy picnics, play games, and relax under the sunny sky." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="The park is a peaceful place filled with colorful flowers and tall trees. Families gather there every weekend to enjoy picnics, play games, and relax under the sunny sky." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Description — Modelo</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="example">
+      <div class="en">
+        The museum houses an impressive collection of ancient artifacts. Each room tells a different story, from ancient Egypt to medieval Europe, making visitors feel like they are traveling through time.
+      </div>
+      <div class="example-audio">
+        <button class="audio-btn" data-phrase="The museum houses an impressive collection of ancient artifacts. Each room tells a different story, from ancient Egypt to medieval Europe, making visitors feel like they are traveling through time." data-accent="us">🇺🇸 US</button>
+        <button class="audio-btn" data-phrase="The museum houses an impressive collection of ancient artifacts. Each room tells a different story, from ancient Egypt to medieval Europe, making visitors feel like they are traveling through time." data-accent="uk">🇬🇧 UK</button>
+      </div>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="peaceful" data-accent="us">🔊 peaceful → tranquilo</span>
+      <span class="vocab-audio" data-phrase="impressive" data-accent="us">🔊 impressive → impressionante</span>
+      <span class="vocab-audio" data-phrase="ancient artifacts" data-accent="us">🔊 ancient artifacts → artefatos antigos</span>
+    </div>
+  </div>
+
+  <div class="writing-tip">
+    <strong>✍️ Dica de escrita:</strong> Use <strong>adjetivos variados</strong> (peaceful, colorful, impressive, ancient) e <strong>verbos de percepção</strong> (look, feel, seem) para tornar a descrição mais vívida. Organize do <strong>geral para o específico</strong>.
+  </div>
+</section>
+
+<!-- ========== EXERCISES ========== -->
+<section class="card" id="exercises">
+  <h2>✏️ 6. Exercises</h2>
+
+  <div class="exercise">
+    <h3>Exercise 1 — Identify the Text Type</h3>
+    <p>"School uniforms should be mandatory. They promote equality among students and reduce peer pressure." — What type of text is this?</p>
+    <select id="ex1">
+      <option value="">Choose an answer</option>
+      <option>Informative</option>
+      <option>Argumentative</option>
+      <option>News</option>
+      <option>Description</option>
+    </select>
+    <button class="secondary" onclick="checkEx1()">Check answer</button>
+    <div id="ex1fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 2 — Identify the Text Type</h3>
+    <p>"Last night, a powerful storm struck the eastern coast, causing floods and power outages." — What type of text is this?</p>
+    <select id="ex2">
+      <option value="">Choose an answer</option>
+      <option>Informative</option>
+      <option>Argumentative</option>
+      <option>News</option>
+      <option>Description</option>
+    </select>
+    <button class="secondary" onclick="checkEx2()">Check answer</button>
+    <div id="ex2fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 3 — Identify the Text Type</h3>
+    <p>"The park is a peaceful place filled with colorful flowers and tall trees." — What type of text is this?</p>
+    <select id="ex3">
+      <option value="">Choose an answer</option>
+      <option>Informative</option>
+      <option>Argumentative</option>
+      <option>News</option>
+      <option>Description</option>
+    </select>
+    <button class="secondary" onclick="checkEx3()">Check answer</button>
+    <div id="ex3fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 4 — Email Structure</h3>
+    <p>What is the correct order of an email?</p>
+    <select id="ex4">
+      <option value="">Choose an answer</option>
+      <option>Body → Greeting → Closing</option>
+      <option>Greeting → Body → Closing</option>
+      <option>Closing → Greeting → Body</option>
+    </select>
+    <button class="secondary" onclick="checkEx4()">Check answer</button>
+    <div id="ex4fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 5 — Choose the Correct Connector</h3>
+    <p>"School uniforms reduce economic differences. ____, they increase safety." — Which connector fits best?</p>
+    <select id="ex5">
+      <option value="">Choose an answer</option>
+      <option>However</option>
+      <option>Furthermore</option>
+      <option>On the other hand</option>
+    </select>
+    <button class="secondary" onclick="checkEx5()">Check answer</button>
+    <div id="ex5fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 6 — Write Your Own</h3>
+    <p>Write a short <strong>informative paragraph</strong> (3–4 sentences) about "The importance of recycling".</p>
+    <textarea id="ex6" placeholder="Start writing here..."></textarea>
+    <div class="word-count" id="ex6count">Word count: 0</div>
+    <button class="secondary" onclick="checkEx6()">Check answer</button>
+    <div id="ex6fb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== SELF-CHECK ========== -->
+<section class="card" id="selfcheck">
+  <h2>✅ 7. Self-check — Avaliação</h2>
+  <p>Use os critérios abaixo para avaliar seus próprios textos. Seja honesto(a) — isso ajuda a identificar o que melhorar.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Critério</th>
+          <th>Verificação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Clareza</strong></td>
+          <td>A mensagem é fácil de entender?</td>
+        </tr>
+        <tr>
+          <td><strong>Coerência</strong></td>
+          <td>As ideias seguem uma ordem lógica?</td>
+        </tr>
+        <tr>
+          <td><strong>Gramática Correta</strong></td>
+          <td>Há erros de conjugação ou estrutura?</td>
+        </tr>
+        <tr>
+          <td><strong>Vocabulário Adequado</strong></td>
+          <td>As palavras são específicas e corretas?</td>
+        </tr>
+        <tr>
+          <td><strong>Estrutura Textual Apropriada</strong></td>
+          <td>O formato está adequado ao tipo de texto?</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="self-assessment">
+    <h3>📋 Checklist de Autoavaliação</h3>
+    <ul class="checklist">
+      <li>Meu texto tem introdução, desenvolvimento e conclusão?</li>
+      <li>Usei conectivos para ligar as ideias?</li>
+      <li>Verifiquei a gramática e a ortografia?</li>
+      <li>O vocabulário está adequado ao tipo de texto?</li>
+      <li>O formato está correto (saudação, despedida, título, etc.)?</li>
+      <li>A mensagem é clara para o leitor?</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h3>📝 Quick Reflection</h3>
+    <p>Qual tipo de texto você achou mais fácil? E o mais difícil? O que você quer praticar mais?</p>
+    <textarea id="reflection" placeholder="Example: The easiest part was writing an informative paragraph. The most difficult part was the argumentative text because I need to use connectors correctly. I want to practice writing formal emails."></textarea>
+    <button class="secondary" onclick="saveReflection()">💾 Save Reflection</button>
+    <div id="reflectionFeedback" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== CHALLENGE ========== -->
+<section class="card" id="challenge">
+  <h2>🏆 8. Challenge — Write a Complete Text</h2>
+  <p>Escolha um dos temas abaixo e escreva um texto completo (80–120 palavras) usando o tipo textual indicado. Depois, revise com base nos critérios de avaliação.</p>
+
+  <div class="exercise">
+    <h3>🎲 Random Topic Generator</h3>
+    <button class="secondary" onclick="generateTopic()">🎲 Generate Topic</button>
+    <div id="topicDisplay" class="prompt-box" style="margin-top:12px;display:none;">
+      <div class="label">Your Topic</div>
+      <p id="topicText"></p>
+      <p id="topicType" style="font-weight:700;color:var(--secondary);"></p>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>✍️ Your Text</h3>
+    <textarea id="challengeText" placeholder="Start writing your text here..." style="min-height:200px;"></textarea>
+    <div class="word-count" id="challengeCount">Word count: 0</div>
+    <button class="secondary" onclick="submitChallenge()">✅ Submit</button>
+    <div id="challengeFeedback" class="feedback"></div>
+  </div>
+
+  <div class="writing-tip">
+    <strong>💡 Dica:</strong> Antes de entregar, releia seu texto e verifique: (1) clareza, (2) coerência, (3) gramática, (4) vocabulário, (5) estrutura. Se possível, leia em voz alta para perceber problemas de fluidez.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+  <span class="copyright">© English VClass • Edson D'Aguiar</span>
+  • WhatsApp ➡️ <a href="https://wa.me/5541991725009" target="_blank" rel="noopener">Contato</a>
+</footer>
+
+<script>
+/* ---------- AUDIO ---------- */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.audio-btn, .vocab-audio');
+  if (!btn) return;
+  e.stopPropagation();
+  const phrase = btn.dataset.phrase;
+  const accent = btn.dataset.accent || 'us';
+  if (!phrase) return;
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(phrase);
+  const langMap = { us: 'en-US', uk: 'en-GB' };
+  utterance.lang = langMap[accent] || 'en-US';
+  utterance.rate = 0.85;
+  utterance.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const found = voices.find(v => v.lang.startsWith(utterance.lang)) ||
+                  voices.find(v => v.lang.startsWith('en'));
+    if (found) utterance.voice = found;
+  }
+
+  btn.classList.add('playing');
+  utterance.onend = () => btn.classList.remove('playing');
+  utterance.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+});
+
+/* ---------- FEEDBACK HELPER ---------- */
+function setFeedback(el, correct, text){
+  el.className='feedback '+(correct?'correct':'wrong');
+  el.textContent=(correct?'🟢 ':'🔴 ')+text;
+}
+
+/* ---------- PROGRESS ---------- */
+const SECTIONS = ['objetivos','informative','argumentative','emails','letters','descriptions','exercises','selfcheck','challenge'];
+const sectionState = {};
+SECTIONS.forEach(s => sectionState[s] = false);
+
+function markSectionDone(id){
+  if (sectionState[id]) return;
+  sectionState[id] = true;
+  const link = document.querySelector('nav a[data-section="'+id+'"]');
+  if (link) link.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = SECTIONS.filter(s => sectionState[s]).length;
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct;
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      if (SECTIONS.includes(id)) markSectionDone(id);
+    }
+  });
+}, { threshold: 0.2 });
+SECTIONS.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+/* ---------- EXERCISES ---------- */
+function checkEx1(){
+  const v=document.getElementById('ex1').value;
+  setFeedback(document.getElementById('ex1fb'), v==='Argumentative', v==='Argumentative' ? 'Correct! The text defends a point of view ("should be mandatory").' : 'Try again — the text expresses an opinion and gives arguments.');
+  markSectionDone('exercises');
+}
+function checkEx2(){
+  const v=document.getElementById('ex2').value;
+  setFeedback(document.getElementById('ex2fb'), v==='News', v==='News' ? 'Correct! It reports an event that happened ("Last night...").' : 'Try again — it reports a recent event.');
+  markSectionDone('exercises');
+}
+function checkEx3(){
+  const v=document.getElementById('ex3').value;
+  setFeedback(document.getElementById('ex3fb'), v==='Description', v==='Description' ? 'Correct! It describes a place using adjectives.' : 'Try again — it describes what a place looks like.');
+  markSectionDone('exercises');
+}
+function checkEx4(){
+  const v=document.getElementById('ex4').value;
+  setFeedback(document.getElementById('ex4fb'), v==='Greeting → Body → Closing', v==='Greeting → Body → Closing' ? 'Correct! Greeting, body, closing.' : 'Try again — the correct order is Greeting → Body → Closing.');
+  markSectionDone('exercises');
+}
+function checkEx5(){
+  const v=document.getElementById('ex5').value;
+  setFeedback(document.getElementById('ex5fb'), v==='Furthermore', v==='Furthermore' ? 'Correct! "Furthermore" adds another supporting point.' : 'Try again — the sentence adds another argument, so "Furthermore" fits best.');
+  markSectionDone('exercises');
+}
+
+/* Word count for Exercise 6 */
+const ex6Textarea = document.getElementById('ex6');
+const ex6Count = document.getElementById('ex6count');
+if (ex6Textarea) {
+  ex6Textarea.addEventListener('input', () => {
+    const words = ex6Textarea.value.trim().split(/\s+/).filter(Boolean).length;
+    ex6Count.textContent = 'Word count: ' + words;
+  });
+}
+
+function checkEx6(){
+  const text = document.getElementById('ex6').value.trim();
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const fb = document.getElementById('ex6fb');
+  if (words < 20) {
+    setFeedback(fb, false, 'Seu texto está muito curto. Escreva pelo menos 3–4 frases (20+ palavras).');
+  } else if (!/\b(recycl|recycling|waste|environment|resources|pollution)\b/i.test(text)) {
+    setFeedback(fb, false, 'Seu texto precisa mencionar o tema "reciclagem" (recycling, waste, environment...).');
+  } else {
+    setFeedback(fb, true, 'Good job! Seu parágrafo informativo tem ' + words + ' palavras. Agora revise: clareza, coerência, gramática, vocabulário e estrutura.');
+    markSectionDone('exercises');
+  }
+}
+
+/* ---------- REFLECTION ---------- */
+function saveReflection(){
+  const text = document.getElementById('reflection').value.trim();
+  const fb = document.getElementById('reflectionFeedback');
+  if (text.length < 20) {
+    setFeedback(fb, false, 'Escreva pelo menos algumas frases sobre sua experiência.');
+  } else {
+    setFeedback(fb, true, 'Reflection saved! Good job thinking about your progress.');
+    markSectionDone('selfcheck');
+  }
+}
+
+/* ---------- CHALLENGE ---------- */
+const topics = [
+  { topic: "The importance of recycling", type: "Informative paragraph" },
+  { topic: "Should school uniforms be mandatory?", type: "Argumentative paragraph" },
+  { topic: "Write an email to a language school asking for information about courses.", type: "Formal email" },
+  { topic: "Write a letter to your city council requesting a new public library.", type: "Formal letter" },
+  { topic: "Write a short news report about a local event.", type: "News article" },
+  { topic: "Describe your favorite place in your city.", type: "Description" },
+  { topic: "The benefits of learning a second language", type: "Informative paragraph" },
+  { topic: "Should students use smartphones in class?", type: "Argumentative paragraph" },
+  { topic: "Write an application email for a volunteer position.", type: "Application email" },
+  { topic: "Describe a memorable meal you had.", type: "Description" }
+];
+
+function generateTopic(){
+  const randomIndex = Math.floor(Math.random() * topics.length);
+  const selected = topics[randomIndex];
+  document.getElementById('topicText').textContent = selected.topic;
+  document.getElementById('topicType').textContent = 'Text type: ' + selected.type;
+  document.getElementById('topicDisplay').style.display = 'block';
+}
+
+/* Word count for Challenge */
+const challengeTextarea = document.getElementById('challengeText');
+const challengeCount = document.getElementById('challengeCount');
+if (challengeTextarea) {
+  challengeTextarea.addEventListener('input', () => {
+    const words = challengeTextarea.value.trim().split(/\s+/).filter(Boolean).length;
+    challengeCount.textContent = 'Word count: ' + words;
+  });
+}
+
+function submitChallenge(){
+  const text = document.getElementById('challengeText').value.trim();
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const fb = document.getElementById('challengeFeedback');
+
+  if (words < 50) {
+    setFeedback(fb, false, 'Seu texto está muito curto. Escreva pelo menos 80–120 palavras.');
+  } else {
+    setFeedback(fb, true, 'Challenge complete! Você escreveu ' + words + ' palavras. Agora revise com os critérios de avaliação: clareza, coerência, gramática, vocabulário e estrutura.');
+    markSectionDone('challenge');
+  }
+}
+
+/* ---------- INITIAL PROGRESS ---------- */
+updateProgress();
+</script>
+
+</body>
+</html>
