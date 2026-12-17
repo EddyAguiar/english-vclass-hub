@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="English VClass — Word Order · Flashcards + Quiz">
+<title>English VClass • Word Order • Flashcards + Quiz</title>
+<style>
+:root{
+  --primary:#123c69;
+  --secondary:#1f7a8c;
+  --accent:#f4b942;
+  --light:#f4f7fb;
+  --dark:#17202a;
+  --muted:#667085;
+  --green:#16803c;
+  --green-bg:#eaf7ee;
+  --red:#c62828;
+  --red-bg:#fdecec;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(18,60,105,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:28px 16px 34px;
+}
+.header-inner{max-width:980px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95;font-size:1rem}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:10%;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid #e5e7eb;
+  overflow-x:auto;white-space:nowrap;
+}
+nav .nav-inner{max-width:980px;margin:auto;display:flex}
+nav a{
+  display:inline-block;padding:12px 14px;color:var(--primary);
+  text-decoration:none;font-weight:700;font-size:.9rem;
+}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+.card{
+  background:white;border-radius:var(--radius);padding:22px;
+  margin:18px 0;box-shadow:var(--shadow);
+}
+.card h2{color:var(--primary);margin-top:0;font-size:1.45rem}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800;
+}
+.goal-list{padding-left:20px}
+.goal-list li{margin:7px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px;border-bottom:1px solid #e8ebef;text-align:left}
+th{background:#eef4fa;color:var(--primary)}
+.example{
+  background:#f8fafc;border-left:5px solid var(--secondary);
+  padding:13px 15px;margin:12px 0;border-radius:8px;
+}
+.example-audio{
+  display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.audio-btn{
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:30px;padding:4px 12px;font-size:.75rem;
+  font-weight:700;color:var(--primary);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:white;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{
+  background:#fff8e7;border-left:5px solid var(--accent);
+  padding:14px;border-radius:8px;margin-top:14px;
+}
+.exercise{
+  border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:14px 0;
+}
+input[type="text"],textarea,select{
+  width:100%;padding:12px;border:1px solid #ccd5df;border-radius:10px;
+  font:inherit;background:white;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  border:0;border-radius:12px;padding:12px 17px;
+  background:var(--primary);color:white;font-weight:800;
+  cursor:pointer;font-size:1rem;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+.feedback{
+  margin-top:10px;padding:11px;border-radius:10px;font-weight:700;display:none;
+}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{
+  display:block;width:100%;text-align:left;margin:8px 0;
+  background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9;
+}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{
+  text-align:center;background:#eef4fa;border-radius:16px;padding:20px;
+  margin-top:20px;
+}
+.score strong{font-size:2.2rem;color:var(--primary)}
+.audio-box{
+  text-align:center;background:#f5f8fb;border-radius:15px;padding:20px;
+}
+#transcript{display:none;margin-top:15px}
+footer{
+  text-align:center;margin-top:40px;color:#777;
+}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
+
+/* Concept cards */
+.concept-card{
+  border:1px solid #e3e8ef;
+  border-radius:16px;
+  padding:18px;
+  margin:16px 0;
+  background:linear-gradient(135deg,#f8fafc,#ffffff);
+}
+.concept-header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;margin-bottom:10px;
+}
+.concept-title{font-weight:800;color:var(--primary);font-size:1.05rem;}
+.concept-level{
+  background:#e8f2fb;color:var(--primary);
+  padding:3px 10px;border-radius:999px;
+  font-size:.72rem;font-weight:800;letter-spacing:.5px;
+}
+.concept-question{
+  font-weight:700;color:var(--dark);margin:8px 0;
+}
+.concept-answer{
+  background:#f0f9ff;border-left:4px solid var(--primary);
+  padding:12px 14px;border-radius:8px;margin:10px 0;
+  color:#0c4a6e;
+}
+.concept-example{
+  background:#f8fafc;border-radius:8px;padding:10px 12px;
+  margin:8px 0;font-size:.92rem;
+}
+.concept-example strong{color:var(--primary);}
+.vocab-audio{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:20px;padding:3px 10px;margin:3px 4px 3px 0;
+  font-size:.78rem;font-weight:600;color:var(--primary);cursor:pointer;
+}
+.vocab-audio:hover{background:#d0d9e6;}
+
+/* Flashcards & Quiz */
+.app-container{
+  max-width:800px;width:100%;margin:0 auto 24px;
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:48px;
+  box-shadow:0 20px 40px rgba(0,20,40,.15),0 8px 20px rgba(0,0,0,.05);
+  padding:24px 20px 30px;
+  border:1px solid rgba(255,255,255,.5);
+}
+.level-badge{
+  background:#1e5f8e;color:white;font-size:.8rem;font-weight:600;
+  padding:4px 12px;border-radius:40px;letter-spacing:.3px;
+}
+.fc-card{
+  background:#fff;border-radius:32px;padding:24px 20px;
+  box-shadow:0 10px 30px -8px rgba(0,30,60,.2);
+  margin-bottom:24px;border:1px solid #d9e2ec;
+}
+.fc-card-title{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:1.3rem;font-weight:600;color:#0b2b4b;
+  margin-bottom:18px;flex-wrap:wrap;gap:10px;
+}
+.counter{
+  background:#eef4fb;color:#1e5f8e;padding:6px 16px;
+  border-radius:30px;font-size:.9rem;font-weight:600;
+}
+.flashcard{
+  background:#f9fcff;border-radius:24px;padding:28px 22px;
+  min-height:200px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  border:2px solid #cbdae9;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.02);
+}
+.flashcard-question{
+  font-size:1.5rem;font-weight:600;color:#0b2b4b;
+  line-height:1.4;margin-bottom:16px;word-break:break-word;
+}
+.flashcard-example{
+  font-size:1.15rem;color:#2d4f6e;font-weight:400;line-height:1.5;
+  background:#e3edf7;padding:14px 18px;border-radius:18px;
+  width:100%;max-width:550px;border-left:6px solid #1e5f8e;
+  text-align:left;
+}
+.flashcard-example strong{color:#0b2b4b;font-weight:700;}
+.flashcard-example .highlight{
+  background:#d9eaff;padding:2px 8px;border-radius:12px;
+  font-weight:600;color:#0a3e62;
+}
+.nav-buttons{
+  display:flex;justify-content:space-between;gap:12px;margin-top:22px;
+}
+.btn{
+  border:none;background:#fff;font-family:inherit;font-size:1.1rem;
+  font-weight:600;padding:14px 24px;border-radius:50px;
+  cursor:pointer;transition:all .15s ease;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;flex:1;border:1.5px solid #cbdae9;
+  color:#1e3f5e;box-shadow:0 2px 6px rgba(0,0,0,.02);
+}
+.btn:active{transform:scale(.97);background:#e6f0fa;}
+.btn-primary{
+  background:#1e5f8e;border-color:#1e5f8e;color:#fff;
+  box-shadow:0 8px 16px -6px rgba(30,95,142,.4);
+}
+.btn-primary:active{background:#154a6f;}
+.btn:disabled{opacity:.4;pointer-events:none;transform:none;}
+.quiz-section{
+  background:#fff;border-radius:32px;padding:24px 20px;
+  box-shadow:0 10px 30px -8px rgba(0,30,60,.15);
+  border:1px solid #d9e2ec;margin-bottom:24px;
+}
+.quiz-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:18px;flex-wrap:wrap;gap:10px;
+}
+.quiz-header h2{
+  font-size:1.4rem;font-weight:700;color:#0b2b4b;
+  display:flex;align-items:center;gap:8px;
+}
+.score-pill{
+  background:#1e5f8e;color:#fff;padding:6px 18px;
+  border-radius:40px;font-weight:600;font-size:1rem;
+}
+.quiz-question{
+  font-size:1.4rem;font-weight:600;color:#1e2b3c;
+  margin-bottom:20px;line-height:1.4;
+}
+.quiz-options{display:flex;flex-direction:column;gap:12px;margin-bottom:22px;}
+.quiz-option{
+  background:#f3f8fe;border:2px solid #cbdae9;border-radius:60px;
+  padding:16px 22px;font-size:1.2rem;font-weight:500;color:#1e3f5e;
+  cursor:pointer;transition:all .1s ease;text-align:left;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 2px 4px rgba(0,0,0,.02);line-height:1.4;
+  word-break:break-word;
+}
+.quiz-option:active{transform:scale(.99);}
+.quiz-option.correct{
+  background:#d4f0d4;border-color:#1e8b1e;color:#0a4a0a;
+  font-size:1.4rem;font-weight:700;padding:18px 24px;
+}
+.quiz-option.wrong{
+  background:#ffe0e0;border-color:#b81e1e;color:#7a0a0a;
+  font-size:1.4rem;font-weight:700;padding:18px 24px;
+}
+.quiz-option.correct::before{
+  content:"✓";font-size:1.8rem;color:#1e8b1e;margin-right:8px;
+}
+.quiz-option.wrong::before{
+  content:"✗";font-size:1.8rem;color:#b81e1e;margin-right:8px;
+}
+.quiz-option.disabled{pointer-events:none;opacity:.8;}
+.explanation-box{
+  background:#eef4fb;border-radius:20px;padding:20px 22px;
+  margin-top:18px;border-left:8px solid #1e5f8e;
+  font-size:1.1rem;line-height:1.5;color:#1e2b3c;
+}
+.explanation-box strong{color:#0b2b4b;font-weight:700;}
+.explanation-box .highlight{
+  background:#d9eaff;padding:2px 8px;border-radius:12px;
+  font-weight:600;color:#0a3e62;
+}
+.quiz-controls{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:20px;flex-wrap:wrap;gap:12px;
+}
+.score-summary{font-size:1.2rem;font-weight:600;color:#1e3f5e;}
+.score-summary span{color:#1e5f8e;font-size:1.6rem;font-weight:800;}
+.btn-restart{
+  background:#fff;border:2px solid #1e5f8e;color:#1e5f8e;
+  padding:12px 28px;border-radius:50px;font-weight:700;font-size:1.1rem;
+  cursor:pointer;transition:all .15s;display:inline-flex;
+  align-items:center;gap:8px;
+}
+.btn-restart:active{background:#e6f0fa;transform:scale(.96);}
+.btn-next{
+  background:#1e5f8e;border:2px solid #1e5f8e;color:#fff;
+  padding:12px 28px;border-radius:50px;font-weight:700;font-size:1.1rem;
+  cursor:pointer;transition:all .15s;display:inline-flex;
+  align-items:center;gap:8px;
+  box-shadow:0 8px 16px -6px rgba(30,95,142,.4);
+}
+.btn-next:active{background:#154a6f;transform:scale(.96);}
+.btn-next:disabled{opacity:.4;pointer-events:none;transform:none;}
+
+@media(max-width:600px){
+  header{padding-top:23px}
+  .card{padding:18px;margin:14px 0}
+  nav a{padding:11px 12px;font-size:.82rem}
+  button{width:100%;margin-top:5px}
+  .audio-btn{width:auto;margin-top:0}
+  .app-container{padding:16px 12px 22px;border-radius:32px;}
+  .flashcard-question{font-size:1.3rem;}
+  .flashcard-example{font-size:1rem;padding:12px 14px;}
+  .quiz-option{font-size:1.1rem;padding:14px 18px;}
+  .quiz-option.correct,.quiz-option.wrong{font-size:1.2rem;padding:16px 18px;}
+  .quiz-question{font-size:1.2rem;}
+  .btn{font-size:1rem;padding:12px 16px;}
+  .btn-next,.btn-restart{font-size:1rem;padding:10px 20px;}
+}
+@media(max-width:380px){
+  .btn{font-size:.9rem;padding:10px 12px;}
+  .quiz-option{font-size:1rem;padding:12px 14px;}
+  .btn-next,.btn-restart{font-size:.9rem;padding:8px 16px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">English VClass • Edson D'Aguiar</div>
+    <h1>Word Order — Flashcards & Quiz</h1>
+    <p>Sentence Structure · Questions · Negatives · Adverbs · Adjectives · Prepositions · Indirect Questions · Common Mistakes</p>
+    <div class="progress-wrap" aria-label="Progresso da aula"><div class="progress" id="globalProgress"></div></div>
+    <p class="small" style="color:white;margin-top:8px"><span id="progressLabel">0</span>% concluído • English Foundations • Módulo Word Order</p>
+  </div>
+</header>
+
+<nav aria-label="Navegação da aula">
+  <div class="nav-inner">
+    <a href="#objetivos" data-section="objetivos">Objetivos</a>
+    <a href="#flashcards" data-section="flashcards">Flashcards</a>
+    <a href="#summary" data-section="summary">Summary Table</a>
+    <a href="#structure" data-section="structure">Structure</a>
+    <a href="#questions" data-section="questions">Questions</a>
+    <a href="#negatives" data-section="negatives">Negatives</a>
+    <a href="#adverbs" data-section="adverbs">Adverbs</a>
+    <a href="#adjectives" data-section="adjectives">Adjectives</a>
+    <a href="#prepositions" data-section="prepositions">Prepositions</a>
+    <a href="#indirect" data-section="indirect">Indirect Questions</a>
+    <a href="#mistakes" data-section="mistakes">Mistakes</a>
+    <a href="#examples" data-section="examples">Examples</a>
+    <a href="#exercises" data-section="exercises">Exercises</a>
+    <a href="#listening" data-section="listening">Listening</a>
+    <a href="#quiz" data-section="quiz">Quiz</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========== OBJETIVOS ========== -->
+<section class="card" id="objetivos">
+  <span class="badge">A2–C1 • WORD ORDER</span>
+  <h2>🎯 Objetivos da aula</h2>
+  <p>Esta aula revisa a <strong>ordem das palavras em inglês</strong> e ajuda você a construir frases claras e corretas em diferentes contextos. Ao final, você deverá ser capaz de:</p>
+  <ul class="goal-list">
+    <li>Usar a ordem básica <strong>Sujeito + Verbo + Objeto (SVO)</strong> em frases afirmativas.</li>
+    <li>Formar <strong>perguntas</strong> com do/does, to be, modais e wh-words.</li>
+    <li>Construir <strong>frases negativas</strong> com not, never e auxiliares.</li>
+    <li>Posicionar corretamente <strong>advérbios de frequência e de modo</strong>.</li>
+    <li>Ordenar <strong>adjetivos</strong> antes do substantivo.</li>
+    <li>Colocar <strong>prepositional phrases</strong> de lugar e tempo no final da frase.</li>
+    <li>Formar <strong>perguntas indiretas</strong> com ordem afirmativa.</li>
+    <li>Evitar os <strong>erros mais comuns</strong> de ordem das palavras.</li>
+  </ul>
+  <div class="tip">
+    <strong>💡 Como usar esta aula:</strong> Comece pelos <strong>flashcards</strong> para revisar as regras. Depois, consulte a <strong>tabela-resumo</strong> e pratique com o <strong>quiz interativo</strong>. As opções do quiz são embaralhadas a cada tentativa, e cada resposta vem com explicação detalhada.
+  </div>
+</section>
+
+<!-- ========== FLASHCARDS ========== -->
+<section class="card" id="flashcards">
+  <h2>🗂️ Flashcards — Word Order</h2>
+  <p>Clique em <strong>Next</strong> para revisar cada regra de ordem das palavras: estrutura, perguntas, negativas, advérbios, adjetivos, preposições, perguntas indiretas e erros comuns.</p>
+
+  <div class="app-container" style="padding:0;background:transparent;box-shadow:none;border:none;">
+    <div class="fc-card" id="flashcardSection">
+      <div class="fc-card-title">
+        <span>📘 Flashcards · A2 → C1</span>
+        <span class="counter" id="cardCounter">1 / 20</span>
+      </div>
+
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-question" id="fcQuestion">Loading…</div>
+        <div class="flashcard-example" id="fcExample"></div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" id="prevCardBtn" aria-label="Previous card">◀ Previous</button>
+        <button class="btn btn-primary" id="nextCardBtn" aria-label="Next card">Next ▶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SUMMARY TABLE ========== -->
+<section class="card" id="summary">
+  <h2>📋 Summary Table — Word Order</h2>
+  <p>Use esta tabela como referência rápida. Clique nos botões de áudio para ouvir os exemplos.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Topic</th><th>Rule</th><th>Example</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Basic Structure</strong></td>
+          <td>Sujeito + Verbo + Objeto (SVO)</td>
+          <td>She drinks coffee.</td>
+        </tr>
+        <tr>
+          <td><strong>Place & Time</strong></td>
+          <td>SVO + Lugar + Tempo</td>
+          <td>I studied at home last night.</td>
+        </tr>
+        <tr>
+          <td><strong>Yes/No Questions</strong></td>
+          <td>Auxiliar + Sujeito + Verbo</td>
+          <td>Do you like pizza?</td>
+        </tr>
+        <tr>
+          <td><strong>Wh- Questions</strong></td>
+          <td>Wh- + Auxiliar + Sujeito + Verbo</td>
+          <td>Why are you sad?</td>
+        </tr>
+        <tr>
+          <td><strong>Negatives</strong></td>
+          <td>Sujeito + Auxiliar + not + Verbo</td>
+          <td>She is not coming.</td>
+        </tr>
+        <tr>
+          <td><strong>Frequency Adverbs</strong></td>
+          <td>Entre sujeito e verbo (depois de "to be")</td>
+          <td>She always drinks coffee.</td>
+        </tr>
+        <tr>
+          <td><strong>Manner Adverbs</strong></td>
+          <td>Depois do verbo/objeto</td>
+          <td>She wrote the letter carefully.</td>
+        </tr>
+        <tr>
+          <td><strong>Adjective Order</strong></td>
+          <td>Opinião → Tamanho → Idade → Cor → Origem → Material</td>
+          <td>A beautiful small old red car.</td>
+        </tr>
+        <tr>
+          <td><strong>Prepositional Phrases</strong></td>
+          <td>Geralmente no final da frase</td>
+          <td>The book is on the table.</td>
+        </tr>
+        <tr>
+          <td><strong>Indirect Questions</strong></td>
+          <td>Ordem afirmativa (Sujeito + Verbo)</td>
+          <td>I don't know where he is.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Memorize a ordem básica <strong>SVO</strong> e lembre-se: em inglês, o <strong>objeto nunca vem antes do verbo</strong>, e o <strong>adjetivo sempre vem antes do substantivo</strong>.
+  </div>
+</section>
+
+<!-- ========== STRUCTURE ========== -->
+<section class="card" id="structure">
+  <h2>🏗️ 1. Sentence Structure</h2>
+  <p>A ordem básica das palavras em inglês é <strong>Sujeito + Verbo + Objeto (SVO)</strong>. Essa ordem é fixa em frases afirmativas.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Basic Order</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Sujeito + Verbo + Objeto</strong><br>
+      <em>She drinks coffee.</em> (Ela bebe café.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>They play soccer. I like pizza. He reads books.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="She drinks coffee. They play soccer. I like pizza. He reads books." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="She drinks coffee. They play soccer. I like pizza. He reads books." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="subject" data-accent="us">🔊 subject → sujeito</span>
+      <span class="vocab-audio" data-phrase="verb" data-accent="us">🔊 verb → verbo</span>
+      <span class="vocab-audio" data-phrase="object" data-accent="us">🔊 object → objeto</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">📍 Place and Time</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Sujeito + Verbo + Objeto + Lugar + Tempo</strong><br>
+      <em>I studied at home last night.</em> (Eu estudei em casa ontem à noite.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>She works in London every day. They arrived at the airport at 7 PM.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="I studied at home last night. She works in London every day. They arrived at the airport at 7 PM." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="I studied at home last night. She works in London every day. They arrived at the airport at 7 PM." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">🎁 Direct and Indirect Objects</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Sujeito + Verbo + Objeto Indireto + Objeto Direto</strong><br>
+      <em>I gave her a gift.</em> (Eu dei um presente a ela.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>He told me a story. She sent us an email.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="I gave her a gift. He told me a story. She sent us an email." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="I gave her a gift. He told me a story. She sent us an email." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Com pronomes, a ordem muda: <strong>objeto direto + to/for + objeto indireto</strong> → <em>I gave it to her.</em>
+  </div>
+</section>
+
+<!-- ========== QUESTIONS ========== -->
+<section class="card" id="questions">
+  <h2>❓ 2. Questions</h2>
+  <p>Perguntas em inglês seguem uma ordem específica: <strong>Auxiliar + Sujeito + Verbo</strong>.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Yes/No Questions</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Do/Does/Did + Sujeito + Verbo base</strong><br>
+      <em>Do you like pizza?</em> (Você gosta de pizza?)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>Does she live here? Did they arrive?</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Do you like pizza? Does she live here? Did they arrive?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Do you like pizza? Does she live here? Did they arrive?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Wh- Questions</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Wh- + Auxiliar + Sujeito + Verbo</strong><br>
+      <em>Why are you sad?</em> (Por que você está triste?)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>Where do you live? When does she arrive?</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Why are you sad? Where do you live? When does she arrive?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Why are you sad? Where do you live? When does she arrive?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Questions with To Be</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>To be + Sujeito + Complemento</strong><br>
+      <em>Are you tired?</em> (Você está cansado?)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>Is she at home? Are they ready?</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Are you tired? Is she at home? Are they ready?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Are you tired? Is she at home? Are they ready?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Modal Questions</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Modal + Sujeito + Verbo base</strong><br>
+      <em>Can she go to school?</em> (Ela pode ir à escola?)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>Will he come to the party? Should they study more?</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Can she go to school? Will he come to the party? Should they study more?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Can she go to school? Will he come to the party? Should they study more?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Com <strong>does/did</strong>, o verbo principal fica na forma base (sem -s, sem -ed): <em>Does she like...?</em> (NOT "Does she likes...?").
+  </div>
+</section>
+
+<!-- ========== NEGATIVES ========== -->
+<section class="card" id="negatives">
+  <h2>🚫 3. Negatives</h2>
+  <p>Frases negativas em inglês seguem a ordem: <strong>Sujeito + Auxiliar + not + Verbo</strong>.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Negative with To Be</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Sujeito + to be + not + Complemento</strong><br>
+      <em>She is not coming.</em> (Ela não está vindo.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>He is not working. They are not ready.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="She is not coming. He is not working. They are not ready." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="She is not coming. He is not working. They are not ready." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Negative with Do/Does</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Sujeito + do/does + not + Verbo base</strong><br>
+      <em>She does not like coffee.</em> (Ela não gosta de café.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>They do not work on Sundays. He does not speak French.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="She does not like coffee. They do not work on Sundays. He does not speak French." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="She does not like coffee. They do not work on Sundays. He does not speak French." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Negative with Modals</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Modal + not + Verbo base</strong><br>
+      <em>She cannot go.</em> (Ela não pode ir.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>He will not come. They should not worry.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="She cannot go. He will not come. They should not worry." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="She cannot go. He will not come. They should not worry." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> <strong>Never</strong> já é negativo. Não use "don't" junto: <em>I never go there.</em> (NOT "I never don't go there.").
+  </div>
+</section>
+
+<!-- ========== ADVERBS ========== -->
+<section class="card" id="adverbs">
+  <h2>📘 4. Adverbs</h2>
+  <p>A posição dos advérbios em inglês depende do tipo: <strong>frequência</strong>, <strong>modo</strong>, <strong>tempo</strong> e <strong>lugar</strong>.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Frequency Adverbs</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Entre o sujeito e o verbo principal</strong> (exceto com "to be", onde vem depois)<br>
+      <em>She always drinks coffee.</em> (Ela sempre bebe café.)<br>
+      <em>He is always tired.</em> (Ele está sempre cansado.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>They often go to the gym. She never eats meat.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="She always drinks coffee. He is always tired. They often go to the gym. She never eats meat." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="She always drinks coffee. He is always tired. They often go to the gym. She never eats meat." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Manner Adverbs</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Depois do verbo ou do objeto</strong><br>
+      <em>She wrote the letter carefully.</em> (Ela escreveu a carta cuidadosamente.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>They painted the wall beautifully. He spoke to her politely.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="She wrote the letter carefully. They painted the wall beautifully. He spoke to her politely." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="She wrote the letter carefully. They painted the wall beautifully. He spoke to her politely." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Very vs Really</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Very + adjetivo / Really + verbo</strong><br>
+      <em>He really likes chocolate.</em> (Ele realmente gosta de chocolate.)<br>
+      <em>She is very nice.</em> (Ela é muito legal.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>I really enjoyed the movie. It is absolutely perfect.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="He really likes chocolate. She is very nice. I really enjoyed the movie. It is absolutely perfect." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="He really likes chocolate. She is very nice. I really enjoyed the movie. It is absolutely perfect." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Advérbios de <strong>frequência</strong> vêm antes do verbo principal; advérbios de <strong>modo</strong> vêm depois do verbo/objeto.
+  </div>
+</section>
+
+<!-- ========== ADJECTIVES ========== -->
+<section class="card" id="adjectives">
+  <h2>🎨 5. Adjectives</h2>
+  <p>Em inglês, os adjetivos vêm <strong>antes do substantivo</strong> e seguem uma ordem específica quando há vários.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Adjective before Noun</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Adjetivo + Substantivo</strong><br>
+      <em>The beautiful house is old.</em> (A casa bonita é velha.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>A red car is parked outside. She has a big dog.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="The beautiful house is old. A red car is parked outside. She has a big dog." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="The beautiful house is old. A red car is parked outside. She has a big dog." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Adjective Order</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Opinião → Tamanho → Idade → Forma → Cor → Origem → Material → Propósito → Substantivo</strong><br>
+      <em>A beautiful small old red car.</em> (Um carro pequeno, antigo e vermelho bonito.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>A lovely big old wooden house. A nice new Italian leather bag.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="A beautiful small old red car. A lovely big old wooden house. A nice new Italian leather bag." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="A beautiful small old red car. A lovely big old wooden house. A nice new Italian leather bag." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Adjective after Linking Verb</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Linking verb + Adjetivo</strong> (não advérbio)<br>
+      <em>The soup tastes delicious.</em> (A sopa está deliciosa.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>She looks beautiful. The music sounds great.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="The soup tastes delicious. She looks beautiful. The music sounds great." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="The soup tastes delicious. She looks beautiful. The music sounds great." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Com verbos de ligação (<em>taste, smell, look, feel, sound</em>), use <strong>adjetivo</strong>, não advérbio: <em>The soup tastes delicious</em> (NOT "deliciously").
+  </div>
+</section>
+
+<!-- ========== PREPOSITIONS ========== -->
+<section class="card" id="prepositions">
+  <h2>📍 6. Prepositions</h2>
+  <p>As <strong>prepositional phrases</strong> geralmente vêm no <strong>final da frase</strong>, após o verbo ou objeto.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Prepositional Phrase Position</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Geralmente no final da frase</strong><br>
+      <em>The book is on the table.</em> (O livro está na mesa.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>She lives in a small apartment. We met at the café yesterday.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="The book is on the table. She lives in a small apartment. We met at the café yesterday." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="The book is on the table. She lives in a small apartment. We met at the café yesterday." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Preposition at the End</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Em perguntas, a preposição geralmente fica no final</strong><br>
+      <em>Which country do you live in?</em> (Em qual país você mora?)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>Who are you waiting for? What are you looking at?</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Which country do you live in? Who are you waiting for? What are you looking at?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Which country do you live in? Who are you waiting for? What are you looking at?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Time and Place Prepositions</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>At + hora / On + dia / In + mês/ano/estação</strong><br>
+      <strong>In + espaço fechado / On + superfície / At + ponto específico</strong><br>
+      <em>I wake up at 7 a.m. We meet on Monday. She was born in 1990.</em>
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>The cat is in the box. The book is on the table. I am at the bus stop.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="I wake up at 7 a.m. We meet on Monday. She was born in 1990. The cat is in the box. The book is on the table. I am at the bus stop." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="I wake up at 7 a.m. We meet on Monday. She was born in 1990. The cat is in the box. The book is on the table. I am at the bus stop." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Lugar geralmente vem antes do tempo: <em>We met at the café yesterday.</em> (NOT "yesterday at the café").
+  </div>
+</section>
+
+<!-- ========== INDIRECT QUESTIONS ========== -->
+<section class="card" id="indirect">
+  <h2>💬 7. Indirect Questions</h2>
+  <p>Em <strong>perguntas indiretas</strong>, a ordem das palavras é <strong>afirmativa</strong>: Sujeito + Verbo.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Indirect Wh- Questions</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Wh- + Sujeito + Verbo</strong><br>
+      <em>I don't know where he is.</em> (Não sei onde ele está.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>Do you know where she lives? I wonder what time it is.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="I don't know where he is. Do you know where she lives? I wonder what time it is." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="I don't know where he is. Do you know where she lives? I wonder what time it is." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Indirect Yes/No Questions</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Use "if" ou "whether"</strong><br>
+      <em>I don't know if she likes pizza.</em> (Não sei se ela gosta de pizza.)
+    </div>
+    <div class="concept-example">
+      <strong>Examples:</strong> <em>Can you tell me whether he is coming? I wonder if it will rain.</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="I don't know if she likes pizza. Can you tell me whether he is coming? I wonder if it will rain." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="I don't know if she likes pizza. Can you tell me whether he is coming? I wonder if it will rain." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Em perguntas indiretas, <strong>não inverta</strong> sujeito e verbo: <em>I don't know where he is</em> (NOT "where is he").
+  </div>
+</section>
+
+<!-- ========== MISTAKES ========== -->
+<section class="card" id="mistakes">
+  <h2>❌ 8. Common Mistakes</h2>
+  <p>Estes são os erros de ordem das palavras mais comuns entre estudantes de inglês.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">❌ Object before Verb</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      ❌ <em>She a cake baked.</em><br>
+      ✅ <em>She baked a cake.</em> (Ela assou um bolo.)
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">❌ Adverb in Wrong Place</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      ❌ <em>He quickly runs every day.</em><br>
+      ✅ <em>He runs quickly every day.</em> (Ele corre rapidamente todos os dias.)
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">❌ Inversion without Question</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      ❌ <em>Goes she to school every day.</em><br>
+      ✅ <em>She goes to school every day.</em> (Ela vai à escola todos os dias.)
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">❌ Adjective after Noun</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      ❌ <em>The house beautiful is old.</em><br>
+      ✅ <em>The beautiful house is old.</em> (A casa bonita é velha.)
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">❌ Negative Order</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      ❌ <em>She not is coming.</em><br>
+      ✅ <em>She is not coming.</em> (Ela não está vindo.)
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">❌ Duplicated Subject</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      ❌ <em>My brother he studies medicine.</em><br>
+      ✅ <em>My brother studies medicine.</em> (Meu irmão estuda medicina.)
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">❌ Time Word + Verb Tense</span>
+      <span class="concept-level">B1</span>
+    </div>
+    <div class="concept-answer">
+      ❌ <em>Yesterday I go to the park.</em><br>
+      ✅ <em>Yesterday I went to the park.</em> (Ontem eu fui ao parque.)
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">❌ There is/are</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      ❌ <em>It has many people in the room.</em><br>
+      ✅ <em>There are many people in the room.</em> (Há muitas pessoas na sala.)
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Revise sempre a ordem <strong>SVO</strong> e lembre-se: em inglês, <strong>o sujeito vem antes do verbo</strong> e <strong>o adjetivo vem antes do substantivo</strong>.
+  </div>
+</section>
+
+<!-- ========== EXAMPLES ========== -->
+<section class="card" id="examples">
+  <h2>📝 9. Examples — Word Order in Context</h2>
+  <p>Veja como a ordem das palavras aparece em contexto real. Clique nos botões de áudio para ouvir os exemplos.</p>
+
+  <div class="example">
+    <div class="en"><strong>Daily Routine (SVO + Place + Time):</strong></div>
+    <div>
+      <strong>I wake up</strong> at 7 a.m. <strong>I take</strong> a shower and <strong>have</strong> breakfast. <strong>I work</strong> from 9 to 5. <strong>I usually go</strong> home at 6 p.m.
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="I wake up at 7 a.m. I take a shower and have breakfast. I work from 9 to 5. I usually go home at 6 p.m." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="I wake up at 7 a.m. I take a shower and have breakfast. I work from 9 to 5. I usually go home at 6 p.m." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>Questions (Auxiliar + Sujeito + Verbo):</strong></div>
+    <div>
+      <strong>Do you like</strong> pizza? <strong>Does she live</strong> here? <strong>Why are you</strong> sad? <strong>Can she go</strong> to school?
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Do you like pizza? Does she live here? Why are you sad? Can she go to school?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Do you like pizza? Does she live here? Why are you sad? Can she go to school?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>Negatives (Sujeito + Auxiliar + not + Verbo):</strong></div>
+    <div>
+      <strong>She is not coming.</strong> <strong>He does not like</strong> coffee. <strong>They cannot go.</strong> <strong>I never go</strong> there.
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="She is not coming. He does not like coffee. They cannot go. I never go there." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="She is not coming. He does not like coffee. They cannot go. I never go there." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>Adverbs (Frequency + Manner):</strong></div>
+    <div>
+      <strong>She always drinks</strong> coffee. <strong>He is always</strong> tired. <strong>She wrote</strong> the letter <strong>carefully</strong>. <strong>He runs</strong> <strong>quickly</strong> every day.
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="She always drinks coffee. He is always tired. She wrote the letter carefully. He runs quickly every day." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="She always drinks coffee. He is always tired. She wrote the letter carefully. He runs quickly every day." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>Adjectives (Order before Noun):</strong></div>
+    <div>
+      <strong>A beautiful small old red car.</strong> <strong>A lovely big old wooden house.</strong> <strong>A nice new Italian leather bag.</strong>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="A beautiful small old red car. A lovely big old wooden house. A nice new Italian leather bag." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="A beautiful small old red car. A lovely big old wooden house. A nice new Italian leather bag." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>Indirect Questions (Affirmative Order):</strong></div>
+    <div>
+      <strong>I don't know where he is.</strong> <strong>Do you know where she lives?</strong> <strong>I wonder what time it is.</strong>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="I don't know where he is. Do you know where she lives? I wonder what time it is." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="I don't know where he is. Do you know where she lives? I wonder what time it is." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXERCISES ========== -->
+<section class="card" id="exercises">
+  <h2>✏️ 10. Exercises</h2>
+
+  <div class="exercise">
+    <h3>Exercise 1 — Identify the Correct Order</h3>
+    <p>"She drinks coffee every morning." — What is the correct word order?</p>
+    <select id="ex1">
+      <option value="">Choose an answer</option>
+      <option>Subject + Verb + Object</option>
+      <option>Object + Verb + Subject</option>
+      <option>Verb + Subject + Object</option>
+      <option>Subject + Object + Verb</option>
+    </select>
+    <button class="secondary" onclick="checkEx1()">Check answer</button>
+    <div id="ex1fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 2 — Identify the Correct Order</h3>
+    <p>"Do you like pizza?" — What is the correct word order for questions?</p>
+    <select id="ex2">
+      <option value="">Choose an answer</option>
+      <option>Auxiliary + Subject + Verb</option>
+      <option>Subject + Auxiliary + Verb</option>
+      <option>Verb + Subject + Auxiliary</option>
+      <option>Subject + Verb + Auxiliary</option>
+    </select>
+    <button class="secondary" onclick="checkEx2()">Check answer</button>
+    <div id="ex2fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 3 — Identify the Correct Order</h3>
+    <p>"She always drinks coffee." — Where does the frequency adverb go?</p>
+    <select id="ex3">
+      <option value="">Choose an answer</option>
+      <option>Between the subject and the verb</option>
+      <option>At the end of the sentence</option>
+      <option>At the beginning of the sentence</option>
+      <option>After the object</option>
+    </select>
+    <button class="secondary" onclick="checkEx3()">Check answer</button>
+    <div id="ex3fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 4 — Identify the Correct Order</h3>
+    <p>"The beautiful house is old." — Where does the adjective go?</p>
+    <select id="ex4">
+      <option value="">Choose an answer</option>
+      <option>Before the noun</option>
+      <option>After the noun</option>
+      <option>After the verb</option>
+      <option>At the end of the sentence</option>
+    </select>
+    <button class="secondary" onclick="checkEx4()">Check answer</button>
+    <div id="ex4fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 5 — Identify the Correct Order</h3>
+    <p>"I don't know where he is." — What is the correct order for indirect questions?</p>
+    <select id="ex5">
+      <option value="">Choose an answer</option>
+      <option>Subject + Verb (affirmative order)</option>
+      <option>Verb + Subject (question order)</option>
+      <option>Auxiliary + Subject + Verb</option>
+      <option>Subject + Auxiliary + Verb</option>
+    </select>
+    <button class="secondary" onclick="checkEx5()">Check answer</button>
+    <div id="ex5fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 6 — Choose the Correct Sentence</h3>
+    <p>Which sentence has the correct word order?</p>
+    <select id="ex6">
+      <option value="">Choose an answer</option>
+      <option>She is not coming.</option>
+      <option>She not is coming.</option>
+      <option>Not she is coming.</option>
+      <option>She not coming is.</option>
+    </select>
+    <button class="secondary" onclick="checkEx6()">Check answer</button>
+    <div id="ex6fb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== LISTENING ========== -->
+<section class="card" id="listening">
+  <h2>🎧 11. Listening Practice — My Day</h2>
+  <p>Ouça o texto e responda às perguntas. Ele usa <strong>diferentes estruturas de ordem das palavras</strong> em contexto natural.</p>
+
+  <div class="audio-box">
+    <button onclick="speakListening()">🔊 Play Listening</button>
+    <button class="light" onclick="toggleTranscript()">📄 Show / Hide Transcript</button>
+    <div id="transcript" class="example">
+      <div class="en">
+        Hi, my name is Emma. Let me tell you about my day. <strong>I wake up</strong> at 7 a.m. and <strong>I take</strong> a shower. <strong>I have</strong> breakfast with my family. <strong>Do you know what time I start work?</strong> I start at 9 a.m. <strong>I usually work</strong> on my computer. <strong>Yesterday I went</strong> to the park. <strong>I don't know where my keys are.</strong> <strong>She is not coming</strong> to the meeting. <strong>Why are you sad?</strong> <strong>I always drink</strong> coffee in the morning. <strong>The beautiful house</strong> is old. <strong>The book is on the table.</strong> <strong>I don't know where he is.</strong> <strong>There are many people</strong> in the room. <strong>She runs quickly</strong> every day.
+      </div>
+      <div class="pt">
+        Olá, meu nome é Emma. Deixe-me contar sobre o meu dia. <strong>Eu acordo</strong> às 7h e <strong>tomo</strong> banho. <strong>Eu tomo</strong> café da manhã com minha família. <strong>Você sabe que horas eu começo a trabalhar?</strong> Eu começo às 9h. <strong>Eu geralmente trabalho</strong> no meu computador. <strong>Ontem eu fui</strong> ao parque. <strong>Eu não sei onde estão minhas chaves.</strong> <strong>Ela não está vindo</strong> para a reunião. <strong>Por que você está triste?</strong> <strong>Eu sempre bebo</strong> café de manhã. <strong>A casa bonita</strong> é velha. <strong>O livro está na mesa.</strong> <strong>Eu não sei onde ele está.</strong> <strong>Há muitas pessoas</strong> na sala. <strong>Ela corre rapidamente</strong> todos os dias.
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>Listening Questions</h3>
+    <p><strong>1.</strong> What time does Emma wake up?</p>
+    <select id="l1">
+      <option value="">Choose</option><option>6 a.m.</option><option>7 a.m.</option><option>8 a.m.</option>
+    </select>
+
+    <p><strong>2.</strong> Who does Emma have breakfast with?</p>
+    <select id="l2">
+      <option value="">Choose</option><option>Her colleagues</option><option>Her family</option><option>Her boss</option>
+    </select>
+
+    <p><strong>3.</strong> What time does Emma start work?</p>
+    <select id="l3">
+      <option value="">Choose</option><option>8 a.m.</option><option>9 a.m.</option><option>10 a.m.</option>
+    </select>
+
+    <p><strong>4.</strong> Where did Emma go yesterday?</p>
+    <select id="l4">
+      <option value="">Choose</option><option>To the gym</option><option>To the park</option><option>To the cinema</option>
+    </select>
+
+    <p><strong>5.</strong> What does Emma not know?</p>
+    <select id="l5">
+      <option value="">Choose</option><option>Where her keys are</option><option>What time it is</option><option>Where her phone is</option>
+    </select>
+
+    <p><strong>6.</strong> Is "She is not coming" correct?</p>
+    <select id="l6">
+      <option value="">Choose</option><option>Yes, it is correct</option><option>No, it should be "She not is coming"</option><option>No, it should be "Not she is coming"</option>
+    </select>
+
+    <p><strong>7.</strong> Which question has the correct word order?</p>
+    <select id="l7">
+      <option value="">Choose</option><option>Why are you sad?</option><option>Why you are sad?</option><option>Why sad you are?</option>
+    </select>
+
+    <p><strong>8.</strong> How often does Emma drink coffee?</p>
+    <select id="l8">
+      <option value="">Choose</option><option>Never</option><option>Sometimes</option><option>Always</option>
+    </select>
+
+    <p><strong>9.</strong> Which sentence has the correct adjective order?</p>
+    <select id="l9">
+      <option value="">Choose</option><option>The beautiful house is old.</option><option>The house beautiful is old.</option><option>Beautiful the house is old.</option>
+    </select>
+
+    <p><strong>10.</strong> Which sentence has the correct prepositional phrase position?</p>
+    <select id="l10">
+      <option value="">Choose</option><option>The book is on the table.</option><option>On the table the book is.</option><option>The book on the table is.</option>
+    </select>
+
+    <button class="secondary" onclick="checkListening()">Check Listening</button>
+    <div id="lfb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section class="card" id="quiz">
+  <h2>🎮 12. Interactive Quiz</h2>
+  <p>12 questões sobre word order. As opções são <strong>embaralhadas</strong> a cada tentativa. A resposta correta aparece em <strong>verde</strong> e a errada em <strong>vermelho</strong>, com explicação detalhada. Clique em <strong>Next Question</strong> para avançar.</p>
+
+  <div class="quiz-section" id="quizSection">
+    <div class="quiz-header">
+      <h2>🧠 Word Order Quiz</h2>
+      <div class="score-pill" id="scoreDisplay">0 / 0</div>
+    </div>
+
+    <div class="quiz-question" id="quizQuestion">Loading question…</div>
+    <div class="quiz-options" id="quizOptions"></div>
+
+    <div class="explanation-box hidden" id="explanationBox"></div>
+
+    <div class="quiz-controls">
+      <div class="score-summary" id="scoreSummary">
+        Score: <span id="scoreSpan">0</span> / <span id="totalSpan">0</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-next hidden" id="nextQuestionBtn">Next Question ▶</button>
+        <button class="btn-restart" id="restartQuizBtn">🔄 Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="score">
+    <div>YOUR SCORE</div>
+    <strong id="score">0 / 12</strong>
+    <p id="scoreMessage">Complete o quiz para ver seu resultado.</p>
+    <button class="light" onclick="restartQuiz()">🔄 Restart Quiz</button>
+  </div>
+</section>
+
+<!-- ========== CHALLENGE ========== -->
+<section class="card" id="challenge">
+  <h2>🏆 Lesson Challenge</h2>
+  <p>Complete as frases com a ordem correta das palavras. Depois, confira suas respostas.</p>
+
+  <div class="exercise">
+    <h3>Challenge 1 — Basic Structure</h3>
+    <p>Put in the correct order: "coffee / drinks / she"</p>
+    <input id="ch1" type="text" placeholder="Type the correct sentence">
+    <button class="secondary" onclick="checkChallenge(1)">Check answer</button>
+    <div id="ch1fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Challenge 2 — Questions</h3>
+    <p>Put in the correct order: "like / you / do / pizza"</p>
+    <input id="ch2" type="text" placeholder="Type the correct question">
+    <button class="secondary" onclick="checkChallenge(2)">Check answer</button>
+    <div id="ch2fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Challenge 3 — Negatives</h3>
+    <p>Put in the correct order: "not / is / coming / she"</p>
+    <input id="ch3" type="text" placeholder="Type the correct sentence">
+    <button class="secondary" onclick="checkChallenge(3)">Check answer</button>
+    <div id="ch3fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Challenge 4 — Frequency Adverb</h3>
+    <p>Put in the correct order: "always / drinks / she / coffee"</p>
+    <input id="ch4" type="text" placeholder="Type the correct sentence">
+    <button class="secondary" onclick="checkChallenge(4)">Check answer</button>
+    <div id="ch4fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Challenge 5 — Adjective Order</h3>
+    <p>Put in the correct order: "red / old / car / beautiful / small"</p>
+    <input id="ch5" type="text" placeholder="Type the correct phrase">
+    <button class="secondary" onclick="checkChallenge(5)">Check answer</button>
+    <div id="ch5fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Challenge 6 — Indirect Questions</h3>
+    <p>Put in the correct order: "where / I / know / he / don't / is"</p>
+    <input id="ch6" type="text" placeholder="Type the correct sentence">
+    <button class="secondary" onclick="checkChallenge(6)">Check answer</button>
+    <div id="ch6fb" class="feedback"></div>
+  </div>
+</section>
+
+</main>
+
+<footer style="text-align:center;margin-top:40px;color:#777;">
+  Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+  <span class="copyright">© English VClass • Edson D'Aguiar</span>
+  • WhatsApp ➡️<a href="https://wa.me/5541991725009" target="_blank">• VClass English •</a>
+</footer>
+
+<script>
+/* ---------- AUDIO ---------- */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.audio-btn, .vocab-audio');
+  if (!btn) return;
+  e.stopPropagation();
+  const phrase = btn.dataset.phrase;
+  const accent = btn.dataset.accent || 'us';
+  if (!phrase) return;
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(phrase);
+  const langMap = { us: 'en-US', uk: 'en-GB' };
+  utterance.lang = langMap[accent] || 'en-US';
+  utterance.rate = 0.85;
+  utterance.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const found = voices.find(v => v.lang.startsWith(utterance.lang)) ||
+                  voices.find(v => v.lang.startsWith('en'));
+    if (found) utterance.voice = found;
+  }
+
+  btn.classList.add('playing');
+  utterance.onend = () => btn.classList.remove('playing');
+  utterance.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+});
+
+/* ---------- FEEDBACK HELPER ---------- */
+function setFeedback(el, correct, text){
+  el.className='feedback '+(correct?'correct':'wrong');
+  el.textContent=(correct?'🟢 ':'🔴 ')+text;
+}
+
+/* ---------- PROGRESS ---------- */
+const SECTIONS = ['objetivos','flashcards','summary','structure','questions','negatives','adverbs','adjectives','prepositions','indirect','mistakes','examples','exercises','listening','quiz','challenge'];
+const sectionState = {};
+SECTIONS.forEach(s => sectionState[s] = false);
+
+function markSectionDone(id){
+  if (sectionState[id]) return;
+  sectionState[id] = true;
+  const link = document.querySelector('nav a[data-section="'+id+'"]');
+  if (link) link.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = SECTIONS.filter(s => sectionState[s]).length;
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct;
+}
+
+document.querySelectorAll('#exercises .exercise button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('exercises'));
+});
+document.querySelectorAll('#listening button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('listening'));
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      if (['objetivos','summary','structure','questions','negatives','adverbs','adjectives','prepositions','indirect','mistakes','examples'].includes(id)) markSectionDone(id);
+    }
+  });
+}, { threshold: 0.2 });
+['objetivos','summary','structure','questions','negatives','adverbs','adjectives','prepositions','indirect','mistakes','examples'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+/* ---------- EXERCISES ---------- */
+function checkEx1(){
+  const v=document.getElementById('ex1').value;
+  setFeedback(document.getElementById('ex1fb'), v==='Subject + Verb + Object', v==='Subject + Verb + Object' ? 'Correct! English uses the SVO order: She drinks coffee.' : 'Try again — the correct order is Subject + Verb + Object.');
+  markSectionDone('exercises');
+}
+function checkEx2(){
+  const v=document.getElementById('ex2').value;
+  setFeedback(document.getElementById('ex2fb'), v==='Auxiliary + Subject + Verb', v==='Auxiliary + Subject + Verb' ? 'Correct! Questions use: Do you like pizza?' : 'Try again — questions use Auxiliary + Subject + Verb.');
+  markSectionDone('exercises');
+}
+function checkEx3(){
+  const v=document.getElementById('ex3').value;
+  setFeedback(document.getElementById('ex3fb'), v==='Between the subject and the verb', v==='Between the subject and the verb' ? 'Correct! Frequency adverbs go between the subject and the verb: She always drinks coffee.' : 'Try again — frequency adverbs go between the subject and the verb.');
+  markSectionDone('exercises');
+}
+function checkEx4(){
+  const v=document.getElementById('ex4').value;
+  setFeedback(document.getElementById('ex4fb'), v==='Before the noun', v==='Before the noun' ? 'Correct! Adjectives go before the noun: The beautiful house is old.' : 'Try again — adjectives go before the noun.');
+  markSectionDone('exercises');
+}
+function checkEx5(){
+  const v=document.getElementById('ex5').value;
+  setFeedback(document.getElementById('ex5fb'), v==='Subject + Verb (affirmative order)', v==='Subject + Verb (affirmative order)' ? 'Correct! Indirect questions use affirmative order: I don\'t know where he is.' : 'Try again — indirect questions use affirmative order (Subject + Verb).');
+  markSectionDone('exercises');
+}
+function checkEx6(){
+  const v=document.getElementById('ex6').value;
+  setFeedback(document.getElementById('ex6fb'), v==='She is not coming.', v==='She is not coming.' ? 'Correct! The negative comes after the auxiliary: She is not coming.' : 'Try again — the correct sentence is "She is not coming."');
+  markSectionDone('exercises');
+}
+
+/* ---------- LISTENING ---------- */
+function speakListening(){
+  if(!('speechSynthesis' in window)){
+    alert('Seu navegador não oferece reprodução de voz neste momento.');
+    return;
+  }
+  const text="Hi, my name is Emma. Let me tell you about my day. I wake up at 7 a.m. and I take a shower. I have breakfast with my family. Do you know what time I start work? I start at 9 a.m. I usually work on my computer. Yesterday I went to the park. I don't know where my keys are. She is not coming to the meeting. Why are you sad? I always drink coffee in the morning. The beautiful house is old. The book is on the table. I don't know where he is. There are many people in the room. She runs quickly every day.";
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=.88;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  markSectionDone('listening');
+}
+function toggleTranscript(){
+  const t=document.getElementById('transcript');
+  t.style.display=t.style.display==='block'?'none':'block';
+  markSectionDone('listening');
+}
+function checkListening(){
+  let score=0;
+  if(document.getElementById('l1').value==='7 a.m.') score++;
+  if(document.getElementById('l2').value==='Her family') score++;
+  if(document.getElementById('l3').value==='9 a.m.') score++;
+  if(document.getElementById('l4').value==='To the park') score++;
+  if(document.getElementById('l5').value==='Where her keys are') score++;
+  if(document.getElementById('l6').value==='Yes, it is correct') score++;
+  if(document.getElementById('l7').value==='Why are you sad?') score++;
+  if(document.getElementById('l8').value==='Always') score++;
+  if(document.getElementById('l9').value==='The beautiful house is old.') score++;
+  if(document.getElementById('l10').value==='The book is on the table.') score++;
+  const ok=score===10;
+  const msg=ok?'Excellent! 10/10 correct.':'You got '+score+'/10. Review the transcript and try again.';
+  setFeedback(document.getElementById('lfb'), ok, msg);
+  markSectionDone('listening');
+}
+
+/* ============================================================
+   FLASHCARDS — Word Order
+   ============================================================ */
+const flashcards = [
+  {
+    level: 'A2',
+    question: 'Basic Sentence Order',
+    example: 'English uses <strong>Subject + Verb + Object (SVO)</strong>.<br><br>Example: <strong>"She drinks coffee."</strong><br><br>The object never comes before the verb.'
+  },
+  {
+    level: 'A2',
+    question: 'Place and Time',
+    example: 'Order: <strong>Subject + Verb + Object + Place + Time</strong>.<br><br>Example: <strong>"I studied at home last night."</strong><br><br>Place usually comes before time.'
+  },
+  {
+    level: 'A2',
+    question: 'Yes/No Questions',
+    example: 'Order: <strong>Auxiliary + Subject + Verb</strong>.<br><br>Example: <strong>"Do you like pizza?"</strong><br><br>Use do/does/did before the subject.'
+  },
+  {
+    level: 'A2–B1',
+    question: 'Wh- Questions',
+    example: 'Order: <strong>Wh- + Auxiliary + Subject + Verb</strong>.<br><br>Example: <strong>"Why are you sad?"</strong><br><br>Invert subject and auxiliary.'
+  },
+  {
+    level: 'A2',
+    question: 'Questions with To Be',
+    example: 'Order: <strong>To be + Subject + Complement</strong>.<br><br>Example: <strong>"Are you tired?"</strong><br><br>Invert subject and "to be".'
+  },
+  {
+    level: 'B1',
+    question: 'Modal Questions',
+    example: 'Order: <strong>Modal + Subject + Base Verb</strong>.<br><br>Example: <strong>"Can she go to school?"</strong><br><br>The main verb stays in the base form.'
+  },
+  {
+    level: 'A2',
+    question: 'Negative with To Be',
+    example: 'Order: <strong>Subject + to be + not + Complement</strong>.<br><br>Example: <strong>"She is not coming."</strong><br><br>"To be" comes before "not".'
+  },
+  {
+    level: 'A2–B1',
+    question: 'Negative with Do/Does',
+    example: 'Order: <strong>Subject + do/does + not + Base Verb</strong>.<br><br>Example: <strong>"She does not like coffee."</strong><br><br>The main verb stays in the base form.'
+  },
+  {
+    level: 'B1',
+    question: 'Negative with Modals',
+    example: 'Order: <strong>Modal + not + Base Verb</strong>.<br><br>Example: <strong>"She cannot go."</strong><br><br>No "to" after the modal.'
+  },
+  {
+    level: 'A2–B1',
+    question: 'Frequency Adverbs',
+    example: 'Position: <strong>between the subject and the verb</strong> (after "to be").<br><br>Example: <strong>"She always drinks coffee."</strong><br><strong>"He is always tired."</strong>'
+  },
+  {
+    level: 'B1',
+    question: 'Manner Adverbs',
+    example: 'Position: <strong>after the verb or object</strong>.<br><br>Example: <strong>"She wrote the letter carefully."</strong><br><br>Adverbs of manner describe how something happens.'
+  },
+  {
+    level: 'B1',
+    question: 'Very vs Really',
+    example: '<strong>Very + adjective</strong>: "She is very nice."<br><strong>Really + verb</strong>: "He really likes chocolate."<br><br>"Very" is not used directly with verbs.'
+  },
+  {
+    level: 'A2',
+    question: 'Adjective before Noun',
+    example: 'Order: <strong>Adjective + Noun</strong>.<br><br>Example: <strong>"The beautiful house is old."</strong><br><br>Adjectives come before the noun in English.'
+  },
+  {
+    level: 'B1–B2',
+    question: 'Adjective Order',
+    example: 'Order: <strong>Opinion → Size → Age → Shape → Color → Origin → Material → Purpose → Noun</strong>.<br><br>Example: <strong>"A beautiful small old red car."</strong>'
+  },
+  {
+    level: 'B1',
+    question: 'Adjective after Linking Verb',
+    example: 'Linking verb + <strong>adjective</strong> (not adverb).<br><br>Example: <strong>"The soup tastes delicious."</strong><br><br>Verbs: taste, smell, look, feel, sound.'
+  },
+  {
+    level: 'A2–B1',
+    question: 'Prepositional Phrase Position',
+    example: 'Prepositional phrases usually come <strong>at the end of the sentence</strong>.<br><br>Example: <strong>"The book is on the table."</strong><br><br>Place usually comes before time.'
+  },
+  {
+    level: 'B1',
+    question: 'Preposition at the End',
+    example: 'In questions, the preposition usually comes <strong>at the end</strong>.<br><br>Example: <strong>"Which country do you live in?"</strong><br><br>Also: "Who are you waiting for?"'
+  },
+  {
+    level: 'B1–B2',
+    question: 'Indirect Questions',
+    example: 'Indirect questions use <strong>affirmative order</strong> (Subject + Verb).<br><br>Example: <strong>"I don\'t know where he is."</strong><br><br>Do NOT invert: NOT "where is he".'
+  },
+  {
+    level: 'B1–B2',
+    question: 'Indirect Yes/No Questions',
+    example: 'Use <strong>"if" or "whether"</strong>.<br><br>Example: <strong>"I don\'t know if she likes pizza."</strong><br><br>No auxiliary inversion.'
+  },
+  {
+    level: 'A2–B1',
+    question: 'Common Mistakes',
+    example: '❌ "She a cake baked." → ✅ <strong>"She baked a cake."</strong><br>❌ "Goes she to school." → ✅ <strong>"She goes to school."</strong><br>❌ "The house beautiful." → ✅ <strong>"The beautiful house."</strong>'
+  }
+];
+
+let currentCardIndex = 0;
+const totalCards = flashcards.length;
+
+const fcQuestion = document.getElementById('fcQuestion');
+const fcExample = document.getElementById('fcExample');
+const cardCounter = document.getElementById('cardCounter');
+const prevBtn = document.getElementById('prevCardBtn');
+const nextBtn = document.getElementById('nextCardBtn');
+
+function renderCard() {
+  const card = flashcards[currentCardIndex];
+  fcQuestion.innerHTML = `<span style="font-size:0.8rem; background:#e0ecf9; padding:4px 10px; border-radius:30px; margin-right:8px;">${card.level}</span> ${card.question}`;
+  fcExample.innerHTML = card.example;
+  cardCounter.textContent = `${currentCardIndex + 1} / ${totalCards}`;
+  prevBtn.disabled = currentCardIndex === 0;
+  nextBtn.disabled = currentCardIndex === totalCards - 1;
+  markSectionDone('flashcards');
+}
+function nextCard() { if (currentCardIndex < totalCards - 1) { currentCardIndex++; renderCard(); } }
+function prevCard() { if (currentCardIndex > 0) { currentCardIndex--; renderCard(); } }
+
+prevBtn.addEventListener('click', prevCard);
+nextBtn.addEventListener('click', nextCard);
+
+/* ============================================================
+   QUIZ — Word Order
+   ============================================================ */
+const quizData = [
+  {
+    question: 'Which sentence has the correct word order?',
+    options: [
+      'She drinks coffee every morning.',
+      'Drinks she coffee every morning.',
+      'Coffee she drinks every morning.',
+      'She coffee drinks every morning.'
+    ],
+    correctIndex: 0,
+    explanation: 'English uses the <span class="highlight">Subject + Verb + Object (SVO)</span> order. Example: <strong>"She drinks coffee every morning."</strong>'
+  },
+  {
+    question: 'Which question has the correct word order?',
+    options: [
+      'Do you like pizza?',
+      'You do like pizza?',
+      'Like you do pizza?',
+      'Do like you pizza?'
+    ],
+    correctIndex: 0,
+    explanation: 'Yes/No questions use <span class="highlight">Auxiliary + Subject + Verb</span>. Example: <strong>"Do you like pizza?"</strong>'
+  },
+  {
+    question: 'Which sentence has the correct word order?',
+    options: [
+      'She is not coming.',
+      'She not is coming.',
+      'Not she is coming.',
+      'She not coming is.'
+    ],
+    correctIndex: 0,
+    explanation: 'Negative sentences use <span class="highlight">Subject + Auxiliary + not + Verb</span>. Example: <strong>"She is not coming."</strong>'
+  },
+  {
+    question: 'Where does the frequency adverb go? "She ___ drinks coffee."',
+    options: [
+      'always',
+      'drinks always',
+      'always drinks',
+      'drinks always coffee'
+    ],
+    correctIndex: 2,
+    explanation: 'Frequency adverbs go <span class="highlight">between the subject and the verb</span>. Example: <strong>"She always drinks coffee."</strong>'
+  },
+  {
+    question: 'Which sentence has the correct adjective order?',
+    options: [
+      'The beautiful house is old.',
+      'The house beautiful is old.',
+      'Beautiful the house is old.',
+      'The house is beautiful old.'
+    ],
+    correctIndex: 0,
+    explanation: 'Adjectives come <span class="highlight">before the noun</span>. Example: <strong>"The beautiful house is old."</strong>'
+  },
+  {
+    question: 'Which sentence has the correct adjective order?',
+    options: [
+      'A beautiful small old red car.',
+      'A red old small beautiful car.',
+      'A small beautiful red old car.',
+      'A old red small beautiful car.'
+    ],
+    correctIndex: 0,
+    explanation: 'Adjective order: <span class="highlight">Opinion → Size → Age → Color</span>. Example: <strong>"A beautiful small old red car."</strong>'
+  },
+  {
+    question: 'Which sentence has the correct prepositional phrase position?',
+    options: [
+      'The book is on the table.',
+      'On the table the book is.',
+      'The book on the table is.',
+      'Is the book on the table?'
+    ],
+    correctIndex: 0,
+    explanation: 'Prepositional phrases usually come <span class="highlight">at the end of the sentence</span>. Example: <strong>"The book is on the table."</strong>'
+  },
+  {
+    question: 'Which question has the correct word order?',
+    options: [
+      'Which country do you live in?',
+      'In which country you live?',
+      'Which country you live in?',
+      'Do which country you live in?'
+    ],
+    correctIndex: 0,
+    explanation: 'In questions, the preposition usually comes <span class="highlight">at the end</span>. Example: <strong>"Which country do you live in?"</strong>'
+  },
+  {
+    question: 'Which sentence has the correct word order for indirect questions?',
+    options: [
+      'I don\'t know where he is.',
+      'I don\'t know where is he.',
+      'I don\'t know he where is.',
+      'I don\'t know is he where.'
+    ],
+    correctIndex: 0,
+    explanation: 'Indirect questions use <span class="highlight">affirmative order</span> (Subject + Verb). Example: <strong>"I don\'t know where he is."</strong>'
+  },
+  {
+    question: 'Which sentence is INCORRECT?',
+    options: [
+      'She a cake baked.',
+      'She baked a cake.',
+      'He wrote a letter.',
+      'They built a house.'
+    ],
+    correctIndex: 0,
+    explanation: '<strong>"She a cake baked"</strong> is incorrect. The object never comes before the verb. Correct: <strong>"She baked a cake."</strong>'
+  },
+  {
+    question: 'Which sentence is INCORRECT?',
+    options: [
+      'My brother he studies medicine.',
+      'My brother studies medicine.',
+      'My sister works at a hospital.',
+      'My father teaches English.'
+    ],
+    correctIndex: 0,
+    explanation: '<strong>"My brother he studies medicine"</strong> is incorrect. Only one subject is needed. Correct: <strong>"My brother studies medicine."</strong>'
+  },
+  {
+    question: 'Which sentence is INCORRECT?',
+    options: [
+      'It has many people in the room.',
+      'There are many people in the room.',
+      'There is a book on the table.',
+      'There were many cars on the street.'
+    ],
+    correctIndex: 0,
+    explanation: '<strong>"It has many people in the room"</strong> is incorrect. English uses <span class="highlight">There is/are</span> for existence. Correct: <strong>"There are many people in the room."</strong>'
+  }
+];
+
+let currentQuizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let shuffledOptions = [];
+let correctOriginalIndex = -1;
+
+const quizQuestion = document.getElementById('quizQuestion');
+const quizOptions = document.getElementById('quizOptions');
+const explanationBox = document.getElementById('explanationBox');
+const scoreDisplay = document.getElementById('scoreDisplay');
+const scoreSpan = document.getElementById('scoreSpan');
+const totalSpan = document.getElementById('totalSpan');
+const restartBtn = document.getElementById('restartQuizBtn');
+const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function loadQuizQuestion() {
+  if (currentQuizIndex >= quizData.length) {
+    showFinalScore();
+    return;
+  }
+  const q = quizData[currentQuizIndex];
+  correctOriginalIndex = q.correctIndex;
+
+  const optionsWithIndex = q.options.map((text, idx) => ({ text, originalIndex: idx }));
+  shuffledOptions = shuffleArray(optionsWithIndex);
+
+  quizQuestion.textContent = q.question;
+  quizOptions.innerHTML = '';
+  shuffledOptions.forEach((opt, displayIdx) => {
+    const btn = document.createElement('div');
+    btn.classList.add('quiz-option');
+    btn.textContent = opt.text;
+    btn.dataset.originalIndex = opt.originalIndex;
+    btn.dataset.displayIndex = displayIdx;
+    btn.addEventListener('click', () => handleAnswerClick(opt.originalIndex, btn));
+    quizOptions.appendChild(btn);
+  });
+
+  explanationBox.classList.add('hidden');
+  explanationBox.innerHTML = '';
+  nextQuestionBtn.classList.add('hidden');
+  updateScoreDisplay();
+  quizAnswered = false;
+}
+
+function handleAnswerClick(selectedOriginalIndex, btnElement) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const q = quizData[currentQuizIndex];
+  const allOptions = document.querySelectorAll('.quiz-option');
+  allOptions.forEach(opt => opt.classList.add('disabled'));
+
+  allOptions.forEach(opt => {
+    const origIdx = parseInt(opt.dataset.originalIndex);
+    if (origIdx === correctOriginalIndex) {
+      opt.classList.add('correct');
+    } else if (origIdx === selectedOriginalIndex && selectedOriginalIndex !== correctOriginalIndex) {
+      opt.classList.add('wrong');
+    }
+  });
+
+  if (selectedOriginalIndex === correctOriginalIndex) {
+    quizScore++;
+  }
+
+  explanationBox.innerHTML = `<strong>📖 Explanation:</strong> ${q.explanation}`;
+  explanationBox.classList.remove('hidden');
+  updateScoreDisplay();
+
+  if (currentQuizIndex < quizData.length - 1) {
+    nextQuestionBtn.textContent = 'Next Question ▶';
+  } else {
+    nextQuestionBtn.textContent = 'See Results 🏁';
+  }
+  nextQuestionBtn.classList.remove('hidden');
+}
+
+function goToNextQuestion() {
+  if (currentQuizIndex < quizData.length - 1) {
+    currentQuizIndex++;
+    loadQuizQuestion();
+  } else {
+    showFinalScore();
+  }
+}
+
+function updateScoreDisplay() {
+  const answered = (currentQuizIndex < quizData.length) ? currentQuizIndex + (quizAnswered ? 1 : 0) : quizData.length;
+  const total = quizData.length;
+  scoreDisplay.textContent = `${quizScore} / ${answered}`;
+  scoreSpan.textContent = quizScore;
+  totalSpan.textContent = total;
+}
+
+function showFinalScore() {
+  quizQuestion.textContent = '🎉 Quiz completed!';
+  quizOptions.innerHTML = '';
+  const percentage = Math.round((quizScore / quizData.length) * 100);
+  explanationBox.innerHTML = `<strong>Your final score:</strong> ${quizScore} out of ${quizData.length} (${percentage}%)<br><br>${percentage >= 70 ? '🌟 Great job!' : '💪 Keep practicing!'}`;
+  explanationBox.classList.remove('hidden');
+  scoreDisplay.textContent = `${quizScore} / ${quizData.length}`;
+  scoreSpan.textContent = quizScore;
+  totalSpan.textContent = quizData.length;
+  quizAnswered = true;
+  nextQuestionBtn.classList.add('hidden');
+  markSectionDone('quiz');
+}
+
+function restartQuiz() {
+  currentQuizIndex = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  explanationBox.classList.add('hidden');
+  explanationBox.innerHTML = '';
+  loadQuizQuestion();
+}
+
+/* ---------- CHALLENGE ---------- */
+const challengeAnswers = {
+  1: ['she drinks coffee'],
+  2: ['do you like pizza'],
+  3: ['she is not coming'],
+  4: ['she always drinks coffee'],
+  5: ['a beautiful small old red car'],
+  6: ["i don't know where he is", 'i do not know where he is']
+};
+
+function checkChallenge(n){
+  const input = document.getElementById('ch' + n);
+  const fb = document.getElementById('ch' + n + 'fb');
+  const value = input.value.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+  const accepted = challengeAnswers[n];
+  const ok = accepted.some(a => value === a.toLowerCase() || value.includes(a.toLowerCase()));
+  if (ok) {
+    setFeedback(fb, true, 'Correct! "' + accepted[0] + '" is the right order.');
+    markSectionDone('challenge');
+  } else {
+    setFeedback(fb, false, 'Not quite. The correct order is: "' + accepted[0] + '".');
+  }
+}
+
+/* ---------- INIT ---------- */
+renderCard();
+loadQuizQuestion();
+updateProgress();
+
+restartBtn.addEventListener('click', restartQuiz);
+nextQuestionBtn.addEventListener('click', goToNextQuestion);
+</script>
+
+</body>
+</html>
