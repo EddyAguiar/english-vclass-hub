@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="English VClass — Wh-Questions & How · Flashcards + Quiz">
+<title>English VClass • Wh-Questions & How • Flashcards + Quiz</title>
+<style>
+:root{
+  --primary:#123c69;
+  --secondary:#1f7a8c;
+  --accent:#f4b942;
+  --light:#f4f7fb;
+  --dark:#17202a;
+  --muted:#667085;
+  --green:#16803c;
+  --green-bg:#eaf7ee;
+  --red:#c62828;
+  --red-bg:#fdecec;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(18,60,105,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:28px 16px 34px;
+}
+.header-inner{max-width:980px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95;font-size:1rem}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:10%;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid #e5e7eb;
+  overflow-x:auto;white-space:nowrap;
+}
+nav .nav-inner{max-width:980px;margin:auto;display:flex}
+nav a{
+  display:inline-block;padding:12px 14px;color:var(--primary);
+  text-decoration:none;font-weight:700;font-size:.9rem;
+}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+.card{
+  background:white;border-radius:var(--radius);padding:22px;
+  margin:18px 0;box-shadow:var(--shadow);
+}
+.card h2{color:var(--primary);margin-top:0;font-size:1.45rem}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800;
+}
+.goal-list{padding-left:20px}
+.goal-list li{margin:7px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px;border-bottom:1px solid #e8ebef;text-align:left}
+th{background:#eef4fa;color:var(--primary)}
+.example{
+  background:#f8fafc;border-left:5px solid var(--secondary);
+  padding:13px 15px;margin:12px 0;border-radius:8px;
+}
+.example-audio{
+  display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.audio-btn{
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:30px;padding:4px 12px;font-size:.75rem;
+  font-weight:700;color:var(--primary);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:white;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{
+  background:#fff8e7;border-left:5px solid var(--accent);
+  padding:14px;border-radius:8px;margin-top:14px;
+}
+.exercise{
+  border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:14px 0;
+}
+input[type="text"],textarea,select{
+  width:100%;padding:12px;border:1px solid #ccd5df;border-radius:10px;
+  font:inherit;background:white;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  border:0;border-radius:12px;padding:12px 17px;
+  background:var(--primary);color:white;font-weight:800;
+  cursor:pointer;font-size:1rem;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+.feedback{
+  margin-top:10px;padding:11px;border-radius:10px;font-weight:700;display:none;
+}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{
+  display:block;width:100%;text-align:left;margin:8px 0;
+  background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9;
+}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{
+  text-align:center;background:#eef4fa;border-radius:16px;padding:20px;
+  margin-top:20px;
+}
+.score strong{font-size:2.2rem;color:var(--primary)}
+.audio-box{
+  text-align:center;background:#f5f8fb;border-radius:15px;padding:20px;
+}
+#transcript{display:none;margin-top:15px}
+footer{
+  text-align:center;margin-top:40px;color:#777;
+}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
+
+/* Concept cards */
+.concept-card{
+  border:1px solid #e3e8ef;
+  border-radius:16px;
+  padding:18px;
+  margin:16px 0;
+  background:linear-gradient(135deg,#f8fafc,#ffffff);
+}
+.concept-header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;margin-bottom:10px;
+}
+.concept-title{font-weight:800;color:var(--primary);font-size:1.05rem;}
+.concept-level{
+  background:#e8f2fb;color:var(--primary);
+  padding:3px 10px;border-radius:999px;
+  font-size:.72rem;font-weight:800;letter-spacing:.5px;
+}
+.concept-question{
+  font-weight:700;color:var(--dark);margin:8px 0;
+}
+.concept-answer{
+  background:#f0f9ff;border-left:4px solid var(--primary);
+  padding:12px 14px;border-radius:8px;margin:10px 0;
+  color:#0c4a6e;
+}
+.concept-example{
+  background:#f8fafc;border-radius:8px;padding:10px 12px;
+  margin:8px 0;font-size:.92rem;
+}
+.concept-example strong{color:var(--primary);}
+.vocab-audio{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:20px;padding:3px 10px;margin:3px 4px 3px 0;
+  font-size:.78rem;font-weight:600;color:var(--primary);cursor:pointer;
+}
+.vocab-audio:hover{background:#d0d9e6;}
+
+/* Flashcards & Quiz */
+.app-container{
+  max-width:800px;width:100%;margin:0 auto 24px;
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:48px;
+  box-shadow:0 20px 40px rgba(0,20,40,.15),0 8px 20px rgba(0,0,0,.05);
+  padding:24px 20px 30px;
+  border:1px solid rgba(255,255,255,.5);
+}
+.level-badge{
+  background:#1e5f8e;color:white;font-size:.8rem;font-weight:600;
+  padding:4px 12px;border-radius:40px;letter-spacing:.3px;
+}
+.fc-card{
+  background:#fff;border-radius:32px;padding:24px 20px;
+  box-shadow:0 10px 30px -8px rgba(0,30,60,.2);
+  margin-bottom:24px;border:1px solid #d9e2ec;
+}
+.fc-card-title{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:1.3rem;font-weight:600;color:#0b2b4b;
+  margin-bottom:18px;flex-wrap:wrap;gap:10px;
+}
+.counter{
+  background:#eef4fb;color:#1e5f8e;padding:6px 16px;
+  border-radius:30px;font-size:.9rem;font-weight:600;
+}
+.flashcard{
+  background:#f9fcff;border-radius:24px;padding:28px 22px;
+  min-height:200px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  border:2px solid #cbdae9;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.02);
+}
+.flashcard-question{
+  font-size:1.5rem;font-weight:600;color:#0b2b4b;
+  line-height:1.4;margin-bottom:16px;word-break:break-word;
+}
+.flashcard-example{
+  font-size:1.15rem;color:#2d4f6e;font-weight:400;line-height:1.5;
+  background:#e3edf7;padding:14px 18px;border-radius:18px;
+  width:100%;max-width:550px;border-left:6px solid #1e5f8e;
+  text-align:left;
+}
+.flashcard-example strong{color:#0b2b4b;font-weight:700;}
+.flashcard-example .highlight{
+  background:#d9eaff;padding:2px 8px;border-radius:12px;
+  font-weight:600;color:#0a3e62;
+}
+.nav-buttons{
+  display:flex;justify-content:space-between;gap:12px;margin-top:22px;
+}
+.btn{
+  border:none;background:#fff;font-family:inherit;font-size:1.1rem;
+  font-weight:600;padding:14px 24px;border-radius:50px;
+  cursor:pointer;transition:all .15s ease;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;flex:1;border:1.5px solid #cbdae9;
+  color:#1e3f5e;box-shadow:0 2px 6px rgba(0,0,0,.02);
+}
+.btn:active{transform:scale(.97);background:#e6f0fa;}
+.btn-primary{
+  background:#1e5f8e;border-color:#1e5f8e;color:#fff;
+  box-shadow:0 8px 16px -6px rgba(30,95,142,.4);
+}
+.btn-primary:active{background:#154a6f;}
+.btn:disabled{opacity:.4;pointer-events:none;transform:none;}
+.quiz-section{
+  background:#fff;border-radius:32px;padding:24px 20px;
+  box-shadow:0 10px 30px -8px rgba(0,30,60,.15);
+  border:1px solid #d9e2ec;margin-bottom:24px;
+}
+.quiz-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:18px;flex-wrap:wrap;gap:10px;
+}
+.quiz-header h2{
+  font-size:1.4rem;font-weight:700;color:#0b2b4b;
+  display:flex;align-items:center;gap:8px;
+}
+.score-pill{
+  background:#1e5f8e;color:#fff;padding:6px 18px;
+  border-radius:40px;font-weight:600;font-size:1rem;
+}
+.quiz-question{
+  font-size:1.4rem;font-weight:600;color:#1e2b3c;
+  margin-bottom:20px;line-height:1.4;
+}
+.quiz-options{display:flex;flex-direction:column;gap:12px;margin-bottom:22px;}
+.quiz-option{
+  background:#f3f8fe;border:2px solid #cbdae9;border-radius:60px;
+  padding:16px 22px;font-size:1.2rem;font-weight:500;color:#1e3f5e;
+  cursor:pointer;transition:all .1s ease;text-align:left;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 2px 4px rgba(0,0,0,.02);line-height:1.4;
+  word-break:break-word;
+}
+.quiz-option:active{transform:scale(.99);}
+.quiz-option.correct{
+  background:#d4f0d4;border-color:#1e8b1e;color:#0a4a0a;
+  font-size:1.4rem;font-weight:700;padding:18px 24px;
+}
+.quiz-option.wrong{
+  background:#ffe0e0;border-color:#b81e1e;color:#7a0a0a;
+  font-size:1.4rem;font-weight:700;padding:18px 24px;
+}
+.quiz-option.correct::before{
+  content:"✓";font-size:1.8rem;color:#1e8b1e;margin-right:8px;
+}
+.quiz-option.wrong::before{
+  content:"✗";font-size:1.8rem;color:#b81e1e;margin-right:8px;
+}
+.quiz-option.disabled{pointer-events:none;opacity:.8;}
+.explanation-box{
+  background:#eef4fb;border-radius:20px;padding:20px 22px;
+  margin-top:18px;border-left:8px solid #1e5f8e;
+  font-size:1.1rem;line-height:1.5;color:#1e2b3c;
+}
+.explanation-box strong{color:#0b2b4b;font-weight:700;}
+.explanation-box .highlight{
+  background:#d9eaff;padding:2px 8px;border-radius:12px;
+  font-weight:600;color:#0a3e62;
+}
+.quiz-controls{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:20px;flex-wrap:wrap;gap:12px;
+}
+.score-summary{font-size:1.2rem;font-weight:600;color:#1e3f5e;}
+.score-summary span{color:#1e5f8e;font-size:1.6rem;font-weight:800;}
+.btn-restart{
+  background:#fff;border:2px solid #1e5f8e;color:#1e5f8e;
+  padding:12px 28px;border-radius:50px;font-weight:700;font-size:1.1rem;
+  cursor:pointer;transition:all .15s;display:inline-flex;
+  align-items:center;gap:8px;
+}
+.btn-restart:active{background:#e6f0fa;transform:scale(.96);}
+.btn-next{
+  background:#1e5f8e;border:2px solid #1e5f8e;color:#fff;
+  padding:12px 28px;border-radius:50px;font-weight:700;font-size:1.1rem;
+  cursor:pointer;transition:all .15s;display:inline-flex;
+  align-items:center;gap:8px;
+  box-shadow:0 8px 16px -6px rgba(30,95,142,.4);
+}
+.btn-next:active{background:#154a6f;transform:scale(.96);}
+.btn-next:disabled{opacity:.4;pointer-events:none;transform:none;}
+
+@media(max-width:600px){
+  header{padding-top:23px}
+  .card{padding:18px;margin:14px 0}
+  nav a{padding:11px 12px;font-size:.82rem}
+  button{width:100%;margin-top:5px}
+  .audio-btn{width:auto;margin-top:0}
+  .app-container{padding:16px 12px 22px;border-radius:32px;}
+  .flashcard-question{font-size:1.3rem;}
+  .flashcard-example{font-size:1rem;padding:12px 14px;}
+  .quiz-option{font-size:1.1rem;padding:14px 18px;}
+  .quiz-option.correct,.quiz-option.wrong{font-size:1.2rem;padding:16px 18px;}
+  .quiz-question{font-size:1.2rem;}
+  .btn{font-size:1rem;padding:12px 16px;}
+  .btn-next,.btn-restart{font-size:1rem;padding:10px 20px;}
+}
+@media(max-width:380px){
+  .btn{font-size:.9rem;padding:10px 12px;}
+  .quiz-option{font-size:1rem;padding:12px 14px;}
+  .btn-next,.btn-restart{font-size:.9rem;padding:8px 16px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">English VClass • Edson D'Aguiar</div>
+    <h1>Wh-Questions & How — Flashcards & Quiz</h1>
+    <p>Who · What · Where · When · Why · How · Which · Whose · Whom · Whatever / Whenever / Wherever</p>
+    <div class="progress-wrap" aria-label="Progresso da aula"><div class="progress" id="globalProgress"></div></div>
+    <p class="small" style="color:white;margin-top:8px"><span id="progressLabel">0</span>% concluído • English Foundations • Módulo Wh-Questions</p>
+  </div>
+</header>
+
+<nav aria-label="Navegação da aula">
+  <div class="nav-inner">
+    <a href="#objetivos" data-section="objetivos">Objetivos</a>
+    <a href="#flashcards" data-section="flashcards">Flashcards</a>
+    <a href="#summary" data-section="summary">Summary Table</a>
+    <a href="#who" data-section="who">Who</a>
+    <a href="#what" data-section="what">What</a>
+    <a href="#where" data-section="where">Where</a>
+    <a href="#when" data-section="when">When</a>
+    <a href="#why" data-section="why">Why</a>
+    <a href="#how" data-section="how">How</a>
+    <a href="#which" data-section="which">Which</a>
+    <a href="#whose" data-section="whose">Whose</a>
+    <a href="#whom" data-section="whom">Whom</a>
+    <a href="#compound" data-section="compound">Whatever / Whenever / Wherever</a>
+    <a href="#examples" data-section="examples">Examples</a>
+    <a href="#exercises" data-section="exercises">Exercises</a>
+    <a href="#listening" data-section="listening">Listening</a>
+    <a href="#quiz" data-section="quiz">Quiz</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ========== OBJETIVOS ========== -->
+<section class="card" id="objetivos">
+  <span class="badge">A2–C2 • WH-QUESTIONS & HOW</span>
+  <h2>🎯 Objetivos da aula</h2>
+  <p>Esta aula revisa as <strong>Wh-Questions</strong> e o <strong>How</strong> em inglês, além de formas compostas como <strong>whatever, whenever, wherever</strong>. Ao final, você deverá ser capaz de:</p>
+  <ul class="goal-list">
+    <li>Usar corretamente <strong>Who, What, Where, When, Why, How, Which, Whose, Whom</strong>.</li>
+    <li>Formar perguntas com a estrutura <strong>Wh- + Auxiliar + Sujeito + Verbo</strong>.</li>
+    <li>Reconhecer a exceção quando a Wh-word é o <strong>sujeito</strong> (sem auxiliar).</li>
+    <li>Usar <strong>How</strong> com adjetivos e advérbios: <em>How much, How many, How long, How far, How often</em>.</li>
+    <li>Fazer perguntas <strong>polidas</strong> em contextos formais.</li>
+    <li>Diferenciar <strong>What x Which</strong> e <strong>Who x Whom</strong>.</li>
+    <li>Usar <strong>whatever, whenever, wherever</strong> em contextos de indefinição.</li>
+    <li>Evitar os erros mais comuns em perguntas (ex.: "Where you went?").</li>
+  </ul>
+  <div class="tip">
+    <strong>💡 Como usar esta aula:</strong> Comece pelos <strong>flashcards</strong> para revisar cada question word. Depois, consulte a <strong>tabela-resumo</strong> e pratique com o <strong>quiz interativo</strong>. As opções do quiz são embaralhadas a cada tentativa, e cada resposta vem com explicação detalhada.
+  </div>
+</section>
+
+<!-- ========== FLASHCARDS ========== -->
+<section class="card" id="flashcards">
+  <h2>🗂️ Flashcards — Wh-Questions & How</h2>
+  <p>Clique em <strong>Next</strong> para revisar cada question word: uso, estrutura e exemplos.</p>
+
+  <div class="app-container" style="padding:0;background:transparent;box-shadow:none;border:none;">
+    <div class="fc-card" id="flashcardSection">
+      <div class="fc-card-title">
+        <span>📘 Flashcards · A2 → C2</span>
+        <span class="counter" id="cardCounter">1 / 10</span>
+      </div>
+
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-question" id="fcQuestion">Loading…</div>
+        <div class="flashcard-example" id="fcExample"></div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" id="prevCardBtn" aria-label="Previous card">◀ Previous</button>
+        <button class="btn btn-primary" id="nextCardBtn" aria-label="Next card">Next ▶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SUMMARY TABLE ========== -->
+<section class="card" id="summary">
+  <h2>📋 Summary Table — Wh-Questions & How</h2>
+  <p>Use esta tabela como referência rápida. Clique nos botões de áudio para ouvir os exemplos.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Question Word</th><th>Uses</th><th>Example</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Who</strong></td>
+          <td>Pessoa (sujeito ou objeto)</td>
+          <td>Who is your favorite teacher?</td>
+        </tr>
+        <tr>
+          <td><strong>What</strong></td>
+          <td>Coisas, objetos, ações, informações</td>
+          <td>What are you doing right now?</td>
+        </tr>
+        <tr>
+          <td><strong>Where</strong></td>
+          <td>Lugar, localização</td>
+          <td>Where do you live?</td>
+        </tr>
+        <tr>
+          <td><strong>When</strong></td>
+          <td>Tempo, data, momento</td>
+          <td>When does the train leave?</td>
+        </tr>
+        <tr>
+          <td><strong>Why</strong></td>
+          <td>Razão, explicação</td>
+          <td>Why are you late?</td>
+        </tr>
+        <tr>
+          <td><strong>How</strong></td>
+          <td>Maneira, modo, processo</td>
+          <td>How do you make pasta?</td>
+        </tr>
+        <tr>
+          <td><strong>Which</strong></td>
+          <td>Escolha entre opções limitadas</td>
+          <td>Which color do you prefer?</td>
+        </tr>
+        <tr>
+          <td><strong>Whose</strong></td>
+          <td>Posse, propriedade</td>
+          <td>Whose bag is this?</td>
+        </tr>
+        <tr>
+          <td><strong>Whom</strong></td>
+          <td>Objeto da ação (formal)</td>
+          <td>To whom should I address the letter?</td>
+        </tr>
+        <tr>
+          <td><strong>Whatever / Whenever / Wherever</strong></td>
+          <td>Indefinição: qualquer coisa / hora / lugar</td>
+          <td>Come whenever you want.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> A estrutura padrão é <strong>Wh- + Auxiliar + Sujeito + Verbo</strong>. Quando a Wh-word é o <strong>sujeito</strong>, NÃO se usa auxiliar: <em>Who called you?</em> (NOT "Who did call you?").
+  </div>
+</section>
+
+<!-- ========== WHO ========== -->
+<section class="card" id="who">
+  <h2>👤 1. WHO</h2>
+  <p><strong>WHO</strong> pergunta sobre uma <strong>pessoa</strong> ou <strong>pessoas</strong>. Usado para identificar alguém ou seu papel.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Structure</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Who + Auxiliar + Sujeito + Verbo principal?</strong><br>
+      <em>Who did you invite to the party?</em> (Quem você convidou para a festa?)
+    </div>
+    <div class="concept-example">
+      <strong>Exception:</strong> Quando "who" é o sujeito, NÃO se usa auxiliar.<br>
+      <em>Who called you yesterday?</em> (Quem te ligou ontem?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Who did you invite to the party? Who called you yesterday?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Who did you invite to the party? Who called you yesterday?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="person" data-accent="us">🔊 person → pessoa</span>
+      <span class="vocab-audio" data-phrase="subject" data-accent="us">🔊 subject → sujeito</span>
+      <span class="vocab-audio" data-phrase="object" data-accent="us">🔊 object → objeto</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Examples</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-example">
+      <em>Who is your favorite teacher?</em> (Quem é seu professor favorito?)<br>
+      <em>Who did you invite to the party?</em> (Quem você convidou para a festa?)<br>
+      <em>Who lives in that house?</em> (Quem mora naquela casa?)<br>
+      <em>Who called you yesterday?</em> (Quem te ligou ontem?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Who is your favorite teacher? Who did you invite to the party? Who lives in that house? Who called you yesterday?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Who is your favorite teacher? Who did you invite to the party? Who lives in that house? Who called you yesterday?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Quando "who" é o sujeito, não precisa de auxiliar: <em>Who called you?</em> (Quem te ligou?).
+  </div>
+</section>
+
+<!-- ========== WHAT ========== -->
+<section class="card" id="what">
+  <h2>💬 2. WHAT</h2>
+  <p><strong>WHAT</strong> pergunta sobre <strong>coisas, objetos, ações ou informações</strong>.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Structure</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>What + Auxiliar + Sujeito + Verbo principal?</strong><br>
+      <em>What are you doing right now?</em> (O que você está fazendo agora?)
+    </div>
+    <div class="concept-example">
+      <strong>With nouns:</strong> What color? What size? What time?<br>
+      <em>What time does the meeting start?</em> (Que horas começa a reunião?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="What are you doing right now? What time does the meeting start?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="What are you doing right now? What time does the meeting start?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="thing" data-accent="us">🔊 thing → coisa</span>
+      <span class="vocab-audio" data-phrase="action" data-accent="us">🔊 action → ação</span>
+      <span class="vocab-audio" data-phrase="information" data-accent="us">🔊 information → informação</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Examples</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-example">
+      <em>What is your favorite movie?</em> (Qual é seu filme favorito?)<br>
+      <em>What are you doing right now?</em> (O que você está fazendo agora?)<br>
+      <em>What time does the meeting start?</em> (Que horas começa a reunião?)<br>
+      <em>What did she say?</em> (O que ela disse?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="What is your favorite movie? What are you doing right now? What time does the meeting start? What did she say?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="What is your favorite movie? What are you doing right now? What time does the meeting start? What did she say?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> "What" pode ser usado com substantivos: <em>What color? What size? What time?</em>
+  </div>
+</section>
+
+<!-- ========== WHERE ========== -->
+<section class="card" id="where">
+  <h2>📍 3. WHERE</h2>
+  <p><strong>WHERE</strong> pergunta sobre um <strong>lugar</strong> ou <strong>localização</strong>.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Structure</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Where + Auxiliar + Sujeito + Verbo principal?</strong><br>
+      <em>Where do you live?</em> (Onde você mora?)
+    </div>
+    <div class="concept-example">
+      <strong>With to be:</strong> Where + to be + Sujeito?<br>
+      <em>Where is the nearest supermarket?</em> (Onde fica o supermercado mais próximo?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Where do you live? Where is the nearest supermarket?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Where do you live? Where is the nearest supermarket?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="place" data-accent="us">🔊 place → lugar</span>
+      <span class="vocab-audio" data-phrase="location" data-accent="us">🔊 location → localização</span>
+      <span class="vocab-audio" data-phrase="grow up" data-accent="us">🔊 grow up → crescer</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Examples</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-example">
+      <em>Where do you live?</em> (Onde você mora?)<br>
+      <em>Where is the nearest supermarket?</em> (Onde fica o supermercado mais próximo?)<br>
+      <em>Where did you grow up?</em> (Onde você cresceu?)<br>
+      <em>Where are my keys?</em> (Onde estão minhas chaves?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Where do you live? Where is the nearest supermarket? Where did you grow up? Where are my keys?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Where do you live? Where is the nearest supermarket? Where did you grow up? Where are my keys?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> "Where" é sempre sobre lugar. Para direções, use <em>How do I get to...?</em>
+  </div>
+</section>
+
+<!-- ========== WHEN ========== -->
+<section class="card" id="when">
+  <h2>⏰ 4. WHEN</h2>
+  <p><strong>WHEN</strong> pergunta sobre <strong>tempo, data ou momento</strong>.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Structure</span>
+      <span class="concept-level">A2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>When + Auxiliar + Sujeito + Verbo principal?</strong><br>
+      <em>When does the train leave?</em> (Quando o trem parte?)
+    </div>
+    <div class="concept-example">
+      <strong>With to be:</strong> When + to be + Sujeito?<br>
+      <em>When is the party?</em> (Quando é a festa?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="When does the train leave? When is the party?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="When does the train leave? When is the party?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="time" data-accent="us">🔊 time → tempo</span>
+      <span class="vocab-audio" data-phrase="date" data-accent="us">🔊 date → data</span>
+      <span class="vocab-audio" data-phrase="moment" data-accent="us">🔊 moment → momento</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Examples</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-example">
+      <em>When does the train leave?</em> (Quando o trem parte?)<br>
+      <em>When were you born?</em> (Quando você nasceu?)<br>
+      <em>When will you arrive?</em> (Quando você vai chegar?)<br>
+      <em>When is the party?</em> (Quando é a festa?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="When does the train leave? When were you born? When will you arrive? When is the party?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="When does the train leave? When were you born? When will you arrive? When is the party?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Para horas específicas, use <em>What time</em>: <em>What time is it?</em>
+  </div>
+</section>
+
+<!-- ========== WHY ========== -->
+<section class="card" id="why">
+  <h2>🤔 5. WHY</h2>
+  <p><strong>WHY</strong> pergunta por uma <strong>razão ou explicação</strong>.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Structure</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Why + Auxiliar + Sujeito + Verbo principal?</strong><br>
+      <em>Why are you late?</em> (Por que você está atrasado?)
+    </div>
+    <div class="concept-example">
+      <strong>Answer with "because":</strong> <em>Because I missed the bus.</em><br>
+      <strong>With to be:</strong> Why + to be + Sujeito? <em>Why is the sky blue?</em>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Why are you late? Why is the sky blue?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Why are you late? Why is the sky blue?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="reason" data-accent="us">🔊 reason → razão</span>
+      <span class="vocab-audio" data-phrase="because" data-accent="us">🔊 because → porque</span>
+      <span class="vocab-audio" data-phrase="explanation" data-accent="us">🔊 explanation → explicação</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Examples</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-example">
+      <em>Why are you late?</em> (Por que você está atrasado?)<br>
+      <em>Why did she leave?</em> (Por que ela foi embora?)<br>
+      <em>Why is the sky blue?</em> (Por que o céu é azul?)<br>
+      <em>Why do you study English?</em> (Por que você estuda inglês?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Why are you late? Why did she leave? Why is the sky blue? Why do you study English?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Why are you late? Why did she leave? Why is the sky blue? Why do you study English?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> "Why" pede uma justificativa. A resposta pode ser <em>Because...</em>
+  </div>
+</section>
+
+<!-- ========== HOW ========== -->
+<section class="card" id="how">
+  <h2>⚙️ 6. HOW</h2>
+  <p><strong>HOW</strong> pergunta sobre <strong>maneira, modo ou processo</strong>. Também usado com adjetivos e advérbios.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Structure</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>How + Auxiliar + Sujeito + Verbo principal?</strong><br>
+      <em>How do you make pasta?</em> (Como você faz massa?)
+    </div>
+    <div class="concept-example">
+      <strong>With to be:</strong> How + to be + Sujeito? <em>How old is your brother?</em><br>
+      <strong>Combinations:</strong> How much, How many, How long, How far, How often.
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="How do you make pasta? How old is your brother?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="How do you make pasta? How old is your brother?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="how much" data-accent="us">🔊 how much → quanto (incontável)</span>
+      <span class="vocab-audio" data-phrase="how many" data-accent="us">🔊 how many → quantos (contável)</span>
+      <span class="vocab-audio" data-phrase="how often" data-accent="us">🔊 how often → com que frequência</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Examples</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-example">
+      <em>How do you make pasta?</em> (Como você faz massa?)<br>
+      <em>How old is your brother?</em> (Quantos anos tem seu irmão?)<br>
+      <em>How often do you exercise?</em> (Com que frequência você se exercita?)<br>
+      <em>How much does this cost?</em> (Quanto custa isso?)<br>
+      <em>How far is the station?</em> (A que distância fica a estação?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="How do you make pasta? How old is your brother? How often do you exercise? How much does this cost? How far is the station?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="How do you make pasta? How old is your brother? How often do you exercise? How much does this cost? How far is the station?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> "How" se combina: <em>How much</em> (quantidade incontável), <em>How many</em> (contável), <em>How long</em> (duração), <em>How far</em> (distância), <em>How often</em> (frequência).
+  </div>
+</section>
+
+<!-- ========== WHICH ========== -->
+<section class="card" id="which">
+  <h2>🤷 7. WHICH</h2>
+  <p><strong>WHICH</strong> pergunta sobre uma <strong>escolha ou seleção entre opções limitadas</strong>.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Structure</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Which + (noun) + Auxiliar + Sujeito + Verbo principal?</strong><br>
+      <em>Which color do you prefer?</em> (Qual cor você prefere?)
+    </div>
+    <div class="concept-example">
+      <strong>With to be:</strong> Which + to be + Sujeito? <em>Which is your car?</em><br>
+      <strong>With noun:</strong> Which book did you buy?
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Which color do you prefer? Which is your car? Which book did you buy?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Which color do you prefer? Which is your car? Which book did you buy?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="choice" data-accent="us">🔊 choice → escolha</span>
+      <span class="vocab-audio" data-phrase="prefer" data-accent="us">🔊 prefer → preferir</span>
+      <span class="vocab-audio" data-phrase="option" data-accent="us">🔊 option → opção</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Examples</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-example">
+      <em>Which color do you prefer?</em> (Qual cor você prefere?)<br>
+      <em>Which is your car?</em> (Qual é o seu carro?)<br>
+      <em>Which book did you buy?</em> (Qual livro você comprou?)<br>
+      <em>Which of these is yours?</em> (Qual destes é seu?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Which color do you prefer? Which is your car? Which book did you buy? Which of these is yours?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Which color do you prefer? Which is your car? Which book did you buy? Which of these is yours?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> Use <strong>which</strong> para escolhas específicas e <strong>what</strong> para perguntas mais abertas.
+  </div>
+</section>
+
+<!-- ========== WHOSE ========== -->
+<section class="card" id="whose">
+  <h2>🧐 8. WHOSE</h2>
+  <p><strong>WHOSE</strong> pergunta sobre <strong>posse ou propriedade</strong> (de quem é algo).</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Structure</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Whose + noun + Auxiliar + Sujeito?</strong><br>
+      <em>Whose bag is this?</em> (De quem é esta bolsa?)
+    </div>
+    <div class="concept-example">
+      <strong>Always followed by a noun:</strong> Whose book? Whose car?<br>
+      <em>Whose keys are these?</em> (De quem são estas chaves?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Whose bag is this? Whose keys are these?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Whose bag is this? Whose keys are these?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="possession" data-accent="us">🔊 possession → posse</span>
+      <span class="vocab-audio" data-phrase="ownership" data-accent="us">🔊 ownership → propriedade</span>
+      <span class="vocab-audio" data-phrase="turn" data-accent="us">🔊 turn → vez</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Examples</span>
+      <span class="concept-level">A2–B1</span>
+    </div>
+    <div class="concept-example">
+      <em>Whose bag is this?</em> (De quem é esta bolsa?)<br>
+      <em>Whose keys are these?</em> (De quem são estas chaves?)<br>
+      <em>Whose turn is it?</em> (De quem é a vez?)<br>
+      <em>Whose idea was that?</em> (De quem foi aquela ideia?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Whose bag is this? Whose keys are these? Whose turn is it? Whose idea was that?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Whose bag is this? Whose keys are these? Whose turn is it? Whose idea was that?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> "Whose" NÃO é o mesmo que "who's" (who is / who has).
+  </div>
+</section>
+
+<!-- ========== WHOM ========== -->
+<section class="card" id="whom">
+  <h2>🧠 9. WHOM (formal)</h2>
+  <p><strong>WHOM</strong> é a forma formal de "who" quando se refere ao <strong>objeto</strong> da ação (não ao sujeito).</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Structure</span>
+      <span class="concept-level">B2–C1</span>
+    </div>
+    <div class="concept-answer">
+      <strong>Whom + Auxiliar + Sujeito + Verbo principal?</strong><br>
+      <em>Whom did you see?</em> (Quem você viu? — formal)
+    </div>
+    <div class="concept-example">
+      <strong>After prepositions:</strong> To whom, With whom, For whom.<br>
+      <em>To whom should I address the letter?</em> (A quem devo endereçar a carta?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Whom did you see? To whom should I address the letter?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Whom did you see? To whom should I address the letter?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="formal" data-accent="us">🔊 formal → formal</span>
+      <span class="vocab-audio" data-phrase="preposition" data-accent="us">🔊 preposition → preposição</span>
+      <span class="vocab-audio" data-phrase="address" data-accent="us">🔊 address → endereçar</span>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Examples</span>
+      <span class="concept-level">B2–C1</span>
+    </div>
+    <div class="concept-example">
+      <em>Whom did you see? (formal)</em> (Quem você viu? — formal)<br>
+      <em>To whom should I address the letter?</em> (A quem devo endereçar a carta?)<br>
+      <em>Whom are you going with? (formal)</em> (Com quem você vai? — formal)<br>
+      <em>With whom did you speak?</em> (Com quem você falou?)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Whom did you see? To whom should I address the letter? Whom are you going with? With whom did you speak?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Whom did you see? To whom should I address the letter? Whom are you going with? With whom did you speak?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> "Whom" é usado após preposições: <em>To whom, With whom, For whom</em>. Na fala informal, use "who".
+  </div>
+</section>
+
+<!-- ========== COMPOUND ========== -->
+<section class="card" id="compound">
+  <h2>🕵️ 10. Whatever / Whenever / Wherever</h2>
+  <p>Estas expressões indicam <strong>indefinição</strong> ou <strong>"qualquer"</strong>.</p>
+
+  <div class="concept-card">
+    <div class="concept-header">
+      <span class="concept-title">✅ Meanings</span>
+      <span class="concept-level">B1–B2</span>
+    </div>
+    <div class="concept-answer">
+      <strong>WHATEVER</strong> = qualquer coisa<br>
+      <strong>WHENEVER</strong> = sempre que / qualquer hora<br>
+      <strong>WHEREVER</strong> = onde quer que / qualquer lugar
+    </div>
+    <div class="concept-example">
+      <em>Whatever you say, I agree.</em> (O que quer que você diga, eu concordo.)<br>
+      <em>Come whenever you want.</em> (Venha quando quiser.)<br>
+      <em>Sit wherever you like.</em> (Sente-se onde quiser.)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Whatever you say, I agree. Come whenever you want. Sit wherever you like." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Whatever you say, I agree. Come whenever you want. Sit wherever you like." data-accent="uk">🇬🇧 UK</button>
+    </div>
+    <div class="rq-vocab" style="margin-top:12px;padding-top:10px;border-top:1px dashed #d0d9e6;font-size:.88rem;color:var(--muted);">
+      <strong style="color:var(--primary);">📚 Key Vocabulary:</strong>
+      <span class="vocab-audio" data-phrase="whatever" data-accent="us">🔊 whatever → qualquer coisa</span>
+      <span class="vocab-audio" data-phrase="whenever" data-accent="us">🔊 whenever → sempre que</span>
+      <span class="vocab-audio" data-phrase="wherever" data-accent="us">🔊 wherever → onde quer que</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Dica:</strong> "Whatever" também pode ser usado como interjeição: <em>"Whatever!"</em> = "Tanto faz!"
+  </div>
+</section>
+
+<!-- ========== EXAMPLES ========== -->
+<section class="card" id="examples">
+  <h2>📝 11. Examples — Wh-Questions in Context</h2>
+  <p>Veja como as Wh-Questions aparecem em contexto real. Clique nos botões de áudio para ouvir os exemplos.</p>
+
+  <div class="example">
+    <div class="en"><strong>At a Conversation:</strong></div>
+    <div>
+      <strong>Who</strong> is your favorite teacher? <strong>What</strong> are you doing right now? <strong>Where</strong> do you live? <strong>When</strong> does the train leave? <strong>Why</strong> are you late? <strong>How</strong> do you make pasta?
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Who is your favorite teacher? What are you doing right now? Where do you live? When does the train leave? Why are you late? How do you make pasta?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Who is your favorite teacher? What are you doing right now? Where do you live? When does the train leave? Why are you late? How do you make pasta?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>Asking for Information (Polite):</strong></div>
+    <div>
+      <strong>Could you tell me where the station is?</strong> <strong>Do you know who is in charge?</strong> <strong>Would you mind telling me why you chose this career?</strong> <strong>I was wondering if you could help me.</strong>
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Could you tell me where the station is? Do you know who is in charge? Would you mind telling me why you chose this career? I was wondering if you could help me." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Could you tell me where the station is? Do you know who is in charge? Would you mind telling me why you chose this career? I was wondering if you could help me." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>WHAT x WHICH:</strong></div>
+    <div>
+      <strong>What</strong> is your favorite movie? (open) vs. <strong>Which</strong> movie should we watch, this or that? (limited options)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="What is your favorite movie? Which movie should we watch, this or that?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="What is your favorite movie? Which movie should we watch, this or that?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en"><strong>WHO x WHOM:</strong></div>
+    <div>
+      <strong>Who</strong> lives here? (subject) vs. <strong>To whom</strong> did you give the book? (object, formal)
+    </div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="Who lives here? To whom did you give the book?" data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="Who lives here? To whom did you give the book?" data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXERCISES ========== -->
+<section class="card" id="exercises">
+  <h2>✏️ 12. Exercises</h2>
+
+  <div class="exercise">
+    <h3>Exercise 1 — Choose the Correct Question Word</h3>
+    <p>"______ is your best friend?" (pessoa)</p>
+    <select id="ex1">
+      <option value="">Choose an answer</option>
+      <option>Who</option>
+      <option>What</option>
+      <option>Where</option>
+      <option>When</option>
+    </select>
+    <button class="secondary" onclick="checkEx1()">Check answer</button>
+    <div id="ex1fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 2 — Choose the Correct Question Word</h3>
+    <p>"______ do you live?" (lugar)</p>
+    <select id="ex2">
+      <option value="">Choose an answer</option>
+      <option>Where</option>
+      <option>What</option>
+      <option>Why</option>
+      <option>How</option>
+    </select>
+    <button class="secondary" onclick="checkEx2()">Check answer</button>
+    <div id="ex2fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 3 — Choose the Correct Question Word</h3>
+    <p>"______ are you crying?" (razão)</p>
+    <select id="ex3">
+      <option value="">Choose an answer</option>
+      <option>Why</option>
+      <option>When</option>
+      <option>How</option>
+      <option>Who</option>
+    </select>
+    <button class="secondary" onclick="checkEx3()">Check answer</button>
+    <div id="ex3fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 4 — Choose the Correct Question Word</h3>
+    <p>"______ do you spell your name?" (modo)</p>
+    <select id="ex4">
+      <option value="">Choose an answer</option>
+      <option>How</option>
+      <option>What</option>
+      <option>Where</option>
+      <option>When</option>
+    </select>
+    <button class="secondary" onclick="checkEx4()">Check answer</button>
+    <div id="ex4fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 5 — Choose the Correct Question Word</h3>
+    <p>"______ bag is this?" (posse)</p>
+    <select id="ex5">
+      <option value="">Choose an answer</option>
+      <option>Whose</option>
+      <option>Who</option>
+      <option>Which</option>
+      <option>What</option>
+    </select>
+    <button class="secondary" onclick="checkEx5()">Check answer</button>
+    <div id="ex5fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 6 — Choose the Correct Question Word</h3>
+    <p>"______ do you prefer, pizza or pasta?" (escolha entre opções)</p>
+    <select id="ex6">
+      <option value="">Choose an answer</option>
+      <option>Which</option>
+      <option>What</option>
+      <option>Who</option>
+      <option>Whose</option>
+    </select>
+    <button class="secondary" onclick="checkEx6()">Check answer</button>
+    <div id="ex6fb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== LISTENING ========== -->
+<section class="card" id="listening">
+  <h2>🎧 13. Listening Practice — A Conversation</h2>
+  <p>Ouça o texto e responda às perguntas. Ele usa <strong>diferentes Wh-Questions</strong> em contexto natural.</p>
+
+  <div class="audio-box">
+    <button onclick="speakListening()">🔊 Play Listening</button>
+    <button class="light" onclick="toggleTranscript()">📄 Show / Hide Transcript</button>
+    <div id="transcript" class="example">
+      <div class="en">
+        Hi, my name is Emma. Let me tell you about my day. <strong>Who</strong> is my best friend? Her name is Sarah. <strong>What</strong> do I do? I am a teacher. <strong>Where</strong> do I live? I live in London. <strong>When</strong> do I wake up? I wake up at 7 a.m. <strong>Why</strong> do I study English? Because I love languages. <strong>How</strong> do I go to work? I go by bus. <strong>Which</strong> color do I prefer? I prefer blue. <strong>Whose</strong> bag is this? It's Sarah's bag. <strong>How often</strong> do I exercise? Three times a week. <strong>How far</strong> is the station? It's two kilometers away.
+      </div>
+      <div class="pt">
+        Olá, meu nome é Emma. Deixe-me contar sobre o meu dia. <strong>Quem</strong> é minha melhor amiga? O nome dela é Sarah. <strong>O que</strong> eu faço? Sou professora. <strong>Onde</strong> eu moro? Moro em Londres. <strong>Quando</strong> eu acordo? Acordo às 7h. <strong>Por que</strong> eu estudo inglês? Porque amo idiomas. <strong>Como</strong> eu vou ao trabalho? Vou de ônibus. <strong>Qual</strong> cor eu prefiro? Prefiro azul. <strong>De quem</strong> é esta bolsa? É a bolsa da Sarah. <strong>Com que frequência</strong> eu me exercito? Três vezes por semana. <strong>A que distância</strong> fica a estação? Fica a dois quilômetros.
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>Listening Questions</h3>
+    <p><strong>1.</strong> Who is Emma's best friend?</p>
+    <select id="l1">
+      <option value="">Choose</option><option>Sarah</option><option>Mary</option><option>Anna</option>
+    </select>
+
+    <p><strong>2.</strong> What does Emma do?</p>
+    <select id="l2">
+      <option value="">Choose</option><option>She is a doctor</option><option>She is a teacher</option><option>She is a student</option>
+    </select>
+
+    <p><strong>3.</strong> Where does Emma live?</p>
+    <select id="l3">
+      <option value="">Choose</option><option>In Paris</option><option>In London</option><option>In New York</option>
+    </select>
+
+    <p><strong>4.</strong> When does Emma wake up?</p>
+    <select id="l4">
+      <option value="">Choose</option><option>At 6 a.m.</option><option>At 7 a.m.</option><option>At 8 a.m.</option>
+    </select>
+
+    <p><strong>5.</strong> Why does Emma study English?</p>
+    <select id="l5">
+      <option value="">Choose</option><option>Because she loves languages</option><option>Because she needs it for work</option><option>Because her parents want her to</option>
+    </select>
+
+    <p><strong>6.</strong> How does Emma go to work?</p>
+    <select id="l6">
+      <option value="">Choose</option><option>By car</option><option>By bus</option><option>By train</option>
+    </select>
+
+    <p><strong>7.</strong> Which color does Emma prefer?</p>
+    <select id="l7">
+      <option value="">Choose</option><option>Red</option><option>Blue</option><option>Green</option>
+    </select>
+
+    <p><strong>8.</strong> Whose bag is it?</p>
+    <select id="l8">
+      <option value="">Choose</option><option>Emma's bag</option><option>Sarah's bag</option><option>Mary's bag</option>
+    </select>
+
+    <p><strong>9.</strong> How often does Emma exercise?</p>
+    <select id="l9">
+      <option value="">Choose</option><option>Once a week</option><option>Three times a week</option><option>Every day</option>
+    </select>
+
+    <p><strong>10.</strong> How far is the station?</p>
+    <select id="l10">
+      <option value="">Choose</option><option>One kilometer away</option><option>Two kilometers away</option><option>Three kilometers away</option>
+    </select>
+
+    <button class="secondary" onclick="checkListening()">Check Listening</button>
+    <div id="lfb" class="feedback"></div>
+  </div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section class="card" id="quiz">
+  <h2>🎮 14. Interactive Quiz</h2>
+  <p>12 questões sobre Wh-Questions e How. As opções são <strong>embaralhadas</strong> a cada tentativa. A resposta correta aparece em <strong>verde</strong> e a errada em <strong>vermelho</strong>, com explicação detalhada. Clique em <strong>Next Question</strong> para avançar.</p>
+
+  <div class="quiz-section" id="quizSection">
+    <div class="quiz-header">
+      <h2>🧠 Wh-Questions Quiz</h2>
+      <div class="score-pill" id="scoreDisplay">0 / 0</div>
+    </div>
+
+    <div class="quiz-question" id="quizQuestion">Loading question…</div>
+    <div class="quiz-options" id="quizOptions"></div>
+
+    <div class="explanation-box hidden" id="explanationBox"></div>
+
+    <div class="quiz-controls">
+      <div class="score-summary" id="scoreSummary">
+        Score: <span id="scoreSpan">0</span> / <span id="totalSpan">0</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-next hidden" id="nextQuestionBtn">Next Question ▶</button>
+        <button class="btn-restart" id="restartQuizBtn">🔄 Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="score">
+    <div>YOUR SCORE</div>
+    <strong id="score">0 / 12</strong>
+    <p id="scoreMessage">Complete o quiz para ver seu resultado.</p>
+    <button class="light" onclick="restartQuiz()">🔄 Restart Quiz</button>
+  </div>
+</section>
+
+<!-- ========== CHALLENGE ========== -->
+<section class="card" id="challenge">
+  <h2>🏆 Lesson Challenge</h2>
+  <p>Complete as frases com a Wh-question correta. Depois, confira suas respostas.</p>
+
+  <div class="exercise">
+    <h3>Challenge 1 — Who</h3>
+    <p>"______ is your favorite teacher?" (pessoa)</p>
+    <input id="ch1" type="text" placeholder="Type the question word">
+    <button class="secondary" onclick="checkChallenge(1)">Check answer</button>
+    <div id="ch1fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Challenge 2 — Where</h3>
+    <p>"______ do you live?" (lugar)</p>
+    <input id="ch2" type="text" placeholder="Type the question word">
+    <button class="secondary" onclick="checkChallenge(2)">Check answer</button>
+    <div id="ch2fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Challenge 3 — Why</h3>
+    <p>"______ are you late?" (razão)</p>
+    <input id="ch3" type="text" placeholder="Type the question word">
+    <button class="secondary" onclick="checkChallenge(3)">Check answer</button>
+    <div id="ch3fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Challenge 4 — How</h3>
+    <p>"______ do you make pasta?" (modo)</p>
+    <input id="ch4" type="text" placeholder="Type the question word">
+    <button class="secondary" onclick="checkChallenge(4)">Check answer</button>
+    <div id="ch4fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Challenge 5 — Whose</h3>
+    <p>"______ bag is this?" (posse)</p>
+    <input id="ch5" type="text" placeholder="Type the question word">
+    <button class="secondary" onclick="checkChallenge(5)">Check answer</button>
+    <div id="ch5fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Challenge 6 — Which</h3>
+    <p>"______ do you prefer, pizza or pasta?" (escolha)</p>
+    <input id="ch6" type="text" placeholder="Type the question word">
+    <button class="secondary" onclick="checkChallenge(6)">Check answer</button>
+    <div id="ch6fb" class="feedback"></div>
+  </div>
+</section>
+
+</main>
+
+<footer style="text-align:center;margin-top:40px;color:#777;">
+  Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+  <span class="copyright">© English VClass • Edson D'Aguiar</span>
+  • WhatsApp ➡️<a href="https://wa.me/5541991725009" target="_blank">• VClass English •</a>
+</footer>
+
+<script>
+/* ---------- AUDIO ---------- */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.audio-btn, .vocab-audio');
+  if (!btn) return;
+  e.stopPropagation();
+  const phrase = btn.dataset.phrase;
+  const accent = btn.dataset.accent || 'us';
+  if (!phrase) return;
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(phrase);
+  const langMap = { us: 'en-US', uk: 'en-GB' };
+  utterance.lang = langMap[accent] || 'en-US';
+  utterance.rate = 0.85;
+  utterance.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const found = voices.find(v => v.lang.startsWith(utterance.lang)) ||
+                  voices.find(v => v.lang.startsWith('en'));
+    if (found) utterance.voice = found;
+  }
+
+  btn.classList.add('playing');
+  utterance.onend = () => btn.classList.remove('playing');
+  utterance.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+});
+
+/* ---------- FEEDBACK HELPER ---------- */
+function setFeedback(el, correct, text){
+  el.className='feedback '+(correct?'correct':'wrong');
+  el.textContent=(correct?'🟢 ':'🔴 ')+text;
+}
+
+/* ---------- PROGRESS ---------- */
+const SECTIONS = ['objetivos','flashcards','summary','who','what','where','when','why','how','which','whose','whom','compound','examples','exercises','listening','quiz','challenge'];
+const sectionState = {};
+SECTIONS.forEach(s => sectionState[s] = false);
+
+function markSectionDone(id){
+  if (sectionState[id]) return;
+  sectionState[id] = true;
+  const link = document.querySelector('nav a[data-section="'+id+'"]');
+  if (link) link.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = SECTIONS.filter(s => sectionState[s]).length;
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct;
+}
+
+document.querySelectorAll('#exercises .exercise button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('exercises'));
+});
+document.querySelectorAll('#listening button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('listening'));
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      if (['objetivos','summary','who','what','where','when','why','how','which','whose','whom','compound','examples'].includes(id)) markSectionDone(id);
+    }
+  });
+}, { threshold: 0.2 });
+['objetivos','summary','who','what','where','when','why','how','which','whose','whom','compound','examples'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+/* ---------- EXERCISES ---------- */
+function checkEx1(){
+  const v=document.getElementById('ex1').value;
+  setFeedback(document.getElementById('ex1fb'), v==='Who', v==='Who' ? 'Correct! "Who" asks about a person.' : 'Try again — for a person, use "Who".');
+  markSectionDone('exercises');
+}
+function checkEx2(){
+  const v=document.getElementById('ex2').value;
+  setFeedback(document.getElementById('ex2fb'), v==='Where', v==='Where' ? 'Correct! "Where" asks about a place.' : 'Try again — for a place, use "Where".');
+  markSectionDone('exercises');
+}
+function checkEx3(){
+  const v=document.getElementById('ex3').value;
+  setFeedback(document.getElementById('ex3fb'), v==='Why', v==='Why' ? 'Correct! "Why" asks for a reason.' : 'Try again — for a reason, use "Why".');
+  markSectionDone('exercises');
+}
+function checkEx4(){
+  const v=document.getElementById('ex4').value;
+  setFeedback(document.getElementById('ex4fb'), v==='How', v==='How' ? 'Correct! "How" asks about manner.' : 'Try again — for manner, use "How".');
+  markSectionDone('exercises');
+}
+function checkEx5(){
+  const v=document.getElementById('ex5').value;
+  setFeedback(document.getElementById('ex5fb'), v==='Whose', v==='Whose' ? 'Correct! "Whose" asks about possession.' : 'Try again — for possession, use "Whose".');
+  markSectionDone('exercises');
+}
+function checkEx6(){
+  const v=document.getElementById('ex6').value;
+  setFeedback(document.getElementById('ex6fb'), v==='Which', v==='Which' ? 'Correct! "Which" asks for a choice between limited options.' : 'Try again — for a choice between options, use "Which".');
+  markSectionDone('exercises');
+}
+
+/* ---------- LISTENING ---------- */
+function speakListening(){
+  if(!('speechSynthesis' in window)){
+    alert('Seu navegador não oferece reprodução de voz neste momento.');
+    return;
+  }
+  const text="Hi, my name is Emma. Let me tell you about my day. Who is my best friend? Her name is Sarah. What do I do? I am a teacher. Where do I live? I live in London. When do I wake up? I wake up at 7 a.m. Why do I study English? Because I love languages. How do I go to work? I go by bus. Which color do I prefer? I prefer blue. Whose bag is this? It's Sarah's bag. How often do I exercise? Three times a week. How far is the station? It's two kilometers away.";
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=.88;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  markSectionDone('listening');
+}
+function toggleTranscript(){
+  const t=document.getElementById('transcript');
+  t.style.display=t.style.display==='block'?'none':'block';
+  markSectionDone('listening');
+}
+function checkListening(){
+  let score=0;
+  if(document.getElementById('l1').value==='Sarah') score++;
+  if(document.getElementById('l2').value==='She is a teacher') score++;
+  if(document.getElementById('l3').value==='In London') score++;
+  if(document.getElementById('l4').value==='At 7 a.m.') score++;
+  if(document.getElementById('l5').value==='Because she loves languages') score++;
+  if(document.getElementById('l6').value==='By bus') score++;
+  if(document.getElementById('l7').value==='Blue') score++;
+  if(document.getElementById('l8').value==="Sarah's bag") score++;
+  if(document.getElementById('l9').value==='Three times a week') score++;
+  if(document.getElementById('l10').value==='Two kilometers away') score++;
+  const ok=score===10;
+  const msg=ok?'Excellent! 10/10 correct.':'You got '+score+'/10. Review the transcript and try again.';
+  setFeedback(document.getElementById('lfb'), ok, msg);
+  markSectionDone('listening');
+}
+
+/* ============================================================
+   FLASHCARDS — Wh-Questions & How
+   ============================================================ */
+const flashcards = [
+  {
+    level: 'A2',
+    question: 'WHO — What does it ask?',
+    example: '<strong>WHO</strong> asks about a <strong>person</strong> or <strong>people</strong>.<br><br>Structure: <span class="highlight">Who + Auxiliar + Sujeito + Verbo</span>?<br><br>Example: <strong>"Who did you invite to the party?"</strong><br><br>Exception: when "who" is the subject, no auxiliary: <strong>"Who called you yesterday?"</strong>'
+  },
+  {
+    level: 'A2',
+    question: 'WHAT — What does it ask?',
+    example: '<strong>WHAT</strong> asks about <strong>things, objects, actions, or information</strong>.<br><br>Structure: <span class="highlight">What + Auxiliar + Sujeito + Verbo</span>?<br><br>Example: <strong>"What are you doing right now?"</strong><br><br>With nouns: <strong>"What time does the meeting start?"</strong>'
+  },
+  {
+    level: 'A2',
+    question: 'WHERE — What does it ask?',
+    example: '<strong>WHERE</strong> asks about a <strong>place</strong> or <strong>location</strong>.<br><br>Structure: <span class="highlight">Where + Auxiliar + Sujeito + Verbo</span>?<br><br>Example: <strong>"Where do you live?"</strong><br><br>With to be: <strong>"Where is the nearest supermarket?"</strong>'
+  },
+  {
+    level: 'A2',
+    question: 'WHEN — What does it ask?',
+    example: '<strong>WHEN</strong> asks about <strong>time, date, or moment</strong>.<br><br>Structure: <span class="highlight">When + Auxiliar + Sujeito + Verbo</span>?<br><br>Example: <strong>"When does the train leave?"</strong><br><br>With to be: <strong>"When is the party?"</strong>'
+  },
+  {
+    level: 'A2–B1',
+    question: 'WHY — What does it ask?',
+    example: '<strong>WHY</strong> asks for a <strong>reason or explanation</strong>.<br><br>Structure: <span class="highlight">Why + Auxiliar + Sujeito + Verbo</span>?<br><br>Example: <strong>"Why are you late?"</strong><br><br>Answer with "because": <strong>"Because I missed the bus."</strong>'
+  },
+  {
+    level: 'A2–B1',
+    question: 'HOW — What does it ask?',
+    example: '<strong>HOW</strong> asks about <strong>manner, mode, or process</strong>.<br><br>Structure: <span class="highlight">How + Auxiliar + Sujeito + Verbo</span>?<br><br>Example: <strong>"How do you make pasta?"</strong><br><br>Combinations: <strong>How much, How many, How long, How far, How often</strong>.'
+  },
+  {
+    level: 'A2–B1',
+    question: 'WHICH — What does it ask?',
+    example: '<strong>WHICH</strong> asks about a <strong>choice or selection between limited options</strong>.<br><br>Structure: <span class="highlight">Which + (noun) + Auxiliar + Sujeito + Verbo</span>?<br><br>Example: <strong>"Which color do you prefer?"</strong><br><br>Use "which" for specific choices, "what" for open questions.'
+  },
+  {
+    level: 'A2–B1',
+    question: 'WHOSE — What does it ask?',
+    example: '<strong>WHOSE</strong> asks about <strong>possession or ownership</strong>.<br><br>Structure: <span class="highlight">Whose + noun + Auxiliar + Sujeito</span>?<br><br>Example: <strong>"Whose bag is this?"</strong><br><br>"Whose" is NOT the same as "who\'s" (who is / who has).'
+  },
+  {
+    level: 'B2–C1',
+    question: 'WHOM — What does it ask?',
+    example: '<strong>WHOM</strong> is the formal form of "who" when referring to the <strong>object</strong> of the action.<br><br>Structure: <span class="highlight">Whom + Auxiliar + Sujeito + Verbo</span>?<br><br>Example: <strong>"Whom did you see?"</strong><br><br>After prepositions: <strong>"To whom should I address the letter?"</strong>'
+  },
+  {
+    level: 'B1–B2',
+    question: 'Whatever / Whenever / Wherever',
+    example: '<strong>WHATEVER</strong> = anything<br><strong>WHENEVER</strong> = any time<br><strong>WHEREVER</strong> = anywhere<br><br>Examples: <strong>"Whatever you say, I agree."</strong><br><strong>"Come whenever you want."</strong><br><strong>"Sit wherever you like."</strong>'
+  }
+];
+
+let currentCardIndex = 0;
+const totalCards = flashcards.length;
+
+const fcQuestion = document.getElementById('fcQuestion');
+const fcExample = document.getElementById('fcExample');
+const cardCounter = document.getElementById('cardCounter');
+const prevBtn = document.getElementById('prevCardBtn');
+const nextBtn = document.getElementById('nextCardBtn');
+
+function renderCard() {
+  const card = flashcards[currentCardIndex];
+  fcQuestion.innerHTML = `<span style="font-size:0.8rem; background:#e0ecf9; padding:4px 10px; border-radius:30px; margin-right:8px;">${card.level}</span> ${card.question}`;
+  fcExample.innerHTML = card.example;
+  cardCounter.textContent = `${currentCardIndex + 1} / ${totalCards}`;
+  prevBtn.disabled = currentCardIndex === 0;
+  nextBtn.disabled = currentCardIndex === totalCards - 1;
+  markSectionDone('flashcards');
+}
+function nextCard() { if (currentCardIndex < totalCards - 1) { currentCardIndex++; renderCard(); } }
+function prevCard() { if (currentCardIndex > 0) { currentCardIndex--; renderCard(); } }
+
+prevBtn.addEventListener('click', prevCard);
+nextBtn.addEventListener('click', nextCard);
+
+/* ============================================================
+   QUIZ — Wh-Questions & How
+   ============================================================ */
+const quizData = [
+  {
+    question: 'Which question word asks about a person?',
+    options: ['Who', 'What', 'Where', 'When'],
+    correctIndex: 0,
+    explanation: '<span class="highlight">"Who"</span> asks about a person. Example: <strong>"Who is your favorite teacher?"</strong>'
+  },
+  {
+    question: 'Which question word asks about a place?',
+    options: ['Where', 'What', 'Why', 'How'],
+    correctIndex: 0,
+    explanation: '<span class="highlight">"Where"</span> asks about a place. Example: <strong>"Where do you live?"</strong>'
+  },
+  {
+    question: 'Which question word asks for a reason?',
+    options: ['Why', 'When', 'How', 'Who'],
+    correctIndex: 0,
+    explanation: '<span class="highlight">"Why"</span> asks for a reason. Example: <strong>"Why are you late?"</strong> Answer with <em>because</em>.'
+  },
+  {
+    question: 'Which question word asks about manner or process?',
+    options: ['How', 'What', 'Where', 'When'],
+    correctIndex: 0,
+    explanation: '<span class="highlight">"How"</span> asks about manner or process. Example: <strong>"How do you make pasta?"</strong>'
+  },
+  {
+    question: 'Which question word asks about possession?',
+    options: ['Whose', 'Who', 'Which', 'What'],
+    correctIndex: 0,
+    explanation: '<span class="highlight">"Whose"</span> asks about possession. Example: <strong>"Whose bag is this?"</strong>'
+  },
+  {
+    question: 'Which question word asks for a choice between limited options?',
+    options: ['Which', 'What', 'Who', 'Whose'],
+    correctIndex: 0,
+    explanation: '<span class="highlight">"Which"</span> asks for a choice between limited options. Example: <strong>"Which color do you prefer, red or blue?"</strong>'
+  },
+  {
+    question: 'What is the correct structure for Wh-Questions?',
+    options: [
+      'Wh- + Auxiliar + Sujeito + Verbo',
+      'Wh- + Sujeito + Auxiliar + Verbo',
+      'Auxiliar + Wh- + Sujeito + Verbo',
+      'Sujeito + Wh- + Auxiliar + Verbo'
+    ],
+    correctIndex: 0,
+    explanation: 'The standard structure is <span class="highlight">Wh- + Auxiliar + Sujeito + Verbo</span>. Example: <strong>"Where did you go?"</strong>'
+  },
+  {
+    question: 'What is wrong with "Where you went last night?"',
+    options: [
+      'Missing auxiliary "did"',
+      'Missing "to"',
+      'It is correct',
+      'Missing "the"'
+    ],
+    correctIndex: 0,
+    explanation: '<strong>"Where you went last night?"</strong> is missing the auxiliary <span class="highlight">"did"</span>. Correct: <strong>"Where did you go last night?"</strong>'
+  },
+  {
+    question: 'Which is the most polite way to ask for information?',
+    options: [
+      'Could you tell me where the station is?',
+      'Where is the station?',
+      'Station where?',
+      'Where station?'
+    ],
+    correctIndex: 0,
+    explanation: '<span class="highlight">"Could you tell me where the station is?"</span> is the most polite form. Note the affirmative order: <em>where the station IS</em>.'
+  },
+  {
+    question: 'What is the difference between "What" and "Which"?',
+    options: [
+      '"What" is open; "Which" is for limited options',
+      '"What" is for people; "Which" is for things',
+      '"What" is formal; "Which" is informal',
+      'They are the same'
+    ],
+    correctIndex: 0,
+    explanation: '<span class="highlight">"What"</span> is for open questions: <strong>"What is your favorite movie?"</strong> <span class="highlight">"Which"</span> is for limited options: <strong>"Which movie should we watch, this or that?"</strong>'
+  },
+  {
+    question: 'What is the difference between "Who" and "Whom"?',
+    options: [
+      '"Who" is for the subject; "Whom" is for the object (formal)',
+      '"Who" is for the object; "Whom" is for the subject',
+      '"Who" is informal; "Whom" is informal',
+      'They are the same'
+    ],
+    correctIndex: 0,
+    explanation: '<span class="highlight">"Who"</span> is used for the subject: <strong>"Who called you?"</strong> <span class="highlight">"Whom"</span> is used for the object (formal): <strong>"To whom did you give the book?"</strong>'
+  },
+  {
+    question: 'Which sentence correctly uses "How often"?',
+    options: [
+      'How often do you exercise?',
+      'How often you exercise?',
+      'How often exercise you?',
+      'How often does you exercise?'
+    ],
+    correctIndex: 0,
+    explanation: '<span class="highlight">"How often"</span> asks about frequency. Example: <strong>"How often do you exercise?"</strong>'
+  }
+];
+
+let currentQuizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let shuffledOptions = [];
+let correctOriginalIndex = -1;
+
+const quizQuestion = document.getElementById('quizQuestion');
+const quizOptions = document.getElementById('quizOptions');
+const explanationBox = document.getElementById('explanationBox');
+const scoreDisplay = document.getElementById('scoreDisplay');
+const scoreSpan = document.getElementById('scoreSpan');
+const totalSpan = document.getElementById('totalSpan');
+const restartBtn = document.getElementById('restartQuizBtn');
+const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function loadQuizQuestion() {
+  if (currentQuizIndex >= quizData.length) {
+    showFinalScore();
+    return;
+  }
+  const q = quizData[currentQuizIndex];
+  correctOriginalIndex = q.correctIndex;
+
+  const optionsWithIndex = q.options.map((text, idx) => ({ text, originalIndex: idx }));
+  shuffledOptions = shuffleArray(optionsWithIndex);
+
+  quizQuestion.textContent = q.question;
+  quizOptions.innerHTML = '';
+  shuffledOptions.forEach((opt, displayIdx) => {
+    const btn = document.createElement('div');
+    btn.classList.add('quiz-option');
+    btn.textContent = opt.text;
+    btn.dataset.originalIndex = opt.originalIndex;
+    btn.dataset.displayIndex = displayIdx;
+    btn.addEventListener('click', () => handleAnswerClick(opt.originalIndex, btn));
+    quizOptions.appendChild(btn);
+  });
+
+  explanationBox.classList.add('hidden');
+  explanationBox.innerHTML = '';
+  nextQuestionBtn.classList.add('hidden');
+  updateScoreDisplay();
+  quizAnswered = false;
+}
+
+function handleAnswerClick(selectedOriginalIndex, btnElement) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const q = quizData[currentQuizIndex];
+  const allOptions = document.querySelectorAll('.quiz-option');
+  allOptions.forEach(opt => opt.classList.add('disabled'));
+
+  allOptions.forEach(opt => {
+    const origIdx = parseInt(opt.dataset.originalIndex);
+    if (origIdx === correctOriginalIndex) {
+      opt.classList.add('correct');
+    } else if (origIdx === selectedOriginalIndex && selectedOriginalIndex !== correctOriginalIndex) {
+      opt.classList.add('wrong');
+    }
+  });
+
+  if (selectedOriginalIndex === correctOriginalIndex) {
+    quizScore++;
+  }
+
+  explanationBox.innerHTML = `<strong>📖 Explanation:</strong> ${q.explanation}`;
+  explanationBox.classList.remove('hidden');
+  updateScoreDisplay();
+
+  if (currentQuizIndex < quizData.length - 1) {
+    nextQuestionBtn.textContent = 'Next Question ▶';
+  } else {
+    nextQuestionBtn.textContent = 'See Results 🏁';
+  }
+  nextQuestionBtn.classList.remove('hidden');
+}
+
+function goToNextQuestion() {
+  if (currentQuizIndex < quizData.length - 1) {
+    currentQuizIndex++;
+    loadQuizQuestion();
+  } else {
+    showFinalScore();
+  }
+}
+
+function updateScoreDisplay() {
+  const answered = (currentQuizIndex < quizData.length) ? currentQuizIndex + (quizAnswered ? 1 : 0) : quizData.length;
+  const total = quizData.length;
+  scoreDisplay.textContent = `${quizScore} / ${answered}`;
+  scoreSpan.textContent = quizScore;
+  totalSpan.textContent = total;
+}
+
+function showFinalScore() {
+  quizQuestion.textContent = '🎉 Quiz completed!';
+  quizOptions.innerHTML = '';
+  const percentage = Math.round((quizScore / quizData.length) * 100);
+  explanationBox.innerHTML = `<strong>Your final score:</strong> ${quizScore} out of ${quizData.length} (${percentage}%)<br><br>${percentage >= 70 ? '🌟 Great job!' : '💪 Keep practicing!'}`;
+  explanationBox.classList.remove('hidden');
+  scoreDisplay.textContent = `${quizScore} / ${quizData.length}`;
+  scoreSpan.textContent = quizScore;
+  totalSpan.textContent = quizData.length;
+  quizAnswered = true;
+  nextQuestionBtn.classList.add('hidden');
+  markSectionDone('quiz');
+}
+
+function restartQuiz() {
+  currentQuizIndex = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  explanationBox.classList.add('hidden');
+  explanationBox.innerHTML = '';
+  loadQuizQuestion();
+}
+
+/* ---------- CHALLENGE ---------- */
+const challengeAnswers = {
+  1: ['who'],
+  2: ['where'],
+  3: ['why'],
+  4: ['how'],
+  5: ['whose'],
+  6: ['which']
+};
+
+function checkChallenge(n){
+  const input = document.getElementById('ch' + n);
+  const fb = document.getElementById('ch' + n + 'fb');
+  const value = input.value.trim().toLowerCase();
+  const accepted = challengeAnswers[n];
+  const ok = accepted.some(a => value === a.toLowerCase() || value.includes(a.toLowerCase()));
+  if (ok) {
+    setFeedback(fb, true, 'Correct! "' + accepted[0] + '" is the right question word.');
+    markSectionDone('challenge');
+  } else {
+    setFeedback(fb, false, 'Not quite. The correct question word is: "' + accepted[0] + '".');
+  }
+}
+
+/* ---------- INIT ---------- */
+renderCard();
+loadQuizQuestion();
+updateProgress();
+
+restartBtn.addEventListener('click', restartQuiz);
+nextQuestionBtn.addEventListener('click', goToNextQuestion);
+</script>
+
+</body>
+</html>
