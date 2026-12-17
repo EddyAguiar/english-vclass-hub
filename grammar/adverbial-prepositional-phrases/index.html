@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Adverbial & Prepositional Phrases · B1-B2</title>
+  <style>
+    /* === RESET & GLOBAL === */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(145deg, #f0f4fa 0%, #e6ecf5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: #1e2b3c;
+    }
+
+    .app-container {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      box-shadow: 0 20px 40px rgba(0, 20, 40, 0.15), 0 8px 20px rgba(0, 0, 0, 0.05);
+      padding: 24px 20px 30px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    /* === TYPOGRAPHY === */
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2b4b;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #2d4f6e;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-badge {
+      background: #1e5f8e;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+    }
+
+    /* === FLASHCARD CARD === */
+    .card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 30px -8px rgba(0, 30, 60, 0.2);
+      margin-bottom: 24px;
+      border: 1px solid #d9e2ec;
+      transition: all 0.2s;
+    }
+
+    .card-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0b2b4b;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title span:first-child {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .counter {
+      background: #eef4fb;
+      color: #1e5f8e;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* === FLASHCARD CONTENT === */
+    .flashcard {
+      background: #f9fcff;
+      border-radius: 24px;
+      padding: 28px 22px;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid #cbdae9;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+      transition: transform 0.2s;
+    }
+
+    .flashcard-question {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0b2b4b;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+
+    .flashcard-example {
+      font-size: 1.15rem;
+      color: #2d4f6e;
+      font-weight: 400;
+      line-height: 1.5;
+      background: #e3edf7;
+      padding: 14px 18px;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 550px;
+      border-left: 6px solid #1e5f8e;
+      text-align: left;
+    }
+
+    .flashcard-example strong {
+      color: #0b2b4b;
+      font-weight: 700;
+    }
+
+    .flashcard-example .highlight {
+      background: #d9eaff;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      color: #0a3e62;
+    }
+
+    /* === NAVIGATION BUTTONS === */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      border: none;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      border: 1.5px solid #cbdae9;
+      color: #1e3f5e;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+      background: #e6f0fa;
+    }
+
+    .btn-primary {
+      background: #1e5f8e;
+      border-color: #1e5f8e;
+      color: white;
+      box-shadow: 0 8px 16px -6px rgba(30, 95, 142, 0.4);
+    }
+
+    .btn-primary:active {
+      background: #154a6f;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      transform: none;
+    }
+
+    /* === QUIZ SECTION === */
+    .quiz-section {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 30px -8px rgba(0, 30, 60, 0.15);
+      border: 1px solid #d9e2ec;
+      margin-bottom: 24px;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quiz-header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0b2b4b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-pill {
+      background: #1e5f8e;
+      color: white;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .quiz-question {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #1e2b3c;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .quiz-option {
+      background: #f3f8fe;
+      border: 2px solid #cbdae9;
+      border-radius: 60px;
+      padding: 16px 22px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #1e3f5e;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .quiz-option:active {
+      transform: scale(0.99);
+    }
+
+    .quiz-option.correct {
+      background: #d4f0d4;
+      border-color: #1e8b1e;
+      color: #0a4a0a;
+      font-size: 1.4rem;
+      font-weight: 700;
+      padding: 18px 24px;
+    }
+
+    .quiz-option.wrong {
+      background: #ffe0e0;
+      border-color: #b81e1e;
+      color: #7a0a0a;
+      font-size: 1.4rem;
+      font-weight: 700;
+      padding: 18px 24px;
+    }
+
+    .quiz-option.correct::before {
+      content: "✓";
+      font-size: 1.8rem;
+      color: #1e8b1e;
+      margin-right: 8px;
+    }
+
+    .quiz-option.wrong::before {
+      content: "✗";
+      font-size: 1.8rem;
+      color: #b81e1e;
+      margin-right: 8px;
+    }
+
+    .quiz-option.disabled {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .explanation-box {
+      background: #eef4fb;
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-top: 18px;
+      border-left: 8px solid #1e5f8e;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #1e2b3c;
+    }
+
+    .explanation-box strong {
+      color: #0b2b4b;
+      font-weight: 700;
+    }
+
+    .explanation-box .highlight {
+      background: #d9eaff;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+      color: #0a3e62;
+    }
+
+    /* === QUIZ CONTROLS === */
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .score-summary {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1e3f5e;
+    }
+
+    .score-summary span {
+      color: #1e5f8e;
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .btn-restart {
+      background: #ffffff;
+      border: 2px solid #1e5f8e;
+      color: #1e5f8e;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-restart:active {
+      background: #e6f0fa;
+      transform: scale(0.96);
+    }
+
+    .btn-next {
+      background: #1e5f8e;
+      border: 2px solid #1e5f8e;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 16px -6px rgba(30, 95, 142, 0.4);
+    }
+
+    .btn-next:active {
+      background: #154a6f;
+      transform: scale(0.96);
+    }
+
+    .btn-next:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      transform: none;
+    }
+
+    /* === HIDDEN / UTILITY === */
+    .hidden {
+      display: none !important;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 550px) {
+      .app-container {
+        padding: 16px 12px 22px;
+        border-radius: 32px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .flashcard-question {
+        font-size: 1.3rem;
+      }
+
+      .flashcard-example {
+        font-size: 1rem;
+        padding: 12px 14px;
+      }
+
+      .quiz-option {
+        font-size: 1.1rem;
+        padding: 14px 18px;
+      }
+
+      .quiz-option.correct,
+      .quiz-option.wrong {
+        font-size: 1.2rem;
+        padding: 16px 18px;
+      }
+
+      .quiz-question {
+        font-size: 1.2rem;
+      }
+
+      .btn {
+        font-size: 1rem;
+        padding: 12px 16px;
+      }
+
+      .btn-next,
+      .btn-restart {
+        font-size: 1rem;
+        padding: 10px 20px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .btn {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+      }
+
+      .quiz-option {
+        font-size: 1rem;
+        padding: 12px 14px;
+      }
+
+      .btn-next,
+      .btn-restart {
+        font-size: 0.9rem;
+        padding: 8px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- HEADER -->
+    <h1>🗂️ Adverbial & Prepositional Phrases</h1>
+    <div class="subhead">
+      <span>Grammar & Usage · Flashcards + Quiz</span>
+      <span class="level-badge">A2–C1</span>
+    </div>
+
+    <!-- ========== FLASHCARD SECTION ========== -->
+    <div class="card" id="flashcardSection">
+      <div class="card-title">
+        <span>📘 Flashcards · A2 → C1</span>
+        <span class="counter" id="cardCounter">1 / 14</span>
+      </div>
+
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-question" id="fcQuestion">Loading…</div>
+        <div class="flashcard-example" id="fcExample"></div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" id="prevCardBtn" aria-label="Previous card">◀ Previous</button>
+        <button class="btn btn-primary" id="nextCardBtn" aria-label="Next card">Next ▶</button>
+      </div>
+    </div>
+
+    <!-- ========== QUIZ SECTION ========== -->
+    <div class="quiz-section" id="quizSection">
+      <div class="quiz-header">
+        <h2>🧠 Phrases Quiz</h2>
+        <div class="score-pill" id="scoreDisplay">0 / 0</div>
+      </div>
+
+      <div class="quiz-question" id="quizQuestion">Loading question…</div>
+      <div class="quiz-options" id="quizOptions"></div>
+
+      <div class="explanation-box hidden" id="explanationBox"></div>
+
+      <div class="quiz-controls">
+        <div class="score-summary" id="scoreSummary">
+          Score: <span id="scoreSpan">0</span> / <span id="totalSpan">0</span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-next hidden" id="nextQuestionBtn">Next Question ▶</button>
+          <button class="btn-restart" id="restartQuizBtn">🔄 Restart Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ============================================================
+      // FLASHCARDS DATA — Adverbial & Prepositional Phrases
+      // ============================================================
+      const flashcards = [
+        // A2
+        {
+          level: 'A2',
+          question: 'What is an adverbial phrase?',
+          example: 'An adverbial phrase is a group of words that <strong>acts like an adverb</strong>. It tells us <strong>when, where, how, or how often</strong> something happens. Example: <span class="highlight">"in the morning"</span>, <span class="highlight">"very quickly"</span>, <span class="highlight">"at the office"</span>.'
+        },
+        {
+          level: 'A2',
+          question: 'What is a prepositional phrase?',
+          example: 'A prepositional phrase begins with a <strong>preposition</strong> (in, on, at, by, for, with, etc.) and includes an object. Example: <span class="highlight">"in the morning"</span>, <span class="highlight">"on the table"</span>, <span class="highlight">"at 5 PM"</span>. It often functions as an adverbial.'
+        },
+        {
+          level: 'A2',
+          question: 'How do we say a time in the morning?',
+          example: 'We say <span class="highlight">"in the morning"</span>. Example: <strong>"I check my emails in the morning."</strong> (NOT "on the morning" or "at the morning").'
+        },
+        // B1
+        {
+          level: 'B1',
+          question: 'What does "by the deadline" mean?',
+          example: '<span class="highlight">"By the deadline"</span> means <strong>"not later than the deadline"</strong>. Example: <strong>"She finished the report by the deadline."</strong> It shows a time limit.'
+        },
+        {
+          level: 'B1',
+          question: 'Which adverbial phrase shows sequence?',
+          example: '<span class="highlight">"After that"</span> is a sequencing adverbial. Example: <strong>"I check emails. After that, I attend a meeting."</strong> Other examples: <span class="highlight">"Then"</span>, <span class="highlight">"Next"</span>, <span class="highlight">"Finally"</span>.'
+        },
+        {
+          level: 'B1',
+          question: 'What is an adverbial phrase of manner?',
+          example: 'It tells us <strong>how</strong> something happens. Example: <span class="highlight">"very quickly"</span>, <span class="highlight">"with great care"</span>, <span class="highlight">"in a hurry"</span>. Example sentence: <strong>"He finished the task very quickly."</strong>'
+        },
+        {
+          level: 'B1',
+          question: 'How do we use "after" and "before" with events?',
+          example: '<span class="highlight">"After the meeting"</span> = later than the meeting. <span class="highlight">"Before the meeting"</span> = earlier than the meeting. Example: <strong>"After the meeting, I sent the minutes."</strong> / <strong>"Before the meeting, I prepared the agenda."</strong>'
+        },
+        // B2
+        {
+          level: 'B2',
+          question: 'What is a conditional adverbial clause?',
+          example: 'It expresses a <strong>condition</strong> and often begins with <span class="highlight">"if"</span>, <span class="highlight">"unless"</span>, or <span class="highlight">"provided that"</span>. Example: <strong>"If the internet goes down, I will restart the router."</strong>'
+        },
+        {
+          level: 'B2',
+          question: 'What does "by 5 PM" mean?',
+          example: '<span class="highlight">"By 5 PM"</span> means <strong>"not later than 5 PM"</strong>. Example: <strong>"I will finish the report by 5 PM."</strong> It is an adverbial phrase of time showing a deadline.'
+        },
+        {
+          level: 'B2',
+          question: 'How do we use adverbial phrases for past routines?',
+          example: 'Use <span class="highlight">"yesterday"</span>, <span class="highlight">"last week"</span>, <span class="highlight">"in 2020"</span>. Example: <strong>"Yesterday I checked my emails first."</strong> / <strong>"Last week, I wrote a report."</strong>'
+        },
+        {
+          level: 'B2',
+          question: 'What is an adverbial phrase of place?',
+          example: 'It tells us <strong>where</strong> something happens. Example: <span class="highlight">"at the office"</span>, <span class="highlight">"in the meeting room"</span>, <span class="highlight">"on the table"</span>. Example sentence: <strong>"I left my laptop at the office."</strong>'
+        },
+        // C1
+        {
+          level: 'C1',
+          question: 'What is a concessive adverbial clause?',
+          example: 'It shows <strong>contrast</strong> or <strong>unexpected result</strong>. It often begins with <span class="highlight">"although"</span>, <span class="highlight">"even though"</span>, <span class="highlight">"while"</span>. Example: <strong>"Although the system crashed, we had already backed up the data."</strong>'
+        },
+        {
+          level: 'C1',
+          question: 'How do we use "provided that" in a sentence?',
+          example: '<span class="highlight">"Provided that"</span> means <strong>"if"</strong> or <strong>"on condition that"</strong>. Example: <strong>"Provided that the team is available, I will delegate the tasks."</strong> It introduces a condition.'
+        },
+        {
+          level: 'C1',
+          question: 'What is a participial phrase functioning as an adverbial?',
+          example: 'A participial phrase can show <strong>time, reason, or result</strong>. Example: <span class="highlight">"Having finished the report, she sent it to her manager."</span> (= After she finished the report...). Another: <span class="highlight">"Feeling tired, he decided to rest."</span>'
+        }
+      ];
+
+      // ============================================================
+      // QUIZ DATA — Adverbial, Prepositional & Related Phrases
+      // ============================================================
+      const quizData = [
+        {
+          question: 'Which sentence uses an adverbial phrase of time correctly?',
+          options: [
+            'I check my emails in the morning.',
+            'I check my emails on the morning.',
+            'I check my emails at the morning.',
+            'I check my emails for the morning.'
+          ],
+          correctIndex: 0,
+          explanation: 'We use <span class="highlight">"in the morning"</span> for parts of the day. Example: <strong>"I check my emails in the morning."</strong> (Adverbial phrase of time)'
+        },
+        {
+          question: 'Choose the correct adverbial phrase: "She finished the report ___."',
+          options: [
+            'by the deadline',
+            'on the deadline',
+            'at the deadline',
+            'in the deadline'
+          ],
+          correctIndex: 0,
+          explanation: 'We say <span class="highlight">"by the deadline"</span> meaning "not later than". Example: <strong>"She finished the report by the deadline."</strong>'
+        },
+        {
+          question: 'Which adverbial phrase shows sequence?',
+          options: [
+            'After that',
+            'In the morning',
+            'Very quickly',
+            'At the office'
+          ],
+          correctIndex: 0,
+          explanation: '<span class="highlight">"After that"</span> is a sequencing adverbial. Example: <strong>"I check emails. After that, I attend a meeting."</strong>'
+        },
+        {
+          question: 'Complete: "___ the meeting, I sent the minutes."',
+          options: [
+            'After',
+            'Before',
+            'During',
+            'While'
+          ],
+          correctIndex: 0,
+          explanation: 'We use <span class="highlight">"After the meeting"</span> to show the order. Example: <strong>"After the meeting, I sent the minutes."</strong>'
+        },
+        {
+          question: 'Which sentence uses a conditional adverbial clause?',
+          options: [
+            'If the internet goes down, I will restart the router.',
+            'I restart the router in the morning.',
+            'The router is down yesterday.',
+            'I will restart the router quickly.'
+          ],
+          correctIndex: 0,
+          explanation: '<span class="highlight">"If the internet goes down"</span> is a conditional adverbial clause. Example: <strong>"If the internet goes down, I will restart the router."</strong>'
+        },
+        {
+          question: 'What does the adverbial phrase "by 5 PM" mean?',
+          options: [
+            'Not later than 5 PM',
+            'Exactly at 5 PM',
+            'Around 5 PM',
+            'After 5 PM'
+          ],
+          correctIndex: 0,
+          explanation: '<span class="highlight">"By 5 PM"</span> means "not later than 5 PM". Example: <strong>"I will finish the report by 5 PM."</strong>'
+        },
+        {
+          question: 'Choose the correct adverbial phrase for a past routine: "I ___ checked my emails first."',
+          options: [
+            'usually',
+            'yesterday',
+            'tomorrow',
+            'next week'
+          ],
+          correctIndex: 1,
+          explanation: '<span class="highlight">"Yesterday"</span> is an adverbial of past time. Example: <strong>"Yesterday I checked my emails first."</strong>'
+        },
+        {
+          question: 'Which adverbial phrase is used for a future plan?',
+          options: [
+            'Next week',
+            'Last week',
+            'Yesterday',
+            'In 2020'
+          ],
+          correctIndex: 0,
+          explanation: '<span class="highlight">"Next week"</span> is a future time adverbial. Example: <strong>"Next week I am going to travel to São Paulo."</strong>'
+        },
+        {
+          question: 'Which sentence uses an adverbial phrase of manner correctly?',
+          options: [
+            'She completed the task with great care.',
+            'She completed the task in great care.',
+            'She completed the task on great care.',
+            'She completed the task at great care.'
+          ],
+          correctIndex: 0,
+          explanation: '<span class="highlight">"With great care"</span> is an adverbial phrase of manner (how she completed the task). Example: <strong>"She completed the task with great care."</strong>'
+        },
+        {
+          question: 'What is the function of "at the office" in "I left my laptop at the office"?',
+          options: [
+            'Adverbial phrase of place',
+            'Adverbial phrase of time',
+            'Adverbial phrase of manner',
+            'Conditional adverbial clause'
+          ],
+          correctIndex: 0,
+          explanation: '<span class="highlight">"At the office"</span> tells us WHERE the laptop was left. It is an adverbial phrase of place. Example: <strong>"I left my laptop at the office."</strong>'
+        }
+      ];
+
+      // ============================================================
+      // STATE
+      // ============================================================
+      let currentCardIndex = 0;
+      const totalCards = flashcards.length;
+
+      // Quiz state
+      let currentQuizIndex = 0;
+      let score = 0;
+      let quizAnswered = false;
+      let shuffledOptions = [];
+      let correctOriginalIndex = -1;
+
+      // DOM elements
+      const fcQuestion = document.getElementById('fcQuestion');
+      const fcExample = document.getElementById('fcExample');
+      const cardCounter = document.getElementById('cardCounter');
+      const prevBtn = document.getElementById('prevCardBtn');
+      const nextBtn = document.getElementById('nextCardBtn');
+
+      const quizQuestion = document.getElementById('quizQuestion');
+      const quizOptions = document.getElementById('quizOptions');
+      const explanationBox = document.getElementById('explanationBox');
+      const scoreDisplay = document.getElementById('scoreDisplay');
+      const scoreSpan = document.getElementById('scoreSpan');
+      const totalSpan = document.getElementById('totalSpan');
+      const restartBtn = document.getElementById('restartQuizBtn');
+      const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+
+      // ============================================================
+      // FLASHCARD RENDER
+      // ============================================================
+      function renderCard() {
+        const card = flashcards[currentCardIndex];
+        fcQuestion.innerHTML = `<span style="font-size:0.8rem; background:#e0ecf9; padding:4px 10px; border-radius:30px; margin-right:8px;">${card.level}</span> ${card.question}`;
+        fcExample.innerHTML = card.example;
+        cardCounter.textContent = `${currentCardIndex + 1} / ${totalCards}`;
+
+        prevBtn.disabled = currentCardIndex === 0;
+        nextBtn.disabled = currentCardIndex === totalCards - 1;
+      }
+
+      function nextCard() {
+        if (currentCardIndex < totalCards - 1) {
+          currentCardIndex++;
+          renderCard();
+        }
+      }
+
+      function prevCard() {
+        if (currentCardIndex > 0) {
+          currentCardIndex--;
+          renderCard();
+        }
+      }
+
+      // ============================================================
+      // QUIZ LOGIC
+      // ============================================================
+      function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function loadQuizQuestion() {
+        if (currentQuizIndex >= quizData.length) {
+          showFinalScore();
+          return;
+        }
+
+        const q = quizData[currentQuizIndex];
+        correctOriginalIndex = q.correctIndex;
+
+        // Build shuffled options with original indices
+        const optionsWithIndex = q.options.map((text, idx) => ({ text, originalIndex: idx }));
+        shuffledOptions = shuffleArray(optionsWithIndex);
+
+        // Render question
+        quizQuestion.textContent = q.question;
+
+        // Render options
+        quizOptions.innerHTML = '';
+        shuffledOptions.forEach((opt, displayIdx) => {
+          const btn = document.createElement('div');
+          btn.classList.add('quiz-option');
+          btn.textContent = opt.text;
+          btn.dataset.originalIndex = opt.originalIndex;
+          btn.dataset.displayIndex = displayIdx;
+          btn.addEventListener('click', () => handleAnswerClick(opt.originalIndex, btn));
+          quizOptions.appendChild(btn);
+        });
+
+        // Reset explanation
+        explanationBox.classList.add('hidden');
+        explanationBox.innerHTML = '';
+
+        // Hide next question button
+        nextQuestionBtn.classList.add('hidden');
+
+        // Update score display
+        updateScoreDisplay();
+        quizAnswered = false;
+      }
+
+      function handleAnswerClick(selectedOriginalIndex, btnElement) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+
+        const q = quizData[currentQuizIndex];
+        const allOptions = document.querySelectorAll('.quiz-option');
+
+        // Disable all options
+        allOptions.forEach(opt => opt.classList.add('disabled'));
+
+        // Mark correct and wrong
+        allOptions.forEach(opt => {
+          const origIdx = parseInt(opt.dataset.originalIndex);
+          if (origIdx === correctOriginalIndex) {
+            opt.classList.add('correct');
+          } else if (origIdx === selectedOriginalIndex && selectedOriginalIndex !== correctOriginalIndex) {
+            opt.classList.add('wrong');
+          }
+        });
+
+        // If selected is correct, increase score
+        if (selectedOriginalIndex === correctOriginalIndex) {
+          score++;
+        }
+
+        // Show explanation
+        explanationBox.innerHTML = `<strong>📖 Explanation:</strong> ${q.explanation}`;
+        explanationBox.classList.remove('hidden');
+
+        // Update score display
+        updateScoreDisplay();
+
+        // Show "Next Question" button (or "See Results" if last question)
+        if (currentQuizIndex < quizData.length - 1) {
+          nextQuestionBtn.textContent = 'Next Question ▶';
+        } else {
+          nextQuestionBtn.textContent = 'See Results 🏁';
+        }
+        nextQuestionBtn.classList.remove('hidden');
+      }
+
+      function goToNextQuestion() {
+        if (currentQuizIndex < quizData.length - 1) {
+          currentQuizIndex++;
+          loadQuizQuestion();
+        } else {
+          showFinalScore();
+        }
+      }
+
+      function updateScoreDisplay() {
+        const answered = (currentQuizIndex < quizData.length) ? currentQuizIndex + (quizAnswered ? 1 : 0) : quizData.length;
+        const total = quizData.length;
+        scoreDisplay.textContent = `${score} / ${answered}`;
+        scoreSpan.textContent = score;
+        totalSpan.textContent = total;
+      }
+
+      function showFinalScore() {
+        quizQuestion.textContent = '🎉 Quiz completed!';
+        quizOptions.innerHTML = '';
+        const percentage = Math.round((score / quizData.length) * 100);
+        explanationBox.innerHTML = `<strong>Your final score:</strong> ${score} out of ${quizData.length} (${percentage}%)<br><br>${percentage >= 70 ? '🌟 Great job!' : '💪 Keep practicing!'}`;
+        explanationBox.classList.remove('hidden');
+        scoreDisplay.textContent = `${score} / ${quizData.length}`;
+        scoreSpan.textContent = score;
+        totalSpan.textContent = quizData.length;
+        quizAnswered = true;
+        nextQuestionBtn.classList.add('hidden');
+      }
+
+      function restartQuiz() {
+        currentQuizIndex = 0;
+        score = 0;
+        quizAnswered = false;
+        explanationBox.classList.add('hidden');
+        explanationBox.innerHTML = '';
+        loadQuizQuestion();
+      }
+
+      // ============================================================
+      // INIT
+      // ============================================================
+      function init() {
+        renderCard();
+        loadQuizQuestion();
+
+        prevBtn.addEventListener('click', prevCard);
+        nextBtn.addEventListener('click', nextCard);
+        restartBtn.addEventListener('click', restartQuiz);
+        nextQuestionBtn.addEventListener('click', goToNextQuestion);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
